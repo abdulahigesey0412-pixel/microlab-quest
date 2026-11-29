@@ -324,7 +324,7 @@ async function loadL1(){
     try{ localStorage.setItem(BOOK_CACHE("level1"), JSON.stringify(L1)); }catch(e){}
   }catch(e){ if(!L1) L1_STATE="offline"; }
 }
-const pathNow = () => S.path || (Object.keys(S.L||{}).length && !Object.keys(S.U||{}).length ? "bab" : "level1");
+const pathNow = () => S.path || "level1";
 const lessonsOf = () => BOOK ? BOOK.lessons : [];
 const LK = n => BOOK.id+":"+n;
 const qid = (n,q,j) => LK(n)+":"+(q.id||("q"+(j+1)));
@@ -1303,9 +1303,13 @@ function renderRecord(){
       <textarea id="bkt" hidden placeholder="Paste a backup here, then press Restore again"></textarea><p class="small muted" id="msg" aria-live="polite"></p></div></details>
     <details class="card"><summary style="cursor:pointer"><b>What is kept, and who sees it</b></summary><div class="stack small read" style="margin-top:10px">
       <p>You can delete everything, here and on the service, with the button below.</p><p>On this phone: your progress, your taqrīrs, notes and questions, and a copy of the book so that it opens offline.</p>
-      <p>On the Miftāḥ service, under your private link only: the same progress, so that it is safe and your study partners can see your week. They see a summary (lessons, exams, open question count, last seven days and your one line on the week), never your taqrīrs, notes or questions.</p>
+      <p>On the Miftāḥ service, under your private link only: the same progress, so that it is safe and your study partners can see your week. They see a summary (keys, level, XP this week, streak, lessons and exams passed, open question count, last seven days and your one line on the week), never your taqrīrs, journal, notes, answers or questions.</p>
       <p>Nothing else: no account, no email, no advertising, no tracking. To stop abuse, the service counts how many new links are made from each connection in an hour, under a one way scrambled code from which the address cannot be read back. The page loads its fonts from itself, not from any outside service.</p>
       <button class="btn ghost" id="wipe">Remove Miftāḥ from this phone</button></div></details>
+    ${L1?`<details class="card"><summary style="cursor:pointer"><b>About Level One</b></summary><div class="stack small read" style="margin-top:10px">
+      <p>Each unit is written to the Miftāḥ blueprint, which adapts the FISLI standard of The Foundations Press for the everyday Shia reader: three lessons, the Qurʾān on the subject, a scholar of the tradition, the words that carry it, an assessment, a journal, and the source behind it, with every claim named, every report graded and every weak report marked.</p>
+      <p><b>How it was made.</b> Basma Press prepared these units with the help of AI tools. Each was then read by a separate, independent AI reviewer against its sources and for fairness to other views (Gates 2 and 3), and corrected; the review is kept for every unit. No scholar has signed these units. Nothing here is a fatwa; in practice, follow the office of your marjaʿ.</p>
+      <p><b>Edition</b> ${esc(L1.rev)}. Doors are added as each passes its review.</p></div></details>`:""}
     ${BOOK?`<details class="card"><summary style="cursor:pointer"><b>About this edition</b></summary><div class="stack small read" style="margin-top:10px">
       <p>${esc(BOOK.edition||"")}</p>
       <p><b>How it was made.</b> Basma Press prepared this edition with the help of AI tools. The translation was checked passage by passage against the Arabic, and every lesson against al‑Miqdād’s commentary, in separate passes. Where al‑Miqdād leaves an objection unanswered, the lesson gives al‑Ḥillī’s reply from Kashf al‑Murād and says so; where the publisher speaks in its own voice, the paragraph is marked. No scholar has signed this edition. Nothing here is a fatwa; in practice, follow the office of your marjaʿ.</p>
