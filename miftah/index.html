@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1E5A4A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Miftāḥ"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><script>window.MIFTAH_API="https://miftah-study.netlify.app/api/progress";window.MIFTAH_BOOK_API="https://miftah-study.netlify.app/api/book";window.MIFTAH_HOME="https://miftah-study.netlify.app/";</script><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style><title>Miftāḥ</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1E5A4A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Miftāḥ"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="Your faith, from its own books. A free game in forty eight doors: the Prophet ﷺ and his household, belief by proof, worship, the Qurʾān, ḥadīth and logic. In English, self taught."><meta property="og:type" content="website"><meta property="og:site_name" content="Miftāḥ"><meta property="og:title" content="Miftāḥ: your faith, from its own books"><meta property="og:description" content="A free game in forty eight doors. Read a short passage, answer, earn the key. Every passage names its source."><meta property="og:image" content="https://miftah-study.netlify.app/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta name="twitter:card" content="summary"><script>window.MIFTAH_API="https://miftah-study.netlify.app/api/progress";window.MIFTAH_BOOK_API="https://miftah-study.netlify.app/api/book";window.MIFTAH_HOME="https://miftah-study.netlify.app/";</script><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style><title>Miftāḥ</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://miftah-study.netlify.app; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -218,6 +218,34 @@ input[type=search]{width:100%;color:var(--ink);background:var(--paper);border:1p
 nav.tabs button{position:relative}
 .badge{position:absolute;top:6px;right:calc(50% - 26px);min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--gold);color:var(--paper);font:700 .68rem/18px var(--f-ui)}
 @media (prefers-reduced-motion:reduce){.bigkey,.opt.right{animation:none}}
+
+/* Jobs pass, 1 December 2026: one card, one verb */
+.btn.big{min-height:54px;width:100%;font-size:1.06rem;font-weight:600;border-radius:12px}
+.hero h2{font-size:1.65rem;line-height:1.2}
+.hero{gap:10px}
+h2.sec{margin-top:18px;font-size:1.2rem}
+.statusline{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.statusline b{display:block;font-size:.95rem}
+.statusline .lv{color:var(--gold);font:600 .8rem var(--f-ui);white-space:nowrap}
+.keygrid{gap:4px}
+.krow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.krow.sel{background:var(--surface);border-color:var(--line)}
+.krow .kname{font-family:var(--f-read);font-size:1rem}
+.krow:not(.sel) .kname{color:var(--muted)}
+.kdots i{width:14px;height:14px}
+.lockic{color:var(--muted);display:inline-flex}
+.door .pill{justify-self:end}
+.sgroup{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.sgroup h3{font-size:1.1rem}
+.sgroup .small{margin-top:-4px}
+.welcome{padding-top:44px;gap:16px}
+.wmark{color:var(--gold);display:flex;justify-content:center}
+.wh{text-align:center;font-size:2.1rem;line-height:1.15}
+.wsub{text-align:center}
+.wlands{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.wland{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:.95rem}
+.wland .kdots i{width:9px;height:9px;border-radius:3px}
+@media (hover:none),(pointer:coarse){.kbd{display:none}}
 </style>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs" hidden aria-label="Rooms"><div class="in">
@@ -459,7 +487,7 @@ function paintTogether(){ document.querySelectorAll("[data-together]").forEach(e
 /* ---------- shell ---------- */
 function render(){
   if(!LINK_KEY && JOIN_API){ tabs.hidden=true; return welcome(); }
-  if(!S.dayOne){ tabs.hidden=true; return dayOne(0); }
+  if(!S.dayOne){ tabs.hidden=true; return dayOne(); }
   tabs.hidden=false;
   tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.tab===TAB ? "page" : "false"));
   try{ const d=dueReview().length, jb=tabs.querySelector('[data-tab="today"]'); let bd=jb.querySelector(".badge"); if(d){ if(!bd){ bd=document.createElement("span"); bd.className="badge"; jb.appendChild(bd); } bd.textContent=d>9?"9+":d; bd.setAttribute("aria-label", d+" review questions due"); } else if(bd) bd.remove(); }catch(e){}
@@ -486,24 +514,28 @@ const bookMissing = () => BOOK_STATE==="loading" ? `<p class="muted">Opening the
   `<div class="note">The book could not be fetched. Connect to the internet once and it will stay on this phone.</div>`;
 
 /* ---------- Welcome: a new reader gets a private link ---------- */
+const LANDS=[["Sīrah","The Prophet ﷺ and his household"],["ʿAqīdah","Belief, by proof"],["Aḥkām","Worship, done knowingly"],["ʿUlūm al‑Qurʾān","How the Qurʾān came to us"],["Ḥadīth","How the words were carried"],["Manṭiq","The logic beneath it all"]];
 function welcome(){
-  app.innerHTML=`<div class="wrap stack" style="padding-top:32px">
-    <div class="eyebrow">Basma Press</div><h1>Miftāḥ: the ḥawza in English.</h1>
-    <p class="read">The books the Shia seminaries have taught for centuries, read the way the ḥawza reads them: a classical text explained line by line through its classical commentary, the objection and its answer, your own written summary, and exams. Self taught, free, at your own pace. No Arabic needed.</p>
-    <div class="book"><div class="spine" lang="ar">١</div><div><div class="eyebrow">Book One · Creed by proof</div><h2>The Eleventh Chapter</h2><p class="small muted">al‑ʿAllāma al‑Ḥillī (d. 726 AH / 1325 CE), with the commentary of al‑Miqdād al‑Suyūrī (d. 826 AH / 1423 CE). 26 lessons, about ten weeks at three lessons a week.</p></div></div>
-    ${INVITE?`<div class="note">You have been invited to study with someone. Once you begin, you will see each other’s week.</div>`:""}
-    <label class="small muted" for="nm">Your first name or initials (only your study partners see it)</label><input type="text" id="nm" maxlength="30" autocomplete="off">
-    <button class="btn primary" id="go">Begin</button><p class="small" id="msg" aria-live="polite"></p>
-    <p class="small muted">No account and no email. Miftāḥ makes a private link for you, and your progress is kept under it. Keep the link: it is how you open Miftāḥ on another phone.</p>
-    <details class="card"><summary style="cursor:pointer" class="small"><b>I already have a link</b></summary><div class="stack" style="margin-top:10px"><label class="small muted" for="lk">Paste your private link</label><input type="text" id="lk" autocomplete="off"><button class="btn" id="open">Open it</button></div></details>
+  app.innerHTML=`<div class="wrap stack welcome">
+    <div class="wmark" aria-hidden="true">${ICON.keyBig}</div>
+    <div class="eyebrow" style="text-align:center">Miftāḥ · Basma Press</div>
+    <h1 class="wh">Your faith, from its own books.</h1>
+    <p class="read wsub">A game in forty‑eight doors. Read a short passage, answer, earn the key, and the next door opens. In English, free, and self taught.</p>
+    ${INVITE?`<div class="note">Someone has invited you to study with them. Once you begin, you will see each other’s week.</div>`:""}
+    <button class="btn primary big" id="go">Begin</button><p class="small" id="msg" aria-live="polite" style="text-align:center"></p>
+    <div class="wlands" aria-label="Six lands, eight doors each">${LANDS.map(([d,l])=>`<div class="wland"><span class="kdots" aria-hidden="true">${"<i></i>".repeat(8)}</span><span><b>${d}</b><span class="small muted"> · ${l}</span></span></div>`).join("")}</div>
+    <p class="small muted" style="text-align:center">Every passage names its source. Every report carries its grade. No account and no email: Miftāḥ makes you a private link.</p>
+    <button class="linkish" id="have" style="align-self:center">I already have a link</button>
+    <div class="card stack" id="haveBox" hidden><label class="small muted" for="lk">Paste your private link</label><input type="text" id="lk" autocomplete="off"><button class="btn" id="open">Open it</button></div>
     ${FOOT}</div>`;
-  $("#go").onclick=async()=>{ const b=$("#go"); b.disabled=true; $("#msg").textContent="Making your private link…";
-    try{ const r=await fetch(JOIN_API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({label:$("#nm").value.trim(), invite:INVITE||undefined})});
-      if(r.status===429){ $("#msg").textContent="Too many new links from this connection in the last hour. Please try again later."; b.disabled=false; return; }
+  $("#have").onclick=()=>{ $("#haveBox").hidden=false; $("#have").hidden=true; $("#lk").focus(); };
+  $("#go").onclick=async()=>{ const b=$("#go"); b.disabled=true; b.textContent="Opening…";
+    try{ const r=await fetch(JOIN_API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({label:"", invite:INVITE||undefined})});
+      if(r.status===429){ $("#msg").textContent="Too many new links from this connection in the last hour. Please try again later."; b.disabled=false; b.textContent="Begin"; return; }
       if(!r.ok) throw 0; const j=await r.json(); adoptKey(j.k, j.label);
       if(j.full) S.circleFull=true;
       try{ localStorage.removeItem("miftah.invite"); }catch(e){}
-    }catch(e){ $("#msg").textContent="Miftāḥ could not be reached. Check the connection and try again."; b.disabled=false; } };
+    }catch(e){ $("#msg").textContent="Miftāḥ could not be reached. Check the connection and try again."; b.disabled=false; b.textContent="Begin"; } };
   $("#open").onclick=()=>{ const v=$("#lk").value.trim(); let k=null; try{ k=new URL(v).searchParams.get("k"); }catch(e){ k=v; } if(k){ location.href=location.pathname+"?k="+encodeURIComponent(k); } };
 }
 function adoptKey(k, label){
@@ -526,36 +558,18 @@ async function openInvite(){
     }catch(e){ $("#iv").textContent="Miftāḥ could not be reached. Try again when you are online."; } });
 }
 
-/* ---------- Day One ---------- */
-function dayOne(step){
-  const dots=`<div class="progress-dots" role="img" aria-label="Step ${step+1} of 4">${[0,1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
-  const shell=(inner,next,label="Next")=>{ app.innerHTML=`<div class="wrap stack" style="padding-top:28px">${dots}${inner}<button class="btn primary" id="nx">${label}</button>${FOOT}</div>`; $("#nx").onclick=next; window.scrollTo(0,0); };
-  if(step===0) return shell(`<div class="stack"><div class="eyebrow">Day One</div><h1>Before any book, the intention.</h1>
+/* ---------- Day One: one moment, then the first door ---------- */
+function dayOne(){
+  app.innerHTML=`<div class="wrap stack" style="padding-top:36px">
+    <div class="eyebrow">Before the first door</div><h1>Begin with the intention.</h1>
     <blockquote class="read">“That he make his intention good, and cleanse his heart of stains, so that it is fit to receive knowledge, to keep it, and to go on in it.”</blockquote>
     <p class="src">al‑Shahīd al‑Thānī (d. 965 AH / 1558 CE), Munyat al‑Murīd, the first of the student’s disciplines, ed. al‑Mukhtārī, p. 224. English ours.</p>
-    <p class="read">He likens it to preparing the ground before planting. Write one sentence: why are you doing this? No one grades it.</p>
-    <label class="small muted" for="why">Why I am doing this</label><textarea id="why">${esc(S.why)}</textarea></div>`, ()=>{ S.why=$("#why").value.trim(); if(S.why) S.whyHist=[{t:S.why,on:today()}]; save(); dayOne(1); });
-  if(step===1) return shell(`<div class="stack"><div class="eyebrow">Day One</div><h1>The key is the question.</h1>
-    <blockquote class="read">“This knowledge has a lock on it, and its key is the question.”</blockquote>
-    <p class="src">Imam Jaʿfar al‑Ṣādiq (ʿa), in al‑Kulaynī, al‑Kāfī, vol. 1, Kitāb Faḍl al‑ʿIlm, chapter on asking the scholar, ḥadīth 3. English ours.</p>
-    <p class="read">Write the first question you want answered. Anything at all. It goes in Questions. Most questions are answered by a lesson further on; when you find the answer, you write it down in your own words.</p>
-    <textarea id="q1" placeholder="My first question"></textarea></div>`, ()=>{ const t=$("#q1").value.trim(); if(t) S.questions.push({id:Date.now(), t, date:today()}); save(); dayOne(2); });
-  if(step===2){ const days=(S.plan&&S.plan.days)||[0,2,4];
-    shell(`<div class="stack"><div class="eyebrow">Day One</div><h1>A small plan you can keep.</h1>
-    <blockquote class="read">“The most beloved of deeds to Allah, Mighty and Majestic, is the one the servant keeps up, even if it is small.”</blockquote>
-    <p class="src">Imam al‑Bāqir (ʿa), in al‑Kāfī, vol. 2, chapter on constancy in deeds, ḥadīth 2; al‑Majlisī: ḥasan, like ṣaḥīḥ. English ours.</p>
-    <p class="read">Choose three days for your lessons, and the moment in the day when you will sit down. About 45 minutes each, and a lesson can be split.</p>
-    <div class="chips" role="group" aria-label="Lesson days">${WD.map((d,i)=>`<button class="chip" data-d="${i}" aria-pressed="${days.includes(i)}">${d.slice(0,3)}</button>`).join("")}</div>
-    <label class="small muted" for="mo">My moment</label><input type="text" id="mo" value="${esc(S.moment||"")}" placeholder="After ʿIshāʾ, at my desk">
-    <div class="note"><b>This is a plan, not a vow.</b> Nothing here is a nadhr, an ʿahd or an oath, and nothing is owed if a day is missed. Imam al‑Ṣādiq (ʿa) warned against taking on a duty and then leaving it; keep the plan small enough to keep. Missing one day does no harm. Never miss two. <span class="src">al‑Kāfī, vol. 2, the same chapter, ḥadīth 6; al‑Majlisī: muwaththaq.</span></div></div>`,
-    ()=>{ const ds=[...app.querySelectorAll("[data-d][aria-pressed=true]")].map(b=>+b.dataset.d); S.plan={days:ds.length?ds:days}; S.moment=$("#mo").value.trim(); save(); dayOne(3); });
-    app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")==="true"?"false":"true")); return; }
-  return shell(`<div class="stack"><div class="eyebrow">Day One</div><h1>Where you begin.</h1>
-    <p class="read">Miftāḥ begins where the tradition begins: with the man. Before the proofs of belief, before the rules of prayer, you meet the Prophet ﷺ in his life and his household in his story. Then the five roots of belief, held by proof; then the worship you do every day, done knowingly; then the Qurʾān, the ḥadīth, and the logic that runs beneath them all.</p>
-    <div class="card stack"><div class="eyebrow">Level One · Six disciplines · 48 units</div><p class="read">Sīrah → ʿAqīdah → Aḥkām → ʿUlūm al‑Qurʾān → Ḥadīth → Manṭiq</p><p class="small muted">About one unit a week, three sessions of about 45 minutes. Each unit: three lessons, the Qurʾān on the subject, a scholar of the tradition, the words that carry it, an assessment you mark yourself, and a journal.</p></div>
-    <p class="read">Your first unit: <b>Sīrah, Unit 1. Before the Mission.</b></p>
-    ${JOIN_API&&LINK_KEY?`<div class="note"><b>This page is now your private link.</b> Add it to your home screen (Share, then Add to Home Screen). To open Miftāḥ on another device, copy your link from Record.</div>`:""}</div>`,
-    ()=>{ S.dayOne=true; if(!S.start) S.start=today(); if(!S.path) S.path="level1"; logToday("dayone"); save(); TAB="today"; render(); }, "Begin");
+    <label class="read" for="why">Why are you doing this? One sentence, for you alone.</label><textarea id="why" placeholder="To know why I believe what I believe">${esc(S.why)}</textarea>
+    <button class="btn primary big" id="nx">Open the first door</button>
+    <p class="small muted" style="text-align:center">You can leave it blank. It waits in your Record.</p>${FOOT}</div>`;
+  window.scrollTo(0,0);
+  $("#nx").onclick=()=>{ S.why=$("#why").value.trim(); if(S.why) S.whyHist=[{t:S.why,on:today()}]; S.dayOne=true; if(!S.start) S.start=today(); if(!S.path) S.path="level1"; logToday("dayone"); save(); TAB="today"; render();
+    const first=()=>{ const u=nextUnit(); if(u) goOn(u); }; if(L1) first(); else loadL1().then(()=>{ render(); first(); }); };
 }
 
 /* ---------- Today ---------- */
@@ -789,7 +803,8 @@ const ICON={
   keyBig:`<svg viewBox="0 0 120 60" width="150" height="75" aria-hidden="true" class="bigkey"><circle cx="30" cy="30" r="17" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="30" cy="30" r="6" fill="currentColor" opacity=".35"/><path d="M47 30h62M95 30v12M107 30v9" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>`,
   heart:`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.8 6.6 4.8c2 0 3.4 1.1 4.2 2.4h2.4c.8-1.3 2.2-2.4 4.2-2.4 3.4 0 5.4 3.4 3.8 6.6C19 15.6 12 20 12 20z" fill="currentColor"/></svg>`,
   lamp:`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3c1.6 2 2.6 3.6 2.6 5.2A2.6 2.6 0 0 1 12 10.8a2.6 2.6 0 0 1-2.6-2.6C9.4 6.6 10.4 5 12 3z" fill="currentColor"/><path d="M4 14h16c-.6 3.6-3.8 6-8 6s-7.4-2.4-8-6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`,
-  star:`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor"/></svg>`
+  star:`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor"/></svg>`,
+  lock:`<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`
 };
 function starsHTML(n){ return `<span class="stars" role="img" aria-label="${n||0} of 3 stars">${[0,1,2].map(i=>`<i class="${i<(n||0)?"on":""}">${ICON.star}</i>`).join("")}</span>`; }
 function setStars(u){ const rec=S.U[u.id]||{}; let n=0; if((rec.trials||{}).best>=0.7) n++; if((rec.guard||{}).best>=0.9) n++; if(rec.passed) n++; S.stars[u.id]=Math.max(S.stars[u.id]||0,n); }
@@ -843,35 +858,56 @@ function resultPanel({title, right, total, xp0, secs, best, nextLabel, onNext, o
       $("#nx").onclick=onNext||onDoor; $("#door").onclick=onDoor; $("#bk").onclick=onDoor; try{ $("#nx").focus(); }catch(e){} }, "‹ Door");
 }
 
-/* the map */
+/* the journey: one card, one verb, then the map */
+function goOn(u){ S.U[u.id]=S.U[u.id]||{step:0,gq:{}}; const ni=nextStage(u); if(ni<0) return openDoor(u); runStage(u,ni); }
+function nextLine(u){ const rec=S.U[u.id]||{}, ni=nextStage(u); if(ni<0) return "Every stage of this door is done";
+  const s=STAGES[ni]; if(s.k==="read"){ const pl=readingPlan(u), at=Math.min(rec.readAt||0, pl.length-1); return at>0 ? `Reading, passage ${at+1} of ${pl.length}` : `Reading, ${pl.length} short passages`; }
+  return s.name; }
 function renderMap(){
   if(!L1){ app.innerHTML=`<div class="wrap stack">${header("Miftāḥ","Journey")}${L1_STATE==="loading"?`<p class="muted">Opening…</p>`:bookMissing()}</div>`; return; }
   checkMarks();
   const plan=L1.plan||[], ready=new Set(unitsReady().map(u=>u.id)), u=nextUnit(), due=dueReview().length, last=Object.keys(S.log).sort().pop(), gap=last?daysSince(last):0, ws=weekStart();
   const discs=[...new Set(plan.map(x=>x.discipline))];
-  const curDisc = u ? u.meta.discipline : discs[0];
-  const back = !isPaused() && gap>=3 ? `<div class="note"><b>Welcome back.</b> It has been ${gap} days. Start small: the review, then one stage of a door.</div>` : "";
-  const left = u ? STAGES.slice(0,6).filter(s=>!stageDone(u,s.k)).length : 0;
-  const cont = isPaused() ? `<div class="card main stack"><div class="eyebrow">Paused</div><h2>New doors wait until ${fmtH(S.paused)}.</h2><p class="read">Only the daily review until then.</p><button class="btn" id="resume">Resume now</button></div>`
-    : u ? `<div class="card main stack"><div class="eyebrow">${esc(u.meta.discipline)} · Door ${u.meta.unit} of 8</div><h2>${esc(u.meta.title)}</h2><p class="small muted">${esc(u.meta.subtitle||"")}</p>${doorProgress(u)}<p class="small">${left===6?"Six stages to the key.":left===1?"One stage until the key.":left+" stages until the key."}</p><button class="btn primary" id="go">${(S.U[u.id]||{}).stage?"Continue":"Open the door"}</button></div>`
-    : `<div class="card main stack"><div class="eyebrow">Level One</div><h2>Every door written so far is open.</h2><p class="read">More doors are being written. Keep the daily review; or open The Eleventh Chapter from the Shelf.</p></div>`;
-  const rvCard = due ? `<button class="card wk" id="rvw"><span class="tick"></span><span><b>Daily review</b><br><span class="when">${Math.min(due,6)} questions from doors you have opened · 5 XP each</span></span><span class="small muted">3 min</span></button>` : "";
-  const grid = `<div class="keygrid" role="img" aria-label="${(S.keys||[]).length} of 48 keys">${discs.map(d=>`<div class="krow"><span class="small muted">${esc(d)}</span><span class="kdots">${plan.filter(x=>x.discipline===d).map(x=>`<i class="${unitPassed(x.id)?"on":u&&u.id===x.id?"now":""}"></i>`).join("")}</span></div>`).join("")}</div>`;
-  const path = discs.map((d,di)=>{ const rows=plan.filter(x=>x.discipline===d); const keys=rows.filter(x=>unitPassed(x.id)).length;
-    return `<details class="card land" ${d===curDisc?"open":""}><summary><span class="land-n">${di+1}</span> <b>${esc(d)}</b> <span class="small muted">${keys} of 8 keys</span></summary><div class="doors">${rows.map(x=>{ const ok=ready.has(x.id), un=ok&&doorOpen(x.id), k=unitPassed(x.id), isNext=u&&u.id===x.id;
-      return `<button class="door ${k?"done":""} ${un?"":"locked"} ${isNext?"next":""}" data-door="${x.id}" ${un?"":"disabled"} aria-label="Door ${x.n}: ${esc(x.title)}${k?", key earned":isNext?", next":un?"":ok?", locked":", being written"}"><span class="door-n">${k?ICON.key:x.n}</span><span class="door-t">${esc(x.title)}${isNext?` <span class="pill">Next</span>`:""}</span>${k?starsHTML(S.stars[x.id]):`<span class="small muted">${ok?(un?"open":"locked"):"soon"}</span>`}</button>`; }).join("")}</div></details>`; }).join("");
-  app.innerHTML=`<div class="wrap stack">${header("Level One","Journey")}${xpBar()}${back}${cont}${rvCard}
-    <h2>The map</h2>${grid}<p class="small muted">Six lands, eight doors each. Each door: read, play the trials, face the Guardian, and earn its key.</p>${path}
-    <div class="card"><h3 style="margin-bottom:4px">Your circle</h3><div data-together>${togetherHTML()}</div>${DB&&Object.keys(PEOPLE).length<2?`<button class="btn" id="inv" style="margin-top:8px">Invite a study partner</button>`:""}</div>
-    <div class="card stack"><h3>This week</h3><button class="wk ${S.calls[ws]?"done":""}" id="call"><span class="tick"></span><span><b>Mubāḥatha</b><br><span class="when">The week’s discussion questions, with your partner or alone · 30 XP</span></span><span class="small muted">30 min</span></button>
-    <label class="small muted" for="hard">What was hard this week? <span class="muted">(your circle sees this line)</span></label><input type="text" id="hard" value="${esc(S.hard[ws]||"")}" placeholder="One line"></div>
-    ${!isPaused()&&u?`<button class="linkish" id="pause" style="align-self:center">Exams or a hard month? Pause new doors</button>`:""}${FOOT}</div>`;
-  const go=$("#go"); if(go) go.onclick=()=>openDoor(u);
+  const curDisc = S.land && discs.includes(S.land) ? S.land : (u ? u.meta.discipline : discs[0]);
+  const started = (S.xp||0)>0;
+  const back = !isPaused() && started && gap>=3 ? `<div class="note"><b>Welcome back.</b> It has been ${gap} days. One passage is enough for today.</div>` : "";
+  let cont;
+  if(isPaused()) cont=`<div class="card main stack"><div class="eyebrow">Paused</div><h2>New doors wait until ${fmtH(S.paused)}.</h2><p class="read">Only the daily review until then.</p><button class="btn" id="resume">Resume now</button></div>`;
+  else if(u){ const rec=S.U[u.id]||{}, fresh=!rec.stage && !rec.readAt;
+    cont=`<div class="card main hero stack"><div class="eyebrow">${esc(u.meta.discipline)} · Door ${u.meta.unit} of 8</div><h2>${esc(u.meta.title)}</h2>
+      ${fresh?`<p class="read muted">${esc(u.meta.subtitle||"")}</p>`:doorProgress(u)}
+      <p class="small"><span class="muted">Next:</span> <b>${esc(nextLine(u))}</b></p>
+      <button class="btn primary big" id="go">${fresh?"Start":"Continue"}</button>
+      <button class="linkish" id="door" style="align-self:center">See every stage of this door</button></div>`; }
+  else cont=`<div class="card main hero stack"><div class="eyebrow">Level One</div><h2>Every door is open.</h2><p class="read">Forty‑eight keys. The daily review keeps them. When you are ready, the next book is on the Shelf: The Eleventh Chapter, the creed read line by line with its commentary.</p><button class="btn primary big" id="shelf">Go to the Shelf</button></div>`;
+  const rvCard = due ? `<button class="card wk" id="rvw"><span class="tick"></span><span><b>Daily review</b><br><span class="when">${Math.min(due,6)} questions from doors you have opened</span></span><span class="small muted">3 min</span></button>` : "";
+  let status="";
+  if(started){ const L=levelOf(S.xp||0), si=streakInfo(), dayXP=S.xpLog[today()]||0, g=S.goal||50;
+    status=`<button class="statusline" id="stat" aria-label="Your progress: ${si.n} day streak, level ${L.n} (${esc(L.name)}), ${Math.min(dayXP,g)} of ${g} XP today">${goalRing()}<span><b>${Math.min(dayXP,g)} of ${g} XP today</b><span class="small muted">${si.rested?"Yesterday was your rest day; the streak holds.":si.atRisk?`Study today to keep your ${si.n} day streak.`:si.n?`${si.n} day streak`:"Study today to begin a streak."}</span></span><span class="lv">Level ${L.n}</span></button>`; }
+  const saveHint = JOIN_API && LINK_KEY && started && !S.hintHome ? `<div class="note stack"><span><b>Keep Miftāḥ one tap away.</b> This page is your private link. On iPhone: Share, then Add to Home Screen. On Android: the menu, then Add to Home screen.</span><button class="linkish" id="hh" style="align-self:flex-start">Done</button></div>` : "";
+  const grid = `<div class="keygrid">${discs.map(d=>{ const rows=plan.filter(x=>x.discipline===d), keys=rows.filter(x=>unitPassed(x.id)).length;
+    return `<button class="krow ${d===curDisc?"sel":""}" data-land="${esc(d)}" aria-pressed="${d===curDisc}" aria-label="${esc(d)}: ${keys} of 8 keys"><span class="kname">${esc(d)}</span><span class="kdots" aria-hidden="true">${rows.map(x=>`<i class="${unitPassed(x.id)?"on":u&&u.id===x.id?"now":""}"></i>`).join("")}</span></button>`; }).join("")}</div>`;
+  const rows=plan.filter(x=>x.discipline===curDisc);
+  const doors = `<div class="doors">${rows.map(x=>{ const ok=ready.has(x.id), un=ok&&doorOpen(x.id), k=unitPassed(x.id), isNext=u&&u.id===x.id;
+      return `<button class="door ${k?"done":""} ${un?"":"locked"} ${isNext?"next":""}" data-door="${x.id}" ${un?"":"disabled"} aria-label="Door ${x.n}: ${esc(x.title)}${k?", key earned":isNext?", next":un?"":ok?", locked":", being written"}"><span class="door-n">${k?ICON.key:x.n}</span><span class="door-t">${esc(x.title)}</span>${k?starsHTML(S.stars[x.id]):isNext?`<span class="pill">Next</span>`:un?"":`<span class="lockic" aria-hidden="true">${ICON.lock}</span>`}</button>`; }).join("")}</div>`;
+  const week = started ? `<h2 class="sec">This week</h2>
+    <div class="card stack"><button class="wk ${S.calls[ws]?"done":""}" id="call"><span class="tick"></span><span><b>Mubāḥatha</b><br><span class="when">Argue the week’s questions, with someone or on paper</span></span><span class="small muted">30 min</span></button>
+    <label class="small muted" for="hard">What was hard this week?${DB&&Object.keys(PEOPLE).length>1?` <span class="muted">(your circle sees this line)</span>`:""}</label><input type="text" id="hard" value="${esc(S.hard[ws]||"")}" placeholder="One line"></div>
+    ${DB?`<div class="card"><h3 style="margin-bottom:4px">Your circle</h3><div data-together>${togetherHTML()}</div>${Object.keys(PEOPLE).length<2?`<button class="btn" id="inv" style="margin-top:8px">Invite someone to study with you</button>`:""}</div>`:""}` : "";
+  app.innerHTML=`<div class="wrap stack">${header("Miftāḥ","Journey")}${back}${cont}${rvCard}${status}${saveHint}
+    <h2 class="sec">The map</h2><p class="small muted" style="margin-top:-6px">Six lands, eight doors each. Earn a door’s key and the next one opens.</p>${grid}${doors}
+    ${week}
+    ${!isPaused()&&u&&started?`<button class="linkish" id="pause" style="align-self:center">Exams or a hard month? Pause new doors</button>`:""}${FOOT}</div>`;
+  const go=$("#go"); if(go) go.onclick=()=>goOn(u);
+  const dr=$("#door"); if(dr) dr.onclick=()=>openDoor(u);
+  const sh=$("#shelf"); if(sh) sh.onclick=()=>{ TAB="shelf"; render(); };
+  const st=$("#stat"); if(st) st.onclick=()=>{ TAB="record"; render(); };
+  const hh=$("#hh"); if(hh) hh.onclick=()=>{ S.hintHome=true; save(); render(); };
+  app.querySelectorAll("[data-land]").forEach(b=>b.onclick=()=>{ S.land=b.dataset.land; save(); const y=window.scrollY; render(); window.scrollTo(0,y); });
   app.querySelectorAll("[data-door]").forEach(b=>b.onclick=()=>{ const x=unitsReady().find(z=>z.id===b.dataset.door); if(x) openDoor(x); });
-  const nxt=app.querySelector(".door.next"); if(nxt && !app.dataset.scrolled){ app.dataset.scrolled="1"; }
   const rv=$("#rvw"); if(rv) rv.onclick=()=>openReview(()=>renderMap());
-  $("#call").onclick=()=>{ const doneU=unitsReady().filter(x=>((S.U[x.id]||{}).keyOn||"")>=ws); openUnitCall(ws, doneU); };
-  $("#hard").onchange=e=>{ S.hard[ws]=e.target.value.trim(); save(); };
+  const cl=$("#call"); if(cl) cl.onclick=()=>{ const doneU=unitsReady().filter(x=>((S.U[x.id]||{}).keyOn||"")>=ws); openUnitCall(ws, doneU); };
+  const hd=$("#hard"); if(hd) hd.onchange=e=>{ S.hard[ws]=e.target.value.trim(); save(); };
   const ps=$("#pause"); if(ps) ps.onclick=openPause;
   const rs=$("#resume"); if(rs) rs.onclick=()=>{ S.paused=null; save(); render(); };
   const iv=$("#inv"); if(iv) iv.onclick=openInvite;
@@ -879,7 +915,7 @@ function renderMap(){
 function doorOpen(id){ const plan=(L1&&L1.plan)||[], i=plan.findIndex(x=>x.id===id); if(i<=0) return true; const prev=plan[i-1]; return unitPassed(prev.id) || !unitsReady().some(x=>x.id===prev.id) && prev.discipline!==plan[i].discipline; }
 
 /* a door: the stages of one unit */
-const STAGES=[{k:"read",name:"Read",sub:"Three lessons, with a check after each passage",xp:"5 XP a check"},{k:"quran",name:"The Qurʾān speaks",sub:"The āyāt behind this door",xp:"20 XP",step:5},{k:"scholar",name:"Scholar spotlight",sub:"The scholar whose work anchors it",xp:"20 XP",step:6},{k:"words",name:"What the word carries",sub:"The words, and a matching round",xp:"20 XP",step:7},{k:"trials",name:"Trials",sub:"Rounds of eight; three hearts each",xp:"10 XP a new right answer"},{k:"guardian",name:"The Guardian",sub:"The hardest questions; eighty percent wins the key",xp:"100 XP and the key"},{k:"scroll",name:"The Scroll",sub:"The written assessment you mark yourself: the third star",xp:"50 XP",step:8},{k:"journal",name:"Journal",sub:"Three reflections, for you alone",xp:"20 XP",step:9},{k:"source",name:"The source behind this door",sub:"The book, and who wrote it",xp:"10 XP",step:10}];
+const STAGES=[{k:"read",name:"Read",sub:"Three lessons in short passages, a quick check after each",xp:"5 XP a check"},{k:"quran",name:"The Qurʾān speaks",sub:"The āyāt behind this door",xp:"20 XP",step:5},{k:"scholar",name:"Scholar spotlight",sub:"The scholar whose work anchors it",xp:"20 XP",step:6},{k:"words",name:"What the word carries",sub:"The words, and a matching round",xp:"20 XP",step:7},{k:"trials",name:"Trials",sub:"Rounds of eight questions, three hearts",xp:"10 XP a new right answer"},{k:"guardian",name:"The Guardian",sub:"The hardest questions: eight in ten wins the key",xp:"100 XP and the key"},{k:"scroll",name:"The Scroll",sub:"A written test you mark yourself, for the third star",xp:"50 XP",step:8},{k:"journal",name:"Journal",sub:"Three reflections, for you alone",xp:"20 XP",step:9},{k:"source",name:"The source behind this door",sub:"The book, and who wrote it",xp:"10 XP",step:10}];
 function stageDone(u,k){ const rec=S.U[u.id]||{}; if(k==="guardian") return !!rec.key; if(k==="scroll") return !!rec.passed; return !!(rec.done||{})[k]; }
 function stageOpen(u,i){ if(i===0) return true; const k=STAGES[i].k; if(["scroll","journal","source"].includes(k)) return stageDone(u,"guardian"); return stageDone(u,STAGES[i-1].k); }
 function nextStage(u){ for(let i=0;i<STAGES.length;i++) if(!stageDone(u,STAGES[i].k) && stageOpen(u,i)) return i; return -1; }
@@ -894,15 +930,17 @@ function runStage(u,i){ const s=STAGES[i], rec=S.U[u.id];
   openUnit(u, s.step, ()=>{ if(s.k==="scroll"){ if(rec.passed){ markStage(u,"scroll",50); setStars(u); } } else markStage(u, s.k, s.k==="source"?10:20);
     const ni=nextStage(u); resultPanel({title:s.name, xp0, secs:(Date.now()-t0)/1000, nextLabel: ni>=0?"Next: "+STAGES[ni].name:"Back to the map", onNext: ni>=0?()=>runStage(u,ni):()=>{ closePanel(); }, onDoor:()=>openDoor(u)}); });
 }
+const STAGE_GROUPS=[["Learn","Read the door, then its Qurʾān, its scholar and its words",[0,1,2,3]],["Prove it","Win a trial round, then face the Guardian for the key",[4,5]],["Make it yours","After the key: write, reflect, and meet the source",[6,7,8]]];
 function openDoor(u){
   const rec=S.U[u.id]=S.U[u.id]||{step:0,gq:{}}, ni=nextStage(u);
-  openPanel(`<div class="eyebrow">${esc(u.meta.discipline)} · Door ${u.meta.unit} of ${u.meta.of}</div><h1>${esc(u.meta.title)}</h1><p class="read muted">${esc(u.meta.subtitle||"")}</p>${u.meta.anchor?`<p class="read">${rich(u.meta.anchor)}</p>`:""}
-    <div class="row">${rec.key?`<span class="pill"><span class="ic">${ICON.key}</span> Key earned</span>`:""}${starsHTML(S.stars[u.id])}<button class="linkish" id="sg">Study guide</button></div>
-    ${ni>=0?`<button class="btn primary" id="cont">${rec.stage?"Continue":"Begin"}: ${esc(STAGES[ni].name)}</button>`:""}
-    <div class="stages">${STAGES.map((s,i)=>{ const done=stageDone(u,s.k), open=stageOpen(u,i);
-      return `<button class="stage ${done?"done":""} ${i===ni?"next":""}" data-st="${i}" ${open?"":"disabled"}><span class="dot">${done?"✓":i+1}</span><span><b>${esc(s.name)}</b><span class="sub">${esc(s.sub)}</span></span><span class="small muted">${open?esc(s.xp):"locked"}</span></button>`; }).join("")}</div>
-    ${rec.key?`<div class="card stack"><b>Now explain this door to someone</b><p class="small">Miftāḥ can test you. Only a person can hear you explain it. Tell a friend, a sibling or your study partner what you learned behind this door, and where it comes from.</p>${rec.told?`<p class="small muted">You explained it on ${fmt(rec.told)}.</p>`:`<button class="btn" id="told">I explained it · 30 XP</button>`}</div>`:""}
-    <button class="btn ghost" id="rep">Report a problem in this door</button>`, ()=>{
+  const stageBtn=(i)=>{ const s=STAGES[i], done=stageDone(u,s.k), open=stageOpen(u,i);
+    return `<button class="stage ${done?"done":""} ${i===ni?"next":""}" data-st="${i}" ${open?"":"disabled"} aria-label="${esc(s.name)}${done?", done":i===ni?", next":open?"":", locked"}"><span class="dot">${done?"✓":i+1}</span><span><b>${esc(s.name)}</b><span class="sub">${esc(s.sub)}</span></span>${open||done?"":`<span class="lockic" aria-hidden="true">${ICON.lock}</span>`}</button>`; };
+  openPanel(`<div class="eyebrow">${esc(u.meta.discipline)} · Door ${u.meta.unit} of ${u.meta.of}</div><h1>${esc(u.meta.title)}</h1><p class="read muted">${esc(u.meta.subtitle||"")}</p>${u.meta.anchor?`<blockquote class="read">${rich(u.meta.anchor)}</blockquote>`:""}
+    ${rec.key||S.stars[u.id]?`<div class="row">${rec.key?`<span class="pill"><span class="ic">${ICON.key}</span> Key earned</span>`:""}${starsHTML(S.stars[u.id])}</div>`:""}
+    ${ni>=0?`<button class="btn primary big" id="cont">${rec.stage?"Continue":"Start"}: ${esc(STAGES[ni].name)}</button>`:""}
+    ${STAGE_GROUPS.map(([h,sub,ix])=>`<div class="sgroup"><h3>${h}</h3><p class="small muted">${sub}</p><div class="stages">${ix.map(stageBtn).join("")}</div></div>`).join("")}
+    ${rec.key?`<div class="card stack moment"><b>Now explain this door to someone</b><p class="small">Miftāḥ can test you. Only a person can hear you explain it. Tell a friend, a sibling or your study partner what you learned behind this door, and where it comes from.</p>${rec.told?`<p class="small muted">You explained it on ${fmt(rec.told)}.</p>`:`<button class="btn" id="told">I explained it</button>`}</div>`:""}
+    <div class="row" style="justify-content:space-between"><button class="linkish" id="sg">Study guide</button><button class="linkish" id="rep">Report a problem</button></div>`, ()=>{
     $("#sg").onclick=()=>{ openStudyGuide(u); $("#bk").onclick=()=>openDoor(u); };
     $("#rep").onclick=()=>{ openReportUnit(u); $("#bk").onclick=()=>openDoor(u); };
     const c=$("#cont"); if(c) c.onclick=()=>runStage(u,ni);
@@ -949,7 +987,8 @@ function qHTML(it){
 }
 /* wireQ(it, ready, done): ready(true) shows Check; done(ok, why) reports the verdict */
 function wireQ(it, ready, done){
-  const why=(ok,chosen)=>`${!ok&&it.type==="mcq"&&it.whynot&&it.whynot[chosen]?rich(it.whynot[chosen])+" ":""}${rich(it.why||"")}${it.src?` <span class="src">${esc(it.src)}</span>`:""}`;
+  const srcShown=()=>{ if(!it.src) return false; const pg=(it.src.match(/(vol\. [^,;)]+, )?pp?\. [\d]+( to [\d]+)?/)||[])[0]; return !(pg && (it.why||"").includes(pg)); };
+  const why=(ok,chosen)=>`${!ok&&it.type==="mcq"&&it.whynot&&it.whynot[chosen]?rich(it.whynot[chosen])+" ":""}${rich(it.why||"")}${srcShown()?` <span class="src">${esc(it.src)}</span>`:""}`;
   let sel=null;
   const mark=(sels, isRight)=>{ panel.querySelectorAll(sels).forEach(x=>{ x.disabled=true; if(isRight(x)){ x.classList.add("right"); x.insertAdjacentText("afterbegin","✓ "); } else if(x.getAttribute("aria-pressed")==="true"){ x.classList.add("wrong"); x.insertAdjacentText("afterbegin","✗ "); } }); };
   if(it.type==="mcq"||it.type==="tf"){
@@ -1191,17 +1230,15 @@ function renderShelf(){
       return `<button class="lesson-row ${r.passed?"done":""}" data-l="${n}" ${un?"":"disabled"} aria-label="Lesson ${n}, ${esc(l.title)}${r.passed?", passed":un?"":", locked"}"><span class="n">${r.passed?"✓":n}</span><span>${esc(l.title)}</span><span class="small muted">${r.passed?r.score:un?"open":""}</span></button>`; }).join("")}</div>`; }).join(""); }
   const plan = (L1&&L1.plan)||[], ready=new Set(unitsReady().map(u=>u.id));
   const discs=[...new Set(plan.map(x=>x.discipline))];
-  const lvl1 = L1 ? discs.map((d,di)=>`<details class="card" ${di===0?"open":""}><summary style="cursor:pointer"><b>${di+1}. ${esc(d)}</b> <span class="small muted">${plan.filter(x=>x.discipline===d&&ready.has(x.id)).length} of 8 ready</span></summary><div style="margin-top:6px">${plan.filter(x=>x.discipline===d).map(x=>{ const r=S.U[x.id]||{}, ok=ready.has(x.id);
-      return `<button class="lesson-row ${r.passed?"done":""}" data-u="${x.id}" ${ok?"":"disabled"}><span class="n">${r.passed?"✓":x.n}</span><span>${esc(x.title)}</span><span class="small muted">${r.passed?(r.score||"")+(r.score?" pts":""):ok?"open":"being written"}</span></button>`; }).join("")}</div></details>`).join("") : bookMissing();
+  const nk=(S.keys||[]).length;
+  const lvl1 = L1 ? `<div class="card stack main"><div class="book"><div class="spine" lang="ar">١</div><div><div class="eyebrow">Level One · Foundations</div><h2>The Journey</h2><p class="small muted">Six lands, forty‑eight doors, in the order the tradition builds a person: the man, then the message, then the practice, then the method.</p></div></div><div class="meter" role="img" aria-label="${nk} of 48 keys"><i style="width:${Math.round(100*nk/48)}%"></i></div><p class="small muted">${nk} of 48 keys</p>${cur==="level1"?`<button class="btn primary" id="toMap">Go to the map</button>`:`<button class="btn" id="toL1">Study this now</button>`}</div>` : bookMissing();
   app.innerHTML=`<div class="wrap stack">${header("Basma Press","The shelf")}
-    <div class="row" style="justify-content:space-between"><h2>Level One · Foundations</h2>${cur==="level1"?`<span class="pill">Studying now</span>`:`<button class="btn" id="toL1">Study this now</button>`}</div>
-    <p class="read muted">Six disciplines in the order the tradition builds a person: the man, then the message, then the practice, then the method. Eight units each.</p>
     ${lvl1}
-    <div class="row" style="justify-content:space-between;margin-top:10px"><h2>Level Two · The texts</h2>${cur==="bab"?`<span class="pill">Studying now</span>`:""}</div>
+    <div class="row" style="justify-content:space-between;margin-top:10px"><h2 class="sec">Level Two · The texts</h2>${cur==="bab"?`<span class="pill">Studying now</span>`:""}</div>
     <p class="read muted">The classical set texts themselves, read line by line through their commentaries, as the ḥawza reads them. Best begun after Level One ʿAqīdah.</p>
     ${BOOK?`<div class="row"><button class="btn" id="srch">Search the book</button><button class="btn" id="terms">Terms (${glossary().length})</button></div>`:""}
     <div class="card stack"><div class="book"><div class="spine" lang="ar">١١</div><div><div class="eyebrow">ʿAqīdah · Level Two</div><h2>The Eleventh Chapter</h2><p class="small muted">al‑ʿAllāma al‑Ḥillī (d. 726 AH / 1325 CE), with al‑Miqdād al‑Suyūrī (d. 826 AH / 1423 CE). 26 lessons.</p></div></div>${cur==="bab"?"":`<button class="btn" id="toBab">Study this now</button>`}${BOOK?list:""}</div>
-    <h2>Level Three, planned</h2>
+    <h2 class="sec">Level Three, planned</h2>
     <p class="small muted">“Finish the book in one art before you move on. Beware moving from book to book and from art to art without cause: it is a sign of boredom and of failure.” <span class="src">Munyat al‑Murīd, ed. al‑Mukhtārī, pp. 231 to 232. English ours.</span></p>
     ${later.filter(b=>b.year>=2).map(b=>`<div class="book" style="padding:6px 0"><div class="spine soon" lang="ar">${b.spine}</div><div><div class="eyebrow">${esc(b.discipline)}</div><h3>${esc(b.title)}</h3><p class="small muted">${esc(b.author)}</p></div></div>`).join("")}
     ${FOOT}</div>`;
@@ -1210,6 +1247,7 @@ function renderShelf(){
   const tm=$("#terms"); if(tm) tm.onclick=openGlossary;
   const sr=$("#srch"); if(sr) sr.onclick=openSearch;
   const t1=$("#toL1"); if(t1) t1.onclick=()=>{ S.path="level1"; save(); TAB="today"; render(); };
+  const tm2=$("#toMap"); if(tm2) tm2.onclick=()=>{ TAB="today"; render(); };
   const tb=$("#toBab"); if(tb) tb.onclick=()=>{ if(!confirm("Make The Eleventh Chapter your current study? One book at a time: Level One waits, and your progress in it is kept.")) return; S.path="bab"; save(); TAB="today"; render(); };
 }
 function glossary(){
@@ -1285,15 +1323,15 @@ function renderRecord(){
   app.innerHTML=`<div class="wrap stack">${header("Your record","Record")}
     ${(()=>{ const up=unitsReady().filter(u=>unitPassed(u.id)); return `<div class="grid2"><div class="card"><div class="big-num">${up.length}</div><div class="small muted">Level One units passed of 48</div></div><div class="card"><div class="big-num">${lp.length}</div><div class="small muted">lessons of The Eleventh Chapter</div></div></div>${up.length?`<div class="card"><h3>Level One</h3><table><tbody>${up.map(u=>{ const x=S.U[u.id]; return `<tr><td>${esc(u.meta.discipline)} ${u.meta.unit}. ${esc(u.meta.title)}</td><td>${x.score??""} points</td><td class="small muted">${x.passedOn?fmtH(x.passedOn):""}</td></tr>`; }).join("")}</tbody></table></div>`:""}`; })()}
     ${S.why?`<div class="card"><div class="eyebrow">Why I am doing this</div><p class="read" style="margin-top:6px">${esc(S.why)}</p>${(S.whyHist||[]).length>1?`<details><summary class="small muted" style="cursor:pointer">Renewed ${S.whyHist.length-1} time${S.whyHist.length===2?"":"s"}</summary><ul class="small read">${S.whyHist.map(h=>`<li>${fmt(h.on)}: ${h.kept?"kept":esc(h.t)}</li>`).join("")}</ul></details>`:""}</div>`:""}
-    <div class="card"><h3 style="margin-bottom:4px">Together</h3><div data-together>${togetherHTML()}</div></div>
-    <div class="card stack"><h3>Marks</h3>${MARKS.map(m=>`<div class="mark ${(S.marks||{})[m.id]?"on":""}"><span class="ic">${(S.marks||{})[m.id]?ICON.star:""}</span><span><b>${esc(m.name)}</b><br><span class="small muted">${esc(m.line)}${(S.marks||{})[m.id]?" · "+fmtH(S.marks[m.id]):""}</span></span></div>`).join("")}</div>
+    ${DB&&Object.keys(PEOPLE).length>1?`<div class="card"><h3 style="margin-bottom:4px">Your circle</h3><div data-together>${togetherHTML()}</div></div>`:""}
+    ${(()=>{ const got=MARKS.filter(m=>(S.marks||{})[m.id]), rest=MARKS.filter(m=>!(S.marks||{})[m.id]); const row=(m,on)=>`<div class="mark ${on?"on":""}"><span class="ic">${on?ICON.star:""}</span><span><b>${esc(m.name)}</b><br><span class="small muted">${esc(m.line)}${on?" · "+fmtH(S.marks[m.id]):""}</span></span></div>`;
+      return `<div class="card stack"><h3>Marks</h3>${got.length?got.map(m=>row(m,true)).join(""):`<p class="small muted">None yet. Your first comes with your first key.</p>`}${rest.length?`<details><summary class="small muted" style="cursor:pointer">${rest.length} still to find</summary><div class="stack" style="margin-top:8px">${rest.map(m=>row(m,false)).join("")}</div></details>`:""}</div>`; })()}
     ${exams.length?`<div class="card"><h3>Exams</h3><table><tbody>${exams.map(x=>`<tr><td>${esc(x.t)}</td><td>${x.e.passed?"passed, "+x.e.score+"%":"best "+x.e.best+"%"}</td><td class="small muted">${x.e.on?fmtH(x.e.on):""}</td></tr>`).join("")}</tbody></table></div>`:""}
     ${tq.length?`<details class="card"><summary style="cursor:pointer"><b>My taqrīrs (${tq.length})</b></summary><div class="stack" style="margin-top:10px">${tq.map(l=>{ const r=S.L[LK(l.n)]; return `<div><b>Lesson ${l.n}. ${esc(l.title)}</b><p class="read" style="white-space:pre-wrap;margin-top:4px">${esc(r.taqrir)}</p><p class="small muted">${r.taqrirOn?fmtH(r.taqrirOn):""}${r.score?" · "+r.score:""}</p></div>`; }).join("")}</div></details>`:""}
     ${(BOOK&&lp.length)||Object.values(S.U||{}).some(x=>x.passed)?`<button class="btn" id="print">Print my record</button>`:""}
     ${LINK_KEY&&API?`<details class="card"><summary style="cursor:pointer"><b>My private link</b></summary><div class="stack" style="margin-top:10px"><p class="small muted">This link opens your Miftāḥ on any phone or computer. Keep it to yourself: whoever has it can see and change your progress.</p><input type="text" readonly value="${esc(myLink())}"><div class="row"><button class="btn" id="cpl">Copy my link</button><button class="btn" id="inv2">Invite a study partner</button></div><p class="small muted" id="lmsg" aria-live="polite"></p></div></details>`:""}
     <details class="card"><summary style="cursor:pointer"><b>Settings and backup</b></summary><div class="stack" style="margin-top:10px">
       <label class="small muted" for="lb">My name, as my study partner sees it</label><input type="text" id="lb" value="${esc(S.label)}">
-      <label class="small muted" for="mo">My moment</label><input type="text" id="mo" value="${esc(S.moment||"")}">
       <div class="stack" style="gap:6px"><span class="small muted">Daily goal</span><div class="chips" role="group" aria-label="Daily goal">${GOALS.map(([n,nm,d])=>`<button class="chip" data-goal="${n}" aria-pressed="${(S.goal||50)===n}" title="${esc(d)}">${nm} · ${n} XP</button>`).join("")}</div><span class="small muted">${esc((GOALS.find(x=>x[0]===(S.goal||50))||GOALS[1])[2])}.</span></div>
       <div class="switch"><span class="small muted">Sounds</span><button class="toggle" role="switch" id="snd" aria-checked="${S.sound!==false}" aria-label="Sounds"></button></div>
       <div class="switch"><span class="small muted">Reading size</span><div class="chips" role="group" aria-label="Reading size">${["Smaller","Normal","Larger"].map((nm,i)=>`<button class="chip" data-sz="${i}" aria-pressed="${(S.size??1)===i}">${nm}</button>`).join("")}</div></div>
@@ -1317,7 +1355,7 @@ function renderRecord(){
       <p><b>Edition</b> ${esc(BOOK.rev)}${BOOK.built?", "+esc(BOOK.built):""}.</p>
       ${ch.length?`<p><b>Changes</b></p><ul>${ch.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`:""}</div></details>`:""}
     ${FOOT}</div>`;
-  $("#sv").onclick=()=>{ S.label=$("#lb").value.trim(); S.moment=$("#mo").value.trim(); save(); $("#msg").textContent="Saved."; };
+  $("#sv").onclick=()=>{ S.label=$("#lb").value.trim(); save(); $("#msg").textContent="Saved."; };
   const cpl=$("#cpl"); if(cpl) cpl.onclick=()=>copy(myLink(), $("#lmsg"));
   const iv2=$("#inv2"); if(iv2) iv2.onclick=openInvite;
   app.querySelectorAll("[data-sz]").forEach(b=>b.onclick=()=>{ S.size=+b.dataset.sz; applySize(); save(); renderRecord(); });
