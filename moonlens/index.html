@@ -7,35 +7,50 @@
 <meta name="description" content="Moonlens: a study game for the oral biology final. Name every slide of the practical, then drill the theory.">
 <meta property="og:title" content="Moonlens · Oral biology final">
 <meta property="og:description" content="Every arrow and circle from the practical revision file with the names hidden, an atlas of look alikes, theory questions and a mock practical.">
-<meta name="theme-color" content="#F6F0FF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#140E22" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23241A3D'/%3E%3Cpath d='M14 21h10v7c0 3-2 5-5 5s-5-2-5-5z' fill='%23FFF4E6'/%3E%3Cpath d='M6 21C6 12 12 7 19 7s13 5 13 14c0 2-2 2-3 2H9c-1 0-3 0-3-2z' fill='%23A77BF3'/%3E%3Ccircle cx='13' cy='14' r='2' fill='%23fff'/%3E%3Ccircle cx='22' cy='11' r='1.600' fill='%23fff'/%3E%3Ccircle cx='29' cy='27' r='4' fill='none' stroke='%23F5A6D0' stroke-width='2'/%3E%3Cpath d='M32 30l4 4' stroke='%23F5A6D0' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- card -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/moonlens/">
+<meta property="og:site_name" content="Moonlens">
+<meta property="og:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/moonlens/card.jpg">
+<meta property="og:image:secure_url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/moonlens/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/moonlens/card.jpg">
+<link rel="apple-touch-icon" href="icon180.png">
+<!-- /card -->
+
+
+<meta name="theme-color" content="#FFF9EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1408" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%233A2A08'/%3E%3Cpath d='M14 21h10v7c0 3-2 5-5 5s-5-2-5-5z' fill='%23FFF4E6'/%3E%3Cpath d='M6 21C6 12 12 7 19 7s13 5 13 14c0 2-2 2-3 2H9c-1 0-3 0-3-2z' fill='%23E3A21A'/%3E%3Ccircle cx='13' cy='14' r='2' fill='%23fff'/%3E%3Ccircle cx='22' cy='11' r='1.600' fill='%23fff'/%3E%3Ccircle cx='29' cy='27' r='4' fill='none' stroke='%23F5A6D0' stroke-width='2'/%3E%3Cpath d='M32 30l4 4' stroke='%23F5A6D0' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Moonlens</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
 <style>
 :root{
-  --bg:#F6F0FF;--surface:#FFFFFF;--sunk:#EEE4FB;--ink:#2A1A40;--muted:#6E5C88;--line:#E3D5F6;
-  --wax:#8A3FD1;--wax-soft:#F2E8FF;--on-wax:#FFFFFF;--stone:#EC5FAE;--stone-soft:#FFE8F4;
-  --good:#23855B;--good-soft:#E3F6EC;--bad:#C93868;--bad-soft:#FFE6EF;
-  --scrim:rgba(20,10,36,.95);--on-scrim:#F6F0FF;--shadow:rgba(90,40,150,.14);
-  --pip-cap:#9B59E0;--pip-stem:#FFF3E8;--pip-eye:#2A1A40;--pip-blush:#F7A1C9;--pip-dot:#FFFFFF;
+  --bg:#FFF9EC;--surface:#FFFFFF;--sunk:#FAEFD4;--ink:#2F2410;--muted:#6E5E3E;--line:#F0E0B8;
+  --wax:#956500;--wax-soft:#FFF1CC;--on-wax:#FFFFFF;--stone:#C2563A;--stone-soft:#FCE6DE;
+  --good:#23855B;--good-soft:#E3F6EC;--bad:#C93838;--bad-soft:#FDE6E6;
+  --scrim:rgba(30,22,6,.95);--on-scrim:#FFF9EC;--shadow:rgba(150,100,10,.16);
+  --pip-cap:#E3A21A;--pip-stem:#FFF3E8;--pip-eye:#2F2410;--pip-blush:#F7A98F;--pip-dot:#FFFFFF;
   --f-d:"Fredoka","Avenir Next",system-ui,sans-serif;
   --f-b:"Nunito","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#140E22;--surface:#1E1633;--sunk:#291F43;--ink:#F2EAFF;--muted:#B5A4D0;--line:#382B57;
-  --wax:#C79BFF;--wax-soft:#31214D;--on-wax:#1A0F2C;--stone:#FF8FCB;--stone-soft:#3F1F39;
-  --good:#5FD39C;--good-soft:#15342A;--bad:#FF7EA6;--bad-soft:#40192B;
-  --scrim:rgba(8,4,16,.96);--on-scrim:#F2EAFF;--shadow:rgba(0,0,0,.35);
-  --pip-cap:#B07CF0;--pip-stem:#FFF3E8;--pip-eye:#2A1A40;--pip-blush:#F7A1C9;--pip-dot:#FFFFFF;color-scheme:dark}}
+  --bg:#1A1408;--surface:#251C0C;--sunk:#302512;--ink:#FBF3E0;--muted:#C8B68E;--line:#3E3119;
+  --wax:#F2C14E;--wax-soft:#3A2D0F;--on-wax:#241A05;--stone:#FF9E7A;--stone-soft:#3D2219;
+  --good:#5FD39C;--good-soft:#15342A;--bad:#FF8A8A;--bad-soft:#401A1A;
+  --scrim:rgba(10,8,2,.96);--on-scrim:#FBF3E0;--shadow:rgba(0,0,0,.35);
+  --pip-cap:#EBB33C;--pip-stem:#FFF3E8;--pip-eye:#2F2410;--pip-blush:#F7A98F;--pip-dot:#FFFFFF;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#140E22;--surface:#1E1633;--sunk:#291F43;--ink:#F2EAFF;--muted:#B5A4D0;--line:#382B57;
-  --wax:#C79BFF;--wax-soft:#31214D;--on-wax:#1A0F2C;--stone:#FF8FCB;--stone-soft:#3F1F39;
-  --good:#5FD39C;--good-soft:#15342A;--bad:#FF7EA6;--bad-soft:#40192B;
-  --scrim:rgba(8,4,16,.96);--on-scrim:#F2EAFF;--shadow:rgba(0,0,0,.35);
-  --pip-cap:#B07CF0;--pip-stem:#FFF3E8;--pip-eye:#2A1A40;--pip-blush:#F7A1C9;--pip-dot:#FFFFFF;color-scheme:dark}
+  --bg:#1A1408;--surface:#251C0C;--sunk:#302512;--ink:#FBF3E0;--muted:#C8B68E;--line:#3E3119;
+  --wax:#F2C14E;--wax-soft:#3A2D0F;--on-wax:#241A05;--stone:#FF9E7A;--stone-soft:#3D2219;
+  --good:#5FD39C;--good-soft:#15342A;--bad:#FF8A8A;--bad-soft:#401A1A;
+  --scrim:rgba(10,8,2,.96);--on-scrim:#FBF3E0;--shadow:rgba(0,0,0,.35);
+  --pip-cap:#EBB33C;--pip-stem:#FFF3E8;--pip-eye:#2F2410;--pip-blush:#F7A98F;--pip-dot:#FFFFFF;color-scheme:dark}
 
 *{box-sizing:border-box}
 body{margin:0;background:
@@ -215,6 +230,8 @@ nav.tabs button[aria-current="page"]{color:var(--wax);background:var(--wax-soft)
 #zoomer img{display:block;width:230%;max-width:none}
 #zoomer .zx{flex:none;margin:10px auto calc(12px + env(safe-area-inset-bottom,0px));border:0;border-radius:99px;background:var(--on-scrim);color:var(--pip-eye);font-weight:800;padding:11px 26px;min-height:46px}
 #zoomer p{flex:none;color:var(--on-scrim);text-align:center;font-size:.8rem;padding:8px 16px 0;opacity:.8}
+
+.btn.wax{background:linear-gradient(135deg,var(--wax),color-mix(in srgb,var(--wax) 60%,#F2B33D))}
 
 </style>
 <div class="app">
