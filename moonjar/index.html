@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Moonjar: a study game for the pathology practical. Name each slide and jar, then say what it shows.">
+<meta property="og:title" content="Moonjar · Patho practical · Wed 9 Dec">
+<meta property="og:description" content="For Farah, with love. 17 stations for Wednesday: tissue renewal, TB slides 1 to 5, circulatory slides and jars. Read, fill, write from memory, examiner questions and a mock practical.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/moonjar/">
+<meta property="og:site_name" content="Moonjar">
+<meta property="og:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/moonjar/card.jpg">
+<meta property="og:image:secure_url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/moonjar/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/moonjar/card.jpg">
+<meta name="theme-color" content="#FFF5F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C0C10" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%233A0D16'/%3E%3Cpath d='M14 21h10v7c0 3-2 5-5 5s-5-2-5-5z' fill='%23FFF4E6'/%3E%3Cpath d='M6 21C6 12 12 7 19 7s13 5 13 14c0 2-2 2-3 2H9c-1 0-3 0-3-2z' fill='%23E0354F'/%3E%3Ccircle cx='13' cy='14' r='2' fill='%23fff'/%3E%3Ccircle cx='22' cy='11' r='1.6' fill='%23fff'/%3E%3Crect x='26' y='25' width='9' height='10' rx='2' fill='%23CFEFF2'/%3E%3Crect x='25' y='23' width='11' height='3' rx='1' fill='%23C9A2FF'/%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Moonjar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{
+  --bg:#FFF5F4;--surface:#FFFFFF;--sunk:#FBE6E4;--ink:#33121A;--muted:#75525A;--line:#F3D4D2;
+  --wax:#C2203F;--wax-soft:#FFE4E7;--on-wax:#FFFFFF;--stone:#7B4BD1;--stone-soft:#EFE6FF;
+  --good:#1E7F45;--good-soft:#E2F5E9;--bad:#9A5600;--bad-soft:#FFF0D6;
+  --scrim:rgba(28,8,12,.95);--on-scrim:#FFF5F4;--shadow:rgba(160,30,50,.13);
+  --pip-cap:#E0354F;--pip-stem:#FFF3E8;--pip-eye:#33121A;--pip-blush:#FFA894;--pip-dot:#FFFFFF;
+  --f-d:"Fredoka","Avenir Next",system-ui,sans-serif;
+  --f-b:"Nunito","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1C0C10;--surface:#2A141A;--sunk:#361B22;--ink:#FFECEE;--muted:#D3A9B0;--line:#4A2530;
+  --wax:#FF7A8E;--wax-soft:#4A1A26;--on-wax:#2B0A12;--stone:#C9A2FF;--stone-soft:#33214D;
+  --good:#6AD39A;--good-soft:#14321F;--bad:#FFB85C;--bad-soft:#3A2A10;
+  --scrim:rgba(12,3,5,.96);--on-scrim:#FFECEE;--shadow:rgba(0,0,0,.35);
+  --pip-cap:#F0566D;--pip-stem:#FFF3E8;--pip-eye:#33121A;--pip-blush:#FFA894;--pip-dot:#FFFFFF;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C0C10;--surface:#2A141A;--sunk:#361B22;--ink:#FFECEE;--muted:#D3A9B0;--line:#4A2530;
+  --wax:#FF7A8E;--wax-soft:#4A1A26;--on-wax:#2B0A12;--stone:#C9A2FF;--stone-soft:#33214D;
+  --good:#6AD39A;--good-soft:#14321F;--bad:#FFB85C;--bad-soft:#3A2A10;
+  --scrim:rgba(12,3,5,.96);--on-scrim:#FFECEE;--shadow:rgba(0,0,0,.35);
+  --pip-cap:#F0566D;--pip-stem:#FFF3E8;--pip-eye:#33121A;--pip-blush:#FFA894;--pip-dot:#FFFFFF;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(900px 480px at 110% -10%, color-mix(in srgb,var(--wax) 16%,transparent), transparent 60%),
+  radial-gradient(700px 420px at -10% 105%, color-mix(in srgb,var(--stone) 12%,transparent), transparent 60%),
+  var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.5;
+  -webkit-text-size-adjust:100%;overflow-x:hidden}
+.app{max-width:580px;margin:0 auto;padding-block:14px 110px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3,.fd{font-family:var(--f-d);text-wrap:balance;margin:0;line-height:1.2}
+h2{font-size:1.5rem;font-weight:600}h3{font-size:1.08rem;font-weight:600;margin:22px 0 10px}
+p{margin:0}ul{margin:0;padding-left:1.15em}li{margin:3px 0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--wax) 55%,transparent);outline-offset:2px}
+.muted{color:var(--muted)}.small{font-size:.86rem}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--wax);font-weight:800}
+
+header.top{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+header.top .mark{width:34px;height:34px;flex:none}
+header.top h1{font-size:1.4rem;font-weight:700;background:linear-gradient(90deg,var(--wax),var(--stone));-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top span:last-child{margin-left:auto;font-size:.8rem;color:var(--muted);font-weight:700}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 6px 22px var(--shadow)}
+.hero{display:flex;flex-direction:column;gap:12px;background:linear-gradient(140deg,var(--surface),var(--wax-soft))}
+.hero h2{font-size:1.62rem}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 18px;font-weight:800;min-height:46px}
+.btn.wax{border:0;color:var(--on-wax);background:linear-gradient(135deg,var(--wax),color-mix(in srgb,var(--wax) 68%,var(--stone)));box-shadow:0 5px 16px color-mix(in srgb,var(--wax) 32%,transparent)}
+.btn.big{width:100%;min-height:54px;font-size:1.08rem;font-family:var(--f-d);font-weight:600}
+.btn:active{transform:scale(.985)}
+.link{border:0;background:none;padding:6px 2px;color:var(--wax);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+.boxhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.boxhead b{font-family:var(--f-d);font-weight:600;font-size:1.05rem}
+.boxhead span{font-variant-numeric:tabular-nums;font-weight:800;color:var(--wax)}
+.bar{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--wax),var(--stone));transition:width .4s ease}
+.gems{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.gems i{width:12px;height:12px;border-radius:50%;background:var(--sunk);border:1px solid var(--line)}
+.gems i.on{background:radial-gradient(circle at 35% 30%,var(--pip-dot) 0 14%,var(--wax) 60%);border-color:var(--wax);box-shadow:0 0 8px color-mix(in srgb,var(--wax) 55%,transparent)}
+.mt{margin-top:14px}
+
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;min-height:60px}
+.row .grow{flex:1;min-width:0}
+.row b{display:block;font-family:var(--f-d);font-weight:600}
+.row small{display:block;color:var(--muted);font-size:.84rem}
+.row .n{font-variant-numeric:tabular-nums;font-weight:800;color:var(--wax);font-size:.9rem;white-space:nowrap}
+.row .chev{color:var(--muted);font-size:1.2rem}
+.row .mini{height:5px;border-radius:9px;background:var(--sunk);margin-top:7px;overflow:hidden}
+.row .mini i{display:block;height:100%;background:var(--wax);border-radius:9px}
+.foot{margin-top:26px;text-align:center;color:var(--muted);font-size:.86rem}
+
+/* segmented */
+.seg{display:flex;background:var(--sunk);border-radius:999px;padding:4px;gap:4px;margin:12px 0 16px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px 6px;font-weight:800;font-size:.92rem;color:var(--muted);min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--wax);box-shadow:0 2px 8px var(--shadow)}
+
+/* atlas */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.spec{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden}
+.spec img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sunk)}
+.spec b{font-family:var(--f-d);font-weight:600;font-size:.95rem;padding:9px 11px 0;line-height:1.25}
+.spec small{color:var(--muted);padding:2px 11px 10px;font-size:.8rem}
+.spec .star{position:absolute;top:7px;right:7px;background:var(--wax);color:var(--on-wax);border-radius:99px;font-size:.72rem;font-weight:800;padding:2px 8px}
+.twin{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.twin h3{margin:0}
+.trow{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:0;background:var(--sunk);border-radius:14px;padding:8px}
+.trow img{width:64px;height:48px;object-fit:cover;border-radius:9px;flex:none;background:var(--line)}
+.trow b{display:block;font-family:var(--f-d);font-weight:600;font-size:.95rem}
+.trow span{display:block;font-size:.86rem;color:var(--muted);line-height:1.35}
+.trow div{min-width:0}
+.back{border:0;background:none;color:var(--wax);font-weight:800;padding:6px 0;margin-bottom:6px}
+.chip{display:inline-block;background:var(--wax-soft);color:var(--wax);border-radius:99px;font-size:.78rem;font-weight:800;padding:3px 10px;margin-top:8px}
+.spotline{margin-top:10px;font-size:1.04rem}
+.shot{margin:14px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.shot button.pic{display:block;border:0;padding:0;background:var(--sunk);width:100%}
+.shot img{width:100%;display:block}
+.shot figcaption{padding:10px 13px;font-size:.9rem}
+.shot figcaption b{color:var(--wax);font-weight:800}
+.cover{display:block;width:100%;border:0;background:var(--wax-soft);color:var(--wax);font-weight:800;padding:12px;min-height:46px}
+.src{margin-top:18px;font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+
+/* round */
+body.inround header.top,body.inround nav.tabs,body.inround #pip{display:none}
+body.inround .app{padding-block:10px 120px}
+.rtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rtop .x{border:0;background:var(--sunk);width:38px;height:38px;border-radius:50%;font-size:1rem;flex:none}
+.rbar{flex:1;height:8px;border-radius:9px;background:var(--sunk);overflow:hidden}
+.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--wax),var(--stone));border-radius:9px;transition:width .3s}
+.rcount{font-weight:800;font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tbar{height:5px;border-radius:9px;background:var(--sunk);overflow:hidden;margin:-4px 0 10px}
+.tbar i{display:block;height:100%;background:var(--stone);width:100%}
+.lens{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--wax);background:var(--sunk);box-shadow:0 8px 26px var(--shadow)}
+.lens button{display:block;border:0;padding:0;background:none;width:100%}
+.lens img{display:block;width:100%;max-height:44vh;object-fit:contain;background:var(--sunk)}
+.lens.shown{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:5}
+.lens.shown img{max-height:30vh}
+.lens.shown .hint{display:none}
+#rv{scroll-margin-top:calc(30vh + 26px)}
+.lens .hint{position:absolute;right:8px;bottom:8px;background:var(--scrim);color:var(--on-scrim);font-size:.72rem;font-weight:800;border-radius:99px;padding:3px 9px;pointer-events:none}
+.stem{font-size:1.22rem;font-weight:600;margin:14px 0 4px}
+.modebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.modebar .seg{margin:0;width:170px}
+.modebar .seg button{min-height:34px;padding:6px;font-size:.84rem}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.opt{width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:13px 15px;font-weight:700;min-height:52px}
+.opt.ok{border-color:var(--good);background:var(--good-soft);color:var(--ink)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.55}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tfrow .opt{text-align:center;font-family:var(--f-d);font-size:1.05rem}
+.typer{display:flex;gap:8px;margin-top:8px}
+.typer input{flex:1;min-width:0;font:inherit;font-weight:700;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px}
+.typer input:focus{border-color:var(--wax);outline:none}
+.typer .btn{flex:none}
+.reveal{margin-top:14px;border-radius:18px;padding:15px;border:2px solid var(--good);background:var(--good-soft);display:flex;flex-direction:column;gap:9px}
+.reveal.no{border-color:var(--bad);background:var(--bad-soft)}
+.rhead{display:flex;gap:11px;align-items:center}
+.rhead svg{width:46px;height:46px;flex:none}
+.verdict{display:block;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.reveal.no .verdict{color:var(--bad)}
+.rname{display:block;font-family:var(--f-d);font-weight:600;font-size:1.3rem;line-height:1.2}
+.reveal p b{font-weight:800}
+.reveal .lab{display:block;font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.reveal .tell{background:var(--surface);border-radius:12px;padding:10px 12px}
+.reveal .got{font-weight:800;color:var(--wax)}
+.nextbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.nextbar .btn{max-width:548px;margin:0 auto;display:block}
+
+/* result */
+.result{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.result svg.big{width:92px;height:92px}
+.result .score{font-family:var(--f-d);font-weight:700;font-size:2.4rem;line-height:1;background:linear-gradient(90deg,var(--wax),var(--stone));-webkit-background-clip:text;background-clip:text;color:transparent}
+.result .rows{width:100%;text-align:left}
+.rev{display:flex;gap:11px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;width:100%;text-align:left}
+.rev img{width:72px;height:54px;object-fit:cover;border-radius:9px;flex:none;background:var(--sunk)}
+.rev div{min-width:0;flex:1}
+.rev b{display:block;font-family:var(--f-d);font-weight:600;font-size:.95rem}
+.rev span{display:block;font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
+.rev .m{flex:none;font-weight:800;font-size:1.1rem}
+.rev .m.y{color:var(--good)}.rev .m.x{color:var(--bad)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chips button{border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font-weight:800;min-height:42px}
+.chips button[aria-pressed="true"]{border-color:var(--wax);background:var(--wax-soft);color:var(--wax)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.duo .btn{padding:9px 8px;font-size:.9rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:var(--stone-soft);color:var(--stone);margin-left:6px;vertical-align:middle}
+.tag.l{background:var(--good-soft);color:var(--good)}
+
+/* nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(10px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px))}
+nav.tabs div{max-width:580px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:.74rem;font-weight:800;color:var(--muted);border-radius:12px;min-height:50px}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current="page"]{color:var(--wax);background:var(--wax-soft)}
+
+/* Pip */
+.pcap{fill:var(--pip-cap)}.pdot{fill:var(--pip-dot);opacity:.9}.pstem{fill:var(--pip-stem)}.peye{fill:var(--pip-eye)}
+.pmouth{fill:none;stroke:var(--pip-eye);stroke-width:2;stroke-linecap:round}.pblush{fill:var(--pip-blush);opacity:.8}.pshadow{fill:var(--pip-eye);opacity:.15}
+.plens{fill:color-mix(in srgb,var(--pip-dot) 55%,transparent);stroke:var(--stone);stroke-width:2.4}.phandle{stroke:var(--stone);stroke-width:3;stroke-linecap:round}
+.sad .pmouth{d:path("M28 52 q4 -3 8 0")}
+#pip{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:11;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+#pip .pbody{pointer-events:auto;width:58px;height:58px;border:0;background:none;padding:0;filter:drop-shadow(0 6px 10px var(--shadow));animation:pipbob 3.6s ease-in-out infinite}
+#pip svg{width:100%;height:100%}
+#pip .pbubble{pointer-events:auto;max-width:min(270px,calc(100vw - 40px));background:var(--surface);color:var(--ink);border:2px solid var(--wax);border-radius:18px 18px 4px 18px;padding:9px 13px;font-size:.88rem;line-height:1.4;box-shadow:0 8px 24px var(--shadow)}
+@keyframes pipbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.spk{position:fixed;z-index:40;pointer-events:none;color:var(--wax);font-weight:800;animation:spk .8s ease-out forwards}
+@keyframes spk{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3)}}
+@media (prefers-reduced-motion: reduce){#pip .pbody{animation:none}.spk{display:none}.bar>i,.rbar i{transition:none}}
+
+/* zoom */
+#zoomer{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;flex-direction:column}
+#zoomer .zscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+#zoomer img{display:block;width:230%;max-width:none}
+#zoomer .zx{flex:none;margin:10px auto calc(12px + env(safe-area-inset-bottom,0px));border:0;border-radius:99px;background:var(--on-scrim);color:var(--pip-eye);font-weight:800;padding:11px 26px;min-height:46px}
+#zoomer p{flex:none;color:var(--on-scrim);text-align:center;font-size:.8rem;padding:8px 16px 0;opacity:.8}
+
+/* ---------- Moonpulse additions ---------- */
+.pheart{fill:#FFC23D;stroke:var(--pip-eye);stroke-width:1.4;stroke-linejoin:round}
+.grow{flex:1;min-width:0}
+.sent{font-size:1.18rem;line-height:1.75;margin:8px 0 4px;overflow-wrap:anywhere}
+input.inline{font:inherit;font-weight:800;color:var(--wax);background:var(--wax-soft);border:0;border-bottom:3px solid var(--wax);border-radius:8px 8px 2px 2px;padding:2px 8px;margin:0 2px;max-width:100%;min-width:5ch;line-height:1.4}
+input.inline:focus{outline:none;background:color-mix(in srgb,var(--wax) 18%,var(--surface))}
+mark.fill{background:var(--wax-soft);color:var(--wax);font-weight:800;border-radius:6px;padding:0 4px}
+mark.blank{border-radius:6px;padding:1px 6px;font-weight:800}
+mark.blank.ok{background:var(--good-soft);color:var(--good);box-shadow:inset 0 -2px 0 var(--good)}
+mark.blank.no{background:var(--bad-soft);color:var(--bad);box-shadow:inset 0 -2px 0 var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.qbtns{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
+.hint{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.hint b{color:var(--wax);letter-spacing:.06em;font-size:1.1rem}
+.reveal .tell mark.fill{font-size:inherit}
+.revline{display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:12px;padding:10px 12px;text-align:left}
+.revline.y{border-left-color:var(--good)}
+.revline b{font-family:var(--f-d);font-weight:600}
+.revline span{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.revline .you{color:var(--bad);font-weight:700}
+.revline .slip{font-style:normal;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:var(--stone-soft);color:var(--stone);border-radius:99px;padding:1px 7px;margin-left:4px}
+.pg{font-style:normal;font-size:.75rem;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.result .btn.big{margin-top:6px}
+/* exam paper */
+.rtop .grow{font-size:1rem}
+.paper{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.pq{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pq .pn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--wax-soft);color:var(--wax);font-weight:800;font-size:.85rem;display:grid;place-items:center;margin-top:6px}
+.pq .sent{font-size:1.02rem;margin:0;min-width:0}
+/* sheet */
+.sheet{display:flex;flex-direction:column;gap:8px}
+.sheet .pg{margin:14px 0 0}
+.sline{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 13px;line-height:1.65;display:flex;flex-direction:column;gap:6px}
+.sline .thumb{border:0;padding:0;background:var(--sunk);border-radius:10px;overflow:hidden;width:120px}
+.sline .thumb img{display:block;width:100%}
+.snote{font-size:.85rem;color:var(--muted);border-left:3px solid var(--stone);padding-left:9px}
+button.peek{font:inherit;border:0;border-bottom:2px dashed var(--wax);background:var(--wax-soft);border-radius:6px;padding:0 6px;min-width:4.5ch;color:transparent;line-height:inherit;vertical-align:baseline}
+button.peek span{visibility:hidden}
+button.peek.open{color:var(--wax);font-weight:800;border-bottom-style:solid}
+button.peek.open span{visibility:visible}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.note b{font-family:var(--f-d);font-weight:600;display:block;margin-bottom:2px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tablewrap table{border-collapse:collapse;width:100%;font-size:.86rem;line-height:1.4}
+.tablewrap th,.tablewrap td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tablewrap thead th{font-family:var(--f-d);font-weight:600;color:var(--wax);background:var(--wax-soft)}
+.tablewrap tbody th{font-weight:800;color:var(--muted);white-space:nowrap}
+.tablewrap td button.peek{width:100%;text-align:left;min-height:1.6em}
+.chips{flex-wrap:wrap}
+mark.blank.fix{background:var(--good-soft);color:var(--good);box-shadow:inset 0 -2px 0 var(--good)}
+
+.tablewrap.wide table{min-width:620px}
+.btn.wax{background:linear-gradient(135deg,var(--wax),color-mix(in srgb,var(--wax) 62%,var(--stone)));box-shadow:0 5px 16px color-mix(in srgb,var(--wax) 30%,transparent)}
+.bar>i,.rbar i{background:linear-gradient(90deg,var(--wax),var(--stone))}
+.tablewrap:not(.wide) table{table-layout:fixed}
+.tablewrap:not(.wide) th,.tablewrap:not(.wide) td{padding:8px 8px;overflow-wrap:anywhere}
+.tablewrap:not(.wide) tbody th{white-space:normal;width:30%}
+.tablewrap:not(.wide) thead th:first-child{width:30%}
+
+/* ---------- Moonjar additions ---------- */
+.pjar{fill:color-mix(in srgb,#CFEFF2 70%,transparent);stroke:var(--pip-eye);stroke-width:1.300}.plid{fill:var(--stone)}.pblob{fill:var(--pip-cap)}
+.pheart{display:none}
+h3 .scope{font-family:var(--f-b);font-weight:700;font-size:.78rem;color:var(--muted);margin-left:6px}
+.row.st{padding:8px 12px 8px 8px;min-height:64px}
+.row.st img{width:60px;height:48px;object-fit:cover;border-radius:10px;flex:none;background:var(--sunk)}
+.row .n.new{color:var(--muted);font-weight:700}.row .n.star,.star{color:var(--wax)}
+.steps{flex:1;display:flex;background:var(--sunk);border-radius:999px;padding:3px;gap:3px}
+.steps button{flex:1;border:0;background:none;border-radius:999px;padding:7px 4px;font-weight:800;font-size:.86rem;color:var(--muted);min-height:38px}
+.steps button[aria-pressed="true"]{background:var(--surface);color:var(--wax);box-shadow:0 2px 8px var(--shadow)}
+.pics{display:grid;gap:8px}.pics.two{grid-template-columns:1fr 1fr;align-items:start}
+.pics figure{margin:0}.pics .pic{display:block;width:100%;border:2px solid var(--wax);border-radius:16px;overflow:hidden;padding:0;background:var(--sunk)}
+.pics img{display:block;width:100%;max-height:46vh;object-fit:contain;background:var(--sunk)}
+.pics figcaption{font-size:.8rem;font-weight:800;color:var(--muted);text-align:center;padding-top:4px}
+.lens.small img{max-height:24vh}
+.sname{font-size:1.5rem;margin-top:2px}
+.tline{font-weight:800;margin-top:12px}
+ul.lines{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+ul.lines li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 13px;line-height:1.7;margin:0;overflow-wrap:anywhere}
+.picline{margin-top:10px;font-size:.92rem;line-height:1.7;color:var(--muted);border-left:3px solid var(--stone);padding-left:10px}
+.tipbox{margin-top:14px;background:var(--stone-soft);border-radius:14px;padding:11px 13px;font-size:.93rem;line-height:1.5}
+.tipbox .lab,.tell .lab{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.helprow{text-align:center;margin-top:12px}
+.scoreline{display:flex;gap:12px;align-items:center;margin-top:14px;background:var(--wax-soft);border-radius:14px;padding:12px 14px}
+.scoreline b{font-family:var(--f-d);font-size:1.3rem;color:var(--wax);white-space:nowrap}.scoreline span{font-size:.93rem;line-height:1.4}
+mark.blank.miss{background:var(--bad-soft);color:var(--bad);box-shadow:inset 0 -2px 0 var(--bad)}
+mark.blank.no{background:var(--bad-soft);color:var(--bad);box-shadow:inset 0 -2px 0 var(--bad)}
+.reveal.no{border-color:var(--bad);background:var(--bad-soft)}.reveal.no .verdict{color:var(--bad)}
+.opt.no{border-color:var(--bad);background:var(--bad-soft)}
+.memform{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.fl{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:.92rem}
+.fl input,.fl textarea{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:11px 13px;min-height:50px;width:100%;resize:vertical;line-height:1.5}
+.fl input:focus,.fl textarea:focus{border-color:var(--wax);outline:none}
+.lockline{margin:6px 0 10px;font-family:var(--f-d);font-weight:600;font-size:1.12rem;color:var(--good)}
+.lockline.not{color:var(--bad)}
+.reveal .model ul.lines li{background:var(--surface)}
+.nextbar .duo{max-width:548px;margin:0 auto}.nextbar .duo .btn{min-height:54px;font-size:1rem}
+.exlist{width:100%;display:flex;flex-direction:column;gap:10px;text-align:left}
+.exrow{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.exrow summary{display:flex;gap:10px;align-items:center;padding:8px 12px 8px 8px;cursor:pointer;list-style:none}
+.exrow summary::-webkit-details-marker{display:none}
+.exrow summary img{width:56px;height:44px;object-fit:cover;border-radius:9px;flex:none}
+.exrow summary span{flex:1;min-width:0}.exrow summary b{display:block;font-family:var(--f-d);font-weight:600}.exrow summary small{color:var(--muted);font-size:.82rem}
+.exrow summary i{font-style:normal;font-weight:800;color:var(--wax);white-space:nowrap}
+.exrow .reveal{margin:0 8px 8px;border-width:1px}
+.scard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.scard h3{margin:0;font-size:1.15rem}.scard ul.lines li{background:var(--bg);padding:8px 11px}
+.sthumbs{display:flex;gap:8px}.sthumbs .thumb{border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--sunk);flex:1;max-width:60%}
+.sthumbs img{display:block;width:100%;height:120px;object-fit:cover}
+.scard .link{align-self:flex-start}
+.sheet{gap:12px}
+.fd.mt{margin-top:14px}p.fd{font-weight:600;margin-top:10px}
+.result .rows .row.st{text-align:left}
+.nextbar .duo .btn{width:100%;max-width:none}
+
+/* ---------- extras: examiner questions and lecture notes ---------- */
+h3.sec{margin:22px 0 2px}
+.asks{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+details.ask{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.ask summary{list-style:none;cursor:pointer;padding:12px 40px 12px 13px;font-weight:800;position:relative;line-height:1.4}
+details.ask summary::-webkit-details-marker{display:none}
+details.ask summary::after{content:"+";position:absolute;right:14px;top:9px;font-size:1.3rem;color:var(--wax);font-weight:700}
+details.ask[open] summary::after{content:"−"}
+details.ask p{padding:0 13px 12px;line-height:1.55}
+ul.lec{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+ul.lec li{border-left:3px solid var(--stone);padding:2px 0 2px 11px;line-height:1.55;margin:0}
+.ref{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;background:var(--stone-soft);color:var(--stone);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.lecpic{margin:10px 0 0}.lecpic .pic{display:block;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0;background:var(--sunk)}
+.lecpic img{display:block;width:100%;max-height:38vh;object-fit:contain}.lecpic figcaption{font-size:.82rem;color:var(--muted);padding-top:4px}
+.duo.quick .btn{display:flex;flex-direction:column;align-items:center;line-height:1.25;border-radius:16px;padding:10px 6px;font-family:var(--f-d);font-weight:600;font-size:1rem;color:var(--wax)}
+.duo.quick small{font-family:var(--f-b);font-weight:700;font-size:.76rem;color:var(--muted)}
+.vhead{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px}
+.vhead img{width:84px;height:64px;object-fit:cover;border-radius:10px;flex:none}.vhead b{display:block;font-family:var(--f-d);font-weight:600;font-size:1.05rem}
+.vq{font-family:var(--f-d);font-weight:600;font-size:1.45rem;line-height:1.3;margin:22px 0 8px}
+details.more{background:var(--bg);border-radius:12px;padding:8px 11px}details.more summary{cursor:pointer;font-weight:800;color:var(--wax)}
+details.more p{margin-top:8px;font-size:.93rem;line-height:1.5}
+.tablewrap table{font-size:.86rem}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><span class="mark" id="mark"></span><h1>Moonjar</h1><span>Patho practical</span></header>
+  <main id="view"></main>
+</div>
+<div id="pip"></div>
+<nav class="tabs" aria-label="Sections"><div>
+  <button data-go="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="13" rx="3"/><path d="M5 5h14v3H5zM9.500 14.500a2.500 2 0 1 0 5 0 2.500 2 0 1 0-5 0"/></svg>Stations</button>
+  <button data-go="sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Sheet</button>
+  <button data-go="exam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 2M9.500 3h5"/></svg>Mock</button>
+</div></nav>
+<div id="zoomer" hidden></div>
+<script>
+(function(){
+'use strict';
+var D = {"F":[["renew","Tissue renewal","All of it"],["gran","Granulomas","Up to 5, Miliary tuberculosis"],["circ","Circulatory disorders","All of it"]],"ST":[{"id":"r1","f":"renew","k":"pic","no":"","n":"Permanent cells","a":["permanent cell","cardiac muscle","skeletal muscle","permanent cells cardiac muscle","permanent cells skeletal muscle"],"t":"","im":[["r1a","Cardiac muscle","Branching pink fibres with the nucleus in the middle."],["r1b","Skeletal muscle","Long straight striped fibres with nuclei at the edge."]],"tip":"Both pictures are muscle. Muscle and nerve are the permanent cells.","L":[["Examples: ",["nerve cells","nerve"],", ",["cardiac muscle","cardiac"]," and ",["skeletal muscle","skeletal"]," fibers."],["They don’t ",["replicate","divide"]," in ",["post natal","postnatal"]," life."],["Under tissue stress, they tend to increase in ",["size"]," (",["hypertrophy"],") or functional capacity (",["CNS"]," cells)."],["In damage, they are replaced by ",["fibrous tissue","fibrosis"]," (",["glial tissue","glial","gliosis"],")."]],"ask":[["Give three examples of permanent cells.","Nerve cells, cardiac muscle and skeletal muscle fibers."],["Do permanent cells replicate?","No. They don’t replicate in post natal life."],["How do they respond to tissue stress?","They increase in size (hypertrophy) or in functional capacity (CNS cells)."],["What replaces them when they are damaged?","Fibrous tissue (glial tissue)."]]},{"id":"r2","f":"renew","k":"pic","no":"","n":"Angiogenesis","a":["neovascularization","neovascularisation","formation of new blood vessels"],"t":"","im":[["r2","",""]],"tip":"A drawing of new vessels sprouting towards a grey patch of ischaemic tissue.","L":[["Definition: it is the formation of new ",["blood vessels","vessels"]," (",["neovascularization","neovascularisation"],")."],["Importance: formation of ",["granulation tissue"],"."],["Importance: vascularization of ",["ischemic","ischaemic"]," tissues."]],"P":["On the picture: angiogenic ",["cytokines"],", then ",["sprouting"],", then endothelial division and ",["migration"],", then ",["capillary"]," formation."],"diagram":1,"ask":[["Define angiogenesis.","The formation of new blood vessels (neovascularization)."],["Why is angiogenesis important?","Formation of granulation tissue, and vascularization of ischemic tissues."]]},{"id":"r3","f":"renew","k":"pic","no":"","n":"Granulation tissue","a":[],"t":"","im":[["r3","",""]],"tip":"Many small new blood vessels with loose tissue and scattered cells between them.","L":[["Granulation tissue is a new tissue that is formed of ",["fibroblasts"],", ",["collagen"],", newly formed ",["blood vessels","vessels","capillaries"]," and ",["inflammatory cells"],"."],["It is used for replacement of damaged tissues that can not ",["regenerate"],"."],["It ends in ",["fibrosis"]," and ",["scar"]," formation."]],"ask":[["What is granulation tissue formed of?","Fibroblasts, collagen, newly formed blood vessels and inflammatory cells."],["What is it used for?","Replacement of damaged tissues that can not regenerate."],["How does it end?","In fibrosis and scar formation."],["Where else does granulation tissue appear in your practical?","It organizes a thrombus, it forms the line of demarcation in gangrene, and too much of it makes a keloid."]]},{"id":"r4","f":"renew","k":"pic","no":"","n":"Keloid","a":["keloid scar","hypertrophic scar"],"t":"","im":[["r4a","","A raised, shiny mass of scar growing beyond the wound."],["r4b","","A thick raised scar along an old cut."]],"tip":"A raised, overgrown scar.","L":[["Keloid: excessive formation of ",["granulation tissue"]," that produces a ",["hypertrophic"]," scar covered by thin ",["epidermis"],"."],["Keloid is due to ",["overdone repair","overdone","excessive repair"],"."]],"ask":[["What is a keloid?","Excessive formation of granulation tissue that produces a hypertrophic scar covered by thin epidermis."],["What is a keloid due to?","Overdone repair."]]},{"id":"r5","f":"renew","k":"pic","no":"","n":"Wound contracture","a":["contracture","scar contracture","wound contraction"],"t":"","im":[["r5","",""]],"tip":"A scar that has shrunk and pulled the skin tight.","L":[["Wound contracture: reduction in the ",["size"]," of the scar due to excessive ",["contraction"],"."]],"ask":[["What is wound contracture?","Reduction in the size of the scar due to excessive contraction."],["Keloid or contracture: which is too much tissue and which is too much pull?","Keloid is too much granulation tissue. Contracture is too much contraction."]]},{"id":"r6","f":"renew","k":"pic","no":"","n":"Steps of bone healing","a":["bone healing","fracture healing","healing of bone","healing of fracture","callus"],"t":"","im":[["r6a","",""],["r6b","",""]],"tip":"Drawings of a broken bone, step by step.","L":[["A) ",["External"]," callus: to the outside under the ",["periosteum"],"."],["B) ",["Internal"]," callus: in the ",["medullary canal","medullary cavity","medulla"],"."],["C) ",["Intermediate"]," or ",["permanent"]," callus: found in between the two ends of the fractured bones."],["The ",["osteoblasts"]," of the intermediate callus will form the ",["bony callus","bone"]," by progressive ",["mineralization","mineralisation"],"."],["The external and internal calli will be gradually removed by ",["osteoclasts"],"."]],"P":["On the pictures: ",["hematoma","haematoma"]," formation, callus formation, callus ",["ossification"]," (bony callus), then bone ",["remodeling","remodelling"],"."],"diagram":1,"ask":[["Name the three calli and where each lies.","External: outside, under the periosteum. Internal: in the medullary canal. Intermediate (permanent): between the two ends of the fractured bones."],["Which callus becomes the bony callus, and how?","The intermediate callus: its osteoblasts form the bony callus by progressive mineralization."],["What happens to the external and internal calli?","They are gradually removed by osteoclasts."],["Give the steps shown on the pictures.","Hematoma formation, callus formation, callus ossification (bony callus), bone remodeling."]]},{"id":"g1","f":"gran","k":"slide","no":"1","n":"Pulmonary tuberculosis","a":["pulmonary tb","tuberculosis lung","tb lung","lung tuberculosis","lung tb","tuberculosis of the lung"],"t":"Lung tissue shows:","im":[["g1","",""]],"tip":"Lung air spaces around a big pink patch with no structure (the caseation).","L":[["Multiple patches of ",["caseation necrosis","caseation","caseous necrosis"],"."],["The central caseation is surrounded by ",["epithelioid"]," and ",["giant"]," cells."],["The caseation is due to interaction between bacterial ",["antigens"]," and ",["cytokines"]," of sensitive ",["T lymphocytes","T cells","T lymphocyte"],"."]],"ask":[["What surrounds the central caseation?","Epithelioid and giant cells."],["What causes the caseation?","Interaction between bacterial antigens and cytokines of sensitive T lymphocytes. Your lecture adds ischemic necrosis due to endarteritis obliterans."],["Name the organism.","Mycobacterium tuberculosis, the tubercle bacillus (lecture)."],["What is a tubercle?","The basic unit of tuberculosis: chronic inflammatory cells, caseation necrosis and fibrosis around the bacilli (lecture)."]],"lec":[["Tuberculosis is a chronic infective granuloma caused by tubercle bacilli (Mycobacterium tuberculosis).","TB 5"],["Infection is by inhalation (coughing or sneezing of an active TB patient) or by ingestion of contaminated milk.","TB 5"],["The tubercle is the basic unit of tuberculosis: a collection of chronic inflammatory cells, caseation necrosis and fibrosis around the tubercle bacilli.","TB 11"],["Mechanisms of caseation: hypersensitivity (lymphokines of T lymphocytes, macrophages and tuberculoprotein) and ischemic necrosis due to endarteritis obliterans.","TB 9"],["Secondary pulmonary tuberculosis is the adult type: apical cavitation, lymph nodes not involved.","TB 21"]]},{"id":"g3","f":"gran","k":"slide","no":"3","n":"Tuberculous lymphadenitis","a":["tb lymphadenitis","tuberculous lymph node","tb lymph node","tuberculosis lymph node","tuberculous lymphadenitis lymph node","lymph node tuberculosis"],"t":"Lymph node tissue shows:","im":[["g3","",""]],"tip":"No air spaces, so it is not lung. Pink caseation in the middle, dark lymphocytes around it.","L":[["Central ",["caseation necrosis","caseation","caseous necrosis"]," surrounded by ",["epithelioid"]," cells."],["Epithelioid cells are ",["pink"]," swollen ",["macrophages"],"."],[["Langhan’s","langhans","langhan"]," giant cells, peripheral zone of ",["lymphocytes"]," and ",["fibroblasts"],"."]],"ask":[["List the types of cells you may find.","Epithelioid cells, Langhan’s giant cells, lymphocytes and fibroblasts, around central caseation necrosis."],["What are epithelioid cells?","Pink swollen macrophages."],["What lies at the periphery?","A zone of lymphocytes and fibroblasts."],["What is the primary pulmonary complex?","Ghon’s focus, tuberculous lymphangitis and tuberculous lymphadenitis of the regional lymph nodes (lecture)."]],"lec":[["Your lecture’s own formative exam shows this same picture and asks: identify it, then list the types of cells you may find.","TB 17"],["Primary pulmonary complex: the triad of Ghon’s focus, tuberculous lymphangitis and tuberculous lymphadenitis of the regional lymph nodes.","TB 20"],["Immunity is cell mediated through macrophages, epithelioid cells and giant cells, which engulf the bacteria and try to prevent spread (tubercle formation).","TB 18"]],"x":[["x_g3","A caseating TB lymph node cut open, from your lecture","read"]]},{"id":"g4","f":"gran","k":"slide","no":"4","n":"Langhan’s giant cell","a":["langhans giant cell","langhan giant cell","langhans giant cells","giant cell","langhans cell","langerhans giant cell"],"t":"Lung tissue shows:","im":[["g4","",""]],"tip":"One huge pale cell with a row of nuclei curving around its edge.","L":[["The giant cells in tuberculosis are formed by ",["fusion"]," of many ",["epithelioid"]," cells."],["The cytoplasm is pale red (",["eosinophilic"],")."],["The nuclei are arranged in a ",["circular"]," pattern and are condensed in one ",["pole"],"."]],"ask":[["How is the giant cell formed?","By fusion of many epithelioid cells."],["How are its nuclei arranged?","In a circular pattern, condensed in one pole."],["Describe its cytoplasm.","Pale red (eosinophilic)."]],"lec":[["Macrophages, epithelioid cells and giant cells engulf the bacteria and try to prevent spread.","TB 18"],["Your lecture shows TB bacilli inside a giant cell.","TB 13"]],"x":[["x_g4","Another Langhan’s giant cell, from your lecture","spot"]]},{"id":"g5","f":"gran","k":"slide","no":"5","n":"Miliary tuberculosis","a":["miliary tb","miliary tuberculosis lung","military tuberculosis"],"t":"Lung tissue shows:","im":[["g5","",""]],"tip":"Several small round tubercles of about the same size, scattered in the lung.","L":[["Multiple ",["tubercles"],"."],["The tubercles are formed of central ",["caseation","caseation necrosis"]," and surrounding ",["chronic inflammatory","chronic inflammatory cells"]," cells."],["Miliary tuberculosis is resulting from spread of large number of ",["tubercle bacilli","bacilli"]," by the ",["blood"],"."]],"ask":[["How does miliary tuberculosis arise?","From spread of a large number of tubercle bacilli by the blood."],["What is each tubercle formed of?","Central caseation and surrounding chronic inflammatory cells."],["How does it differ from pulmonary tuberculosis on the slide?","Miliary: multiple small separate tubercles. Pulmonary: multiple patches of caseation necrosis."]],"lec":[["Miliary tuberculosis: a large number of Mycobacterium tuberculosis travel through the blood and widely spread all over the body.","TB 16"]],"x":[["x_g5","Miliary tuberculosis in a lung, from your lecture","read"]]},{"id":"c1","f":"circ","k":"slide","no":"1","n":"Chronic venous congestion liver","a":["cvc liver","nutmeg liver","chronic venous congestion of the liver","chronic venous congestion","liver chronic venous congestion","congested liver"],"t":"Liver tissue shows:","im":[["c1","",""]],"tip":"Liver with dark red areas next to pale areas, like a cut nutmeg.","L":[["The ",["central vein"]," and ",["sinusoids"]," in the central zone are distended with ",["blood"],". Liver cells show ",["fatty change"]," then ",["necrosis"],"."],["Mid zone shows fatty change due to ",["stasis"]," of blood with cell ",["anoxia","hypoxia"],"."],[["Hemosiderin","haemosiderin"]," granules are deposited in ",["Kupffer"]," cells."],["The congestive liver is described as ",["nutmeg","nutmeg liver"]," liver."]],"ask":[["What is this liver called?","Nutmeg liver."],["What fills the central vein and sinusoids?","Blood: they are distended in the central zone."],["What does the mid zone show, and why?","Fatty change, due to stasis of blood with cell anoxia."],["Where are the hemosiderin granules?","In Kupffer cells."]],"lec":[["Your lecture names chronic venous congestion, as in heart failure, as a cause of disturbed blood flow.","CD 21"]]},{"id":"c2","f":"circ","k":"slide","no":"2","n":"Infarction lung","a":["lung infarction","lung infarct","infarct lung","pulmonary infarction","infarction of the lung","red infarct lung"],"t":"Lung tissue shows:","im":[["c2","",""]],"tip":"Air spaces packed with red blood cells, with only faint ghosts of the walls.","L":[["The alveolar walls in the infarct area are ",["thin"]," and the alveolar details are ",["lost"],"."],["The alveoli contain intact, hemolysed ",["RBCs","red blood cells","rbc"]," and macrophages with engulfed ",["hemosiderin","haemosiderin"]," (",["heart failure"]," cells)."],["The rest of lung tissue shows ",["chronic venous congestion","cvc"],"."]],"ask":[["What are heart failure cells?","Macrophages with engulfed hemosiderin."],["What do the alveoli contain?","Intact and hemolysed RBCs, and heart failure cells."],["What does the rest of the lung show?","Chronic venous congestion."],["Why is a lung infarct red?","The lung is a loose organ with a double blood supply, so blood lies free in the infarct (lecture)."]],"lec":[["Infarction is necrosis of tissues due to cut of blood supply (complete prolonged ischemia).","CD 10"],["Red or hemorrhagic infarction: lung and intestine, loose texture organs with double blood supply and venous cut first. Blood escapes from the damaged capillaries and lies free in the infarct area.","CD 10"]]},{"id":"c5","f":"circ","k":"slide","no":"5","n":"Thrombus","a":["thrombosis","organized thrombus","organised thrombus","thrombus in a blood vessel"],"t":"Blood vessel shows:","im":[["c5","",""]],"tip":"A vessel whose lumen is plugged by a pale layered mass.","L":[["The lumen is occluded by a mass of fused ",["platelets","platelet"]," (",["lines of Zahn","lines of zahns","zahn"],"), ",["fibrin"]," network, and blood cells."],["The platelets are adherent to the site of ",["endothelial injury","endothelial damage"],"."],["The thrombus is gradually replaced by ",["granulation tissue"]," formed of capillaries, fibroblast, and collagen fibers (",["organized","organised"]," thrombus)."]],"ask":[["What occludes the lumen?","A mass of fused platelets (lines of Zahn), fibrin network and blood cells."],["What are lines of Zahn?","Alternating layers of platelets with attached fibrin and RBCs (lecture)."],["What is an organized thrombus?","A thrombus gradually replaced by granulation tissue: capillaries, fibroblasts and collagen fibers."],["Where do the platelets adhere?","To the site of endothelial injury."],["Give the causes of thrombosis.","Virchow’s triad: hypercoagulability, endothelial cell injury, disturbed blood flow (lecture)."]],"lec":[["Virchow’s triad, the causes of thrombosis: hypercoagulability, endothelial cell injury and disturbed blood flow.","CD 18 to 21"],["Lines of Zahn are alternating layers of platelets with attached fibrin and RBCs.","CD 28"],["Fate of a thrombus: dissolution, propagation, embolization, organization and recanalization, calcification (phlebolith).","CD 29"]]},{"id":"j1","f":"circ","k":"jar","no":"1","n":"Infarction lung","a":["lung infarction","lung infarct","infarct lung","pulmonary infarction","infarction of the lung","red infarct lung","hemorrhagic infarction lung"],"t":"","im":[["j1","",""]],"tip":"A dark red wedge at the edge of a lung.","L":[["Name of specimen: ",["infarction lung","lung infarction"],"."],["Measurements: ",["triangular"]," area of infarction."],["Outer surface: ",["dark red"]," ",["hemorrhagic","haemorrhagic"]," lung infarction."],["Cut section: dark red ",["hemorrhagic","haemorrhagic"]," lung infarction."],["Infarction is ",["necrosis"]," of tissue due to cut of ",["blood supply"],"."]],"ask":[["Describe this jar under the four headings.","Name of specimen: infarction lung. Measurements: triangular area of infarction. Outer surface: dark red hemorrhagic. Cut section: dark red hemorrhagic."],["Define infarction.","Necrosis of tissue due to cut of blood supply."],["What shape is the infarct?","Triangular."],["Which other organ gets a red infarct?","The intestine (lecture)."]],"lec":[["Red or hemorrhagic infarction occurs in the lung and intestine: loose texture organs with double blood supply.","CD 10"],["A detached, non infected part of a thrombus (an embolus) leads to infarction.","CD 37"]]},{"id":"j2","f":"circ","k":"jar","no":"2","n":"Infarction kidney","a":["kidney infarction","renal infarction","kidney infarct","renal infarct","infarct kidney","infarction of the kidney","pale infarct kidney"],"t":"","im":[["j2","",""]],"tip":"A pale, yellow white wedge in the kidney.","L":[["Name of specimen: ",["infarction kidney","kidney infarction","renal infarction"],"."],["Measurements: ",["pale"]," ",["triangular"]," infarction."],["Outer surface: ",["pale"]," kidney infarction."],["Cut section: ",["pale"]," kidney infarction."]],"ask":[["Describe this jar under the four headings.","Name of specimen: infarction kidney. Measurements: pale triangular infarction. Outer surface: pale. Cut section: pale."],["Why is the kidney infarct pale?","The kidney is a solid organ and the artery is cut first; the blood is gradually removed (lecture)."],["Name two other organs with pale infarcts.","Heart and spleen (lecture)."]],"lec":[["Pale infarction: heart, kidney and spleen, solid organs with the artery cut first. It usually starts red, then the blood is gradually removed and the area becomes pale.","CD 10"],["Atheromatous emboli from the aorta can lead to renal infarction.","CD 38"]]},{"id":"j5","f":"circ","k":"jar","no":"5","n":"Ileo-ilial intussusception","a":["intussusception","ileo ileal intussusception","ileoileal intussusception","ileo-ileal intussusception","ileoilial intussusception","intussusception ileum"],"t":"","im":[["j5","",""]],"tip":"A loop of bowel pushed inside the next loop, swollen and dark.","L":[["Name of specimen: ",["intussusception"],"."],["Measurements: ",["edematous","oedematous"]," ",["congested"]," loop."],["Outer surface: ",["dark red"]," to ",["black"],"."],["Cut section: ",["invagination"]," of a loop of the ",["ileum"]," into another ",["distal"]," one."],["The invaginated loop is black due to ",["hemorrhagic infarction","haemorrhagic infarction"]," and ",["moist gangrene"],"."]],"ask":[["Describe this jar under the four headings.","Name of specimen: intussusception. Measurements: edematous congested loop. Outer surface: dark red to black. Cut section: invagination of a loop of the ileum into another distal one."],["Why is the invaginated loop black?","Hemorrhagic infarction and moist gangrene."],["Which type of gangrene is this?","Moist gangrene."],["Name two other causes of intestinal infarction.","Strangulated hernia and volvulus (lecture)."]],"lec":[["Intussusception is due to invagination of a loop of intestine into another one.","CD 17"],["Your lecture puts it beside two other causes of intestinal infarction: strangulated hernia and volvulus.","CD 15 to 17"],["Moist gangrene affects internal organs (intestines, lungs, appendix): the part is swollen and edematous, putrefaction is maximal, and no line of demarcation appears.","CD 56"]],"x":[["x_j5","How one loop slides into the next, from your lecture","read"]]},{"id":"j7","f":"circ","k":"jar","no":"7","n":"Gangrene","a":["dry gangrene","gangrene foot","gangrene of the foot","gangrene toe","gangrene of the toes"],"t":"","im":[["j7","",""]],"tip":"Black, dry toes with a clear border where the living skin begins.","L":[["Gangrene is necrosis (infarction) of tissue with superadded ",["putrefaction"],"."],[["Dry"]," gangrene starts usually in the ",["big toe","toe"]," due to insufficient ",["circulation","blood supply"],"."],[["Line of demarcation","demarcation"]," is a line of ",["granulation tissue"]," separates the dead from the normal tissue."]],"ask":[["Define gangrene.","Necrosis (infarction) of tissue with superadded putrefaction."],["Where does dry gangrene usually start, and why?","In the big toe, due to insufficient circulation. Your lecture adds: it is far from the heart."],["What is the line of demarcation?","A line of granulation tissue that separates the dead from the normal tissue."],["Name the types of gangrene.","Dry, moist and gas (lecture)."],["Give three differences between dry and moist gangrene.","Dry: gradual, shrunken, line of demarcation well formed, mild toxemia. Moist: sudden, swollen, line poorly formed, severe toxemia (lecture)."],["Give the causes of dry gangrene.","Atherosclerosis, embolism and Raynaud’s disease (lecture)."]],"lec":[["Types of gangrene: dry, moist and gas.","CD 50"],["Dry gangrene usually occurs in the lower limb, especially the big toe, as it is far from the heart.","CD 54"],["Causes of dry gangrene: atherosclerosis, embolism, and spasm of arteries (Raynaud’s disease).","CD 54"],["The part becomes dry, shrunken and mummified; the colour changes red, green, then black.","CD 54"],["The line of demarcation later becomes fibrous (the line of separation); if not removed, the part may end with auto amputation.","CD 54"],["Note: your lecture says putrefaction is absent in dry gangrene and maximal in moist. For the practical definition, write the practical file’s line.","CD 54, 56"]],"x":[["x_j7a","Dry gangrene with a clear line of demarcation, from your lecture","spot"],["x_j7b","Gangrene of the big toe, from your lecture","spot"]]}],"TW":[["Pulmonary or miliary tuberculosis","Pulmonary: large patches of caseation. Miliary: many small separate tubercles, spread by the blood."],["Lung or lymph node","Slides 1, 4 and 5 are lung: look for air spaces. Slide 3 is lymph node: no air spaces, a rim of lymphocytes."],["Epithelioid cell or giant cell","Epithelioid cells are pink swollen macrophages. Many of them fuse into one Langhan’s giant cell, nuclei in a circle at one pole."],["Red infarct or pale infarct","Lung jar: dark red, hemorrhagic, triangular. Kidney jar: pale, triangular."],["Infarction lung, slide or jar","Slide: thin alveolar walls, RBCs and heart failure cells. Jar: name, triangular area, dark red hemorrhagic outer surface and cut section."],["Heart failure cells or Kupffer cells","Both hold hemosiderin. Heart failure cells are macrophages in the lung alveoli. Kupffer cells are in the congested liver."],["Infarction or gangrene","Infarction is necrosis due to cut of blood supply. Gangrene is necrosis with superadded putrefaction."],["Dry gangrene or moist gangrene","Dry: starts in the big toe, with a line of demarcation. Moist: the black invaginated loop in the intussusception jar."],["Three calli","External: under the periosteum. Internal: in the medullary canal. Intermediate (permanent): between the two bone ends, and it becomes the bony callus."],["Osteoblasts or osteoclasts","Osteoblasts build the bony callus. Osteoclasts remove the external and internal calli."],["Keloid or wound contracture","Keloid: too much granulation tissue, a raised hypertrophic scar. Contracture: the scar shrinks from too much contraction."],["Granulation tissue or granuloma","Granulation tissue is repair tissue: fibroblasts, collagen, new vessels, inflammatory cells. A tubercle is a granuloma: caseation, epithelioid cells, giant cells."]],"JAR":["Name of specimen","Measurements","Outer surface","Cut section"],"TB":[{"title":"Types of infarction (your lecture, slide 10)","cols":["Red (hemorrhagic)","Pale","Soft"],"rows":[["Sites","Lung and intestine","Heart, kidney and spleen","Central nervous system"],["Why","Loose organs, double blood supply, venous cut first","Solid organs, arterial cut first","Liquefactive necrosis"],["In your jars","Infarction lung, intussusception","Infarction kidney","None"]]},{"title":"Dry or moist gangrene (your lecture, slide 52)","cols":["Dry","Moist"],"rows":[["Onset","Gradual","Sudden"],["Site","Limbs","Limbs and internal organs"],["Occlusion","Artery","Artery and veins"],["Tissue fluids","Decreased","Increased"],["Size of part","Shrunken","Swollen"],["Line of demarcation","Well formed","Poorly formed"],["Toxemia","Mild","Severe"],["Course","Slow, ends in self separation","Rapid and fatal"]]}]};
+var KEY = 'moonjar_v1', EXAM_DAY = '2026-12-09';
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+var view = $('#view'), pipBox = $('#pip'), zoomer = $('#zoomer');
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function nb(t){ return esc(t).replace(/-/g, '‑'); }
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var calm = false;
+try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+/* ---------- saved progress ---------- */
+/* st: station id -> {r: read, f: best fill fraction, m: locked in}   sp: picture -> [right, wrong]   ex: [[marks, out of, seconds]] */
+var S = { st:{}, sp:{}, vq:{}, ex:[], hide:false, sheet:'renew', exn:8, ext:0 };
+try { var raw = localStorage.getItem(KEY); if (raw){ var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function rec(id){ return S.st[id] || (S.st[id] = {}); }
+
+/* ---------- lookups ---------- */
+var BY = {}, FN = {};
+D.ST.forEach(function(s){ BY[s.id] = s; });
+D.F.forEach(function(f){ FN[f[0]] = f[1]; });
+function kindLabel(s){ return s.k === 'slide' ? 'Slide ' + s.no : s.k === 'jar' ? 'Jar ' + s.no : 'Picture'; }
+function kindWord(s){ return s.k === 'slide' ? 'Slide' : s.k === 'jar' ? 'Jar' : 'Picture'; }
+function locked(id){ return !!(S.st[id] && S.st[id].m); }
+function lockedCount(f){ return D.ST.filter(function(s){ return (!f || s.f === f) && locked(s.id); }).length; }
+function nextStation(after){
+  var list = D.ST, start = after ? list.indexOf(BY[after]) + 1 : 0;
+  for (var i = 0; i < list.length; i++){ var s = list[(start + i) % list.length]; if (!locked(s.id) && s.id !== after) return s; }
+  return null;
+}
+function blanksOf(s){ var out = []; s.L.forEach(function(line, li){ line.forEach(function(p){ if (Array.isArray(p)) out.push({ li: li, a: p }); }); }); return out; }
+function keysOf(s){ var seen = {}, out = []; blanksOf(s).forEach(function(b){ var k = b.a[0].toLowerCase(); if (!seen[k]){ seen[k] = 1; out.push(b.a); } }); return out; }
+var PICS = [];
+D.ST.forEach(function(s){
+  if (!s.diagram) s.im.forEach(function(m){ PICS.push({ s: s, m: m }); });
+  (s.x || []).forEach(function(x){ if (x[2] === 'spot') PICS.push({ s: s, m: [x[0], 'Lecture picture', s.tip] }); });
+});
+var ASKS = [];
+D.ST.forEach(function(s){ (s.ask || []).forEach(function(q, i){ ASKS.push({ s: s, q: q, k: s.id + '.' + i }); }); });
+
+/* ---------- Pip, with a specimen jar ---------- */
+function PIP(cls){
+  return '<svg viewBox="0 0 64 64" aria-hidden="true" class="' + (cls || '') + '"><ellipse cx="30" cy="58" rx="15" ry="3.2" class="pshadow"/>' +
+  '<path d="M20 34 h20 v14 c0 6-4 9-10 9 s-10-3-10-9z" class="pstem"/>' +
+  '<path d="M4 34 C4 16 16 6 30 6 S56 16 56 34 c0 3-3 4-6 4 H10 c-3 0-6-1-6-4z" class="pcap"/>' +
+  '<circle cx="18" cy="19" r="4.2" class="pdot"/><circle cx="36" cy="13" r="3.2" class="pdot"/><circle cx="45" cy="25" r="4" class="pdot"/><circle cx="27" cy="28" r="2.6" class="pdot"/>' +
+  '<circle cx="25" cy="45" r="2.3" class="peye"/><circle cx="35" cy="45" r="2.3" class="peye"/>' +
+  '<path d="M26 50 q4 3.4 8 0" class="pmouth"/><circle cx="21" cy="49" r="2.2" class="pblush"/><circle cx="39" cy="49" r="2.2" class="pblush"/>' +
+  '<rect x="44" y="45" width="14" height="16" rx="3" class="pjar"/><rect x="43" y="41.500" width="16" height="4.500" rx="1.500" class="plid"/><ellipse cx="51" cy="54.500" rx="3.600" ry="3" class="pblob"/></svg>';
+}
+$('#mark').innerHTML = PIP();
+var pipTimer = 0;
+function say(msg, ms){
+  clearTimeout(pipTimer);
+  pipBox.innerHTML = (msg ? '<div class="pbubble" role="status">' + msg + '</div>' : '') +
+    '<button class="pbody" aria-label="Pip, tap for a tip">' + PIP() + '</button>';
+  if (msg) pipTimer = setTimeout(function(){ var b = $('.pbubble', pipBox); if (b) b.remove(); }, ms || 6500);
+}
+pipBox.addEventListener('click', function(e){
+  if (e.target.closest('.pbubble')){ e.target.closest('.pbubble').remove(); return; }
+  if (!e.target.closest('.pbody')) return;
+  var t = D.TW[Math.floor(Math.random() * D.TW.length)];
+  say('<b>' + esc(t[0]) + '.</b> ' + esc(t[1]), 9000);
+});
+function hidePip(){ clearTimeout(pipTimer); pipBox.innerHTML = ''; }
+function sparks(el){
+  if (calm || !el) return;
+  var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (var i = 0; i < 7; i++){
+    var s = document.createElement('span'); s.className = 'spk'; s.textContent = '✦';
+    var a = Math.PI * 2 * i / 7;
+    s.style.left = cx + 'px'; s.style.top = cy + 'px';
+    s.style.setProperty('--dx', Math.round(Math.cos(a) * 70) + 'px'); s.style.setProperty('--dy', Math.round(Math.sin(a) * 46) + 'px');
+    document.body.appendChild(s); setTimeout(function(n){ n.remove(); }, 850, s);
+  }
+}
+function zoom(src){
+  zoomer.innerHTML = '<div class="zscroll"><img src="' + src + '" alt=""></div><p>Drag to look around.</p><button class="zx" data-a="unzoom">Close</button>';
+  zoomer.hidden = false;
+}
+
+/* ---------- the marker: forgiving about spelling, strict about look alike terms ---------- */
+var STOP = ['the','a','an','of','and','in','is','are','to','by','with','it','its','then'];
+var SOFT = ['cell','tissue','slide','jar','specimen','formation','area','picture'];
+function tok(s){
+  s = String(s).toLowerCase().replace(/[’‘`']/g, '').replace(/haem/g, 'hem').replace(/oedem/g, 'edem')
+    .replace(/isation/g, 'ization').replace(/organis/g, 'organiz').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return (s ? s.split(' ') : []).map(function(w){ return w.length > 3 && /s$/.test(w) && !/ss$/.test(w) ? w.slice(0, -1) : w; });
+}
+function squash(w){ return w.join(''); }
+function lev(a, b){
+  var m = a.length, n = b.length, d = [], i, j;
+  if (Math.abs(m - n) > 3) return 9;
+  for (i = 0; i <= m; i++){ d[i] = [i]; }
+  for (j = 1; j <= n; j++){ d[0][j] = j; }
+  for (i = 1; i <= m; i++) for (j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[m][n];
+}
+function tol(n){ return n <= 4 ? 0 : n <= 7 ? 1 : 2; }
+var VOCAB = {};
+D.ST.forEach(function(s){
+  [s.n].concat(s.a).forEach(function(a){ VOCAB[squash(tok(a))] = 1; });
+  blanksOf(s).forEach(function(b){ b.a.forEach(function(a){ VOCAB[squash(tok(a))] = 1; }); });
+});
+function slipOK(c, mine){
+  if (VOCAB[c] && mine.indexOf(c) < 0) return false;
+  var d = Math.min.apply(null, mine.map(function(m){ return lev(c, m); }));
+  for (var v in VOCAB){ if (mine.indexOf(v) < 0 && lev(c, v) <= d) return false; }
+  return true;
+}
+/* one short answer against its accepted forms: 1 right, 2 right with a spelling slip, 0 not yet */
+function judge(input, answers){
+  var iw = tok(input), best = 0; if (!iw.length) return 0;
+  var mine = answers.map(function(a){ return squash(tok(a)); });
+  answers.forEach(function(a){
+    if (best === 1) return;
+    var aw = tok(a), as = squash(aw);
+    var keep = iw.filter(function(w){ return (STOP.indexOf(w) < 0 && SOFT.indexOf(w) < 0) || aw.indexOf(w) >= 0; });
+    [squash(iw), squash(keep)].forEach(function(c){
+      if (!c) return;
+      if (c === as){ best = 1; return; }
+      if (as.length > 1 && best === 0 && lev(c, as) <= tol(as.length) && slipOK(c, mine)) best = 2;
+    });
+  });
+  return best;
+}
+/* does a long written answer contain this key word? */
+function hasTerm(aliases, T){
+  return aliases.some(function(a){
+    var w = tok(a).filter(function(x){ return STOP.indexOf(x) < 0; });
+    return w.length && w.every(function(x){ return T.some(function(t){ return t === x || (x.length > 4 && lev(t, x) <= tol(x.length)); }); });
+  });
+}
+function markWriting(s, text){
+  var T = tok(text), keys = keysOf(s), hit = {};
+  keys.forEach(function(a){ if (hasTerm(a, T)) hit[a[0].toLowerCase()] = 1; });
+  return { hit: hit, n: Object.keys(hit).length, of: keys.length };
+}
+
+/* ---------- drawing a line of the description ---------- */
+/* mode 'show': key words highlighted · 'hide': tap to reveal · 'in': inputs · 'res': after checking the blanks · 'hit': after writing from memory */
+function lineHTML(line, mode, ctx){
+  var h = '';
+  line.forEach(function(p){
+    if (!Array.isArray(p)){ h += esc(p); return; }
+    if (mode === 'in'){
+      h += '<input class="inline" data-b="' + ctx.i + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-label="Missing word" size="' + Math.max(6, Math.min(20, p[0].length + 2)) + '">';
+      ctx.i++;
+    } else if (mode === 'res'){
+      var r = ctx.res[ctx.i++];
+      h += r.v ? '<mark class="blank ok">' + nb(p[0]) + '</mark>' : (r.t ? '<mark class="blank no">' + nb(r.t) + '</mark> ' : '') + '<mark class="blank miss">' + nb(p[0]) + '</mark>';
+    } else if (mode === 'hit'){
+      h += '<mark class="blank ' + (ctx.hit[p[0].toLowerCase()] ? 'ok' : 'miss') + '">' + nb(p[0]) + '</mark>';
+    } else if (mode === 'hide'){
+      h += '<button class="peek" data-a="peek" aria-label="Show the missing word"><span>' + nb(p[0]) + '</span></button>';
+    } else h += '<mark class="fill">' + nb(p[0]) + '</mark>';
+  });
+  return h;
+}
+function linesHTML(s, mode, ctx){
+  return (s.t ? '<p class="tline">' + esc(s.t) + '</p>' : '') + '<ul class="lines">' + s.L.map(function(l){ return '<li>' + lineHTML(l, mode, ctx) + '</li>'; }).join('') + '</ul>';
+}
+function picsHTML(s, list, cap){
+  return '<div class="pics' + (list.length > 1 ? ' two' : '') + '">' + list.map(function(m){
+    return '<figure><button class="pic" data-a="zoom" data-src="img/' + m[0] + '.jpg" aria-label="Enlarge the picture"><img src="img/' + m[0] + '.jpg" alt=""></button>' +
+      (cap && m[1] ? '<figcaption>' + esc(m[1]) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div>';
+}
+
+function asksHTML(s){
+  if (!s.ask) return '';
+  return '<h3 class="sec">If the examiner asks</h3><p class="muted small">Say your answer first, then tap to check.</p><div class="asks">' + s.ask.map(function(q){
+    return '<details class="ask"><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div>';
+}
+function lectureHTML(s){
+  if (!s.lec && !s.x) return '';
+  return '<h3 class="sec">From your lecture</h3><p class="muted small">Extra depth from Prof. Mahmoud Tag’s slides. The practical lines above come first.</p>' +
+    (s.x || []).map(function(x){ return '<figure class="lecpic"><button class="pic" data-a="zoom" data-src="img/' + x[0] + '.jpg" aria-label="Enlarge the picture"><img src="img/' + x[0] + '.jpg" alt="" loading="lazy"></button><figcaption>' + esc(x[1]) + '</figcaption></figure>'; }).join('') +
+    (s.lec ? '<ul class="lec">' + s.lec.map(function(l){ return '<li>' + esc(l[0]) + ' <span class="ref">' + esc(l[1]) + '</span></li>'; }).join('') + '</ul>' : '');
+}
+function tableHTML(T){
+  return '<h3>' + esc(T.title) + '</h3><div class="tablewrap' + (T.cols.length > 2 ? ' wide' : '') + '"><table><thead><tr><th></th>' + T.cols.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    T.rows.map(function(r){ return '<tr><th>' + esc(r[0]) + '</th>' + r.slice(1).map(function(c){ return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (T.cols.length > 2 ? '<p class="muted small">Slide the table sideways to see every column.</p>' : '');
+}
+
+/* ---------- one station: read, fill, from memory ---------- */
+var R = null;
+var STEPS = [['read', 'Read'], ['fill', 'Fill'], ['mem', 'Memory']];
+function openStation(id, step, back){
+  R = { kind: 'st', id: id, step: step || (rec(id).r ? (rec(id).f >= 0.6 ? 'mem' : 'fill') : 'read'), back: back || (R && R.back) || 'practice' };
+  document.body.classList.add('inround'); hidePip(); drawStation();
+}
+function stHead(s){
+  return '<div class="rtop"><button class="x" data-a="leave" aria-label="Back">✕</button><div class="steps">' + STEPS.map(function(st){
+    return '<button data-a="step" data-s="' + st[0] + '" aria-pressed="' + (R.step === st[0]) + '">' + st[1] + '</button>'; }).join('') + '</div></div>';
+}
+function bar(label, act, extra){ return '<div class="nextbar"><button class="btn wax big" data-a="' + act + '"' + (extra || '') + '>' + label + '</button></div>'; }
+function drawStation(){
+  var s = BY[R.id], h = stHead(s), r = rec(s.id);
+  if (R.step === 'read'){
+    r.r = 1; save();
+    h += picsHTML(s, s.im, true) +
+      '<p class="eyebrow mt">' + esc(kindLabel(s)) + ' · ' + esc(FN[s.f]) + '</p><h2 class="sname">' + esc(s.n) + (locked(s.id) ? ' <span class="star">★</span>' : '') + '</h2>' +
+      linesHTML(s, 'show') +
+      (s.P ? '<p class="picline">' + lineHTML(s.P, 'show') + '</p>' : '') + asksHTML(s) + lectureHTML(s) +
+      '<div class="tipbox"><span class="lab">Pip’s tip for spotting it (not from the file)</span>' + esc(s.tip) +
+        s.im.filter(function(m){ return m[2]; }).map(function(m){ return '<br>' + (m[1] ? '<b>' + esc(m[1]) + ':</b> ' : '') + esc(m[2]); }).join('') + '</div>' +
+      bar('Fill the blanks', 'step', ' data-s="fill"');
+  } else if (R.step === 'fill'){
+    var ctx = { i: 0 };
+    h += '<div class="lens small"><button data-a="zoom" data-src="img/' + s.im[0][0] + '.jpg" aria-label="Enlarge the picture"><img src="img/' + s.im[0][0] + '.jpg" alt=""></button></div>' +
+      '<p class="eyebrow mt">' + esc(kindLabel(s)) + ' · fill the blanks</p><h2 class="sname">' + esc(s.n) + '</h2>' +
+      '<form data-f="fill" class="fillform">' + linesHTML(s, 'in', ctx) + '</form>' +
+      '<p class="helprow"><button class="link" data-a="hint">Show me the first letters</button></p>' +
+      bar('Check', 'checkfill');
+  } else {
+    var jar = s.k === 'jar' && /^Name of specimen/.test(s.L[0][0]);
+    h += picsHTML(s, s.im, false) +
+      '<p class="eyebrow mt">' + esc(kindWord(s)) + ' · from memory</p>' +
+      '<form data-f="mem" class="memform"><label class="fl">What is it?<input id="mname" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>' +
+      '<label class="fl">' + (s.k === 'pic' ? 'Write what your file says about it' : 'Write what it shows') +
+      '<textarea id="mtext" rows="6" autocapitalize="sentences" spellcheck="false" placeholder="' + (jar ? D.JAR.join(', ').toLowerCase().replace(/^n/, 'N') + '…' : 'Every line you remember…') + '"></textarea></label></form>' +
+      '<div id="rv"></div>' + bar('Check', 'checkmem');
+  }
+  view.innerHTML = h; window.scrollTo(0, 0);
+}
+function hint(){
+  var bl = blanksOf(BY[R.id]);
+  $$('.fillform input').forEach(function(inp, i){ if (!inp.value.trim()) inp.placeholder = bl[i].a[0].split(' ').map(function(w){ return w.charAt(0) + '···'; }).join(' '); });
+  R.helped = true;
+}
+function checkFill(){
+  var s = BY[R.id], bl = blanksOf(s), got = 0;
+  var res = $$('.fillform input').map(function(inp, i){ var v = judge(inp.value, bl[i].a); if (v) got++; return { v: v, t: inp.value.trim() }; });
+  var r = rec(s.id), frac = got / bl.length; r.f = Math.max(r.f || 0, frac); save();
+  var ctx = { i: 0, res: res };
+  $('.fillform').outerHTML = '<div class="fillform done">' + linesHTML(s, 'res', ctx) + '</div>';
+  $('.helprow').outerHTML = '<div class="scoreline"><b>' + got + ' of ' + bl.length + '</b><span>' +
+    (frac === 1 ? 'Every word. Now do it with no lines to lean on.' : frac >= 0.6 ? 'Good. Read the amber words once, then try it from memory.' : 'These are new. Read the amber words, then fill them again.') + '</span></div>';
+  var nbEl = $('.nextbar');
+  nbEl.innerHTML = frac >= 0.6 ? '<button class="btn wax big" data-a="step" data-s="mem">Now from memory</button>'
+    : '<div class="duo"><button class="btn" data-a="step" data-s="mem">From memory</button><button class="btn wax" data-a="step" data-s="fill">Fill again</button></div>';
+  if (frac === 1) sparks($('.scoreline b'));
+  window.scrollTo(0, 0);
+}
+function resultHTML(s, name, text, opts){
+  var nameOK = judge(name, [s.n].concat(s.a)) > 0, w = markWriting(s, text), frac = w.of ? w.n / w.of : 0;
+  var h = '<div class="reveal' + (nameOK ? '' : ' no') + '"><div class="rhead">' + PIP(nameOK && frac >= 0.7 ? '' : 'sad') +
+    '<div><span class="verdict">' + (nameOK ? 'You named it' : 'It is') + '</span><span class="rname">' + esc(s.n) + '</span></div></div>' +
+    (!nameOK ? '<p class="tell"><span class="lab">You wrote</span>' + (esc(name.trim()) || 'nothing') + '</p>' : '') +
+    '<p><b>' + w.n + ' of ' + w.of + ' key words</b> found in what you wrote. Green you had, amber you missed.</p>' +
+    '<div class="model">' + linesHTML(s, 'hit', { hit: w.hit }) + '</div>' +
+    (text.trim() ? '<p class="tell"><span class="lab">Your words</span>' + esc(text.trim()).replace(/\n/g, '<br>') + '</p>' : '') +
+    (opts || '') + '</div>';
+  return { html: h, nameOK: nameOK, frac: frac, w: w };
+}
+function checkMem(){
+  var s = BY[R.id], name = $('#mname').value, text = $('#mtext').value;
+  var res = resultHTML(s, name, text), pass = res.nameOK && res.frac >= 0.7, r = rec(s.id);
+  if (pass){ r.m = 1; } save();
+  $('.memform').hidden = true;
+  $('#rv').innerHTML = (pass ? '<p class="lockline">★ Locked in. This station is yours.</p>' : '<p class="lockline not">Not locked in yet. It needs the name and most of the key words.</p>') + res.html +
+    (pass ? '' : '<p class="helprow"><button class="link" data-a="lockit">I said it right in my own words, lock it in</button></p>');
+  var nx = nextStation(s.id);
+  $('.nextbar').innerHTML = pass
+    ? (nx ? '<button class="btn wax big" data-a="st" data-id="' + nx.id + '">Next: ' + esc(nx.n) + '</button>' : '<button class="btn wax big" data-a="leave">All ' + D.ST.length + ' locked in. Back home</button>')
+    : '<div class="duo"><button class="btn" data-a="step" data-s="read">Read it again</button><button class="btn wax" data-a="step" data-s="mem">Try again</button></div>';
+  if (pass) sparks($('.lockline'));
+  window.scrollTo(0, 0);
+}
+function lockIt(){
+  var s = BY[R.id]; rec(s.id).m = 1; save();
+  $('.lockline').className = 'lockline'; $('.lockline').textContent = '★ Locked in on your word.';
+  $('.helprow').remove();
+  var nx = nextStation(s.id);
+  $('.nextbar').innerHTML = nx ? '<button class="btn wax big" data-a="st" data-id="' + nx.id + '">Next: ' + esc(nx.n) + '</button>' : '<button class="btn wax big" data-a="leave">All locked in. Back home</button>';
+}
+
+/* ---------- quick spot: ten pictures, name each ---------- */
+function startSpot(){
+  var pool = PICS.map(function(p){ var a = S.sp[p.m[0]] || [0, 0]; return [Math.random() * 2 + (a[0] + a[1] ? 0 : 3) + (a[1] > a[0] ? 5 : 0), p]; })
+    .sort(function(x, y){ return y[0] - x[0]; }).slice(0, 10).map(function(x){ return x[1]; });
+  R = { kind: 'spot', list: shuffle(pool), i: 0, right: 0, misses: [], back: 'practice' };
+  document.body.classList.add('inround'); hidePip(); drawSpot();
+}
+function spotOptions(p){
+  var seen = {}, out = [p.s.n]; seen[p.s.n] = 1;
+  var others = shuffle(D.ST.filter(function(s){ return s.k === p.s.k; })).concat(shuffle(D.ST));
+  others.forEach(function(s){ if (out.length < 4 && !seen[s.n]){ seen[s.n] = 1; out.push(s.n); } });
+  return shuffle(out);
+}
+function drawSpot(){
+  var p = R.list[R.i]; R.done = false;
+  view.innerHTML = '<div class="rtop"><button class="x" data-a="leave" aria-label="Stop">✕</button><div class="rbar"><i style="width:' + Math.round(R.i / R.list.length * 100) + '%"></i></div><span class="rcount">' + (R.i + 1) + ' of ' + R.list.length + '</span></div>' +
+    '<div class="lens"><button data-a="zoom" data-src="img/' + p.m[0] + '.jpg" aria-label="Enlarge the picture"><img src="img/' + p.m[0] + '.jpg" alt=""></button><span class="hint">Tap to enlarge</span></div>' +
+    '<p class="stem">' + (p.s.k === 'jar' ? 'Name this jar.' : p.s.k === 'slide' ? 'Name this slide.' : 'What does this picture show?') + '</p>' +
+    '<div class="opts">' + spotOptions(p).map(function(o){ return '<button class="opt" data-a="pick" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div><div id="rv"></div>';
+  window.scrollTo(0, 0);
+}
+function answerSpot(v, el){
+  if (R.done) return; R.done = true;
+  var p = R.list[R.i], ok = v === p.s.n, a = S.sp[p.m[0]] || [0, 0];
+  a[ok ? 0 : 1]++; S.sp[p.m[0]] = a; save();
+  if (ok) R.right++; else R.misses.push(p);
+  $$('.opt').forEach(function(b){ b.disabled = true; if (b.dataset.v === p.s.n) b.classList.add('ok'); else if (b === el) b.classList.add('no'); else b.classList.add('dim'); });
+  $('.lens').classList.add('shown');
+  $('#rv').innerHTML = '<div class="reveal' + (ok ? '' : ' no') + '"><div class="rhead">' + PIP(ok ? '' : 'sad') + '<div><span class="verdict">' + (ok ? 'Yes' : 'It is') + '</span><span class="rname">' + esc(p.s.n) + '</span></div></div>' +
+    '<p class="tell"><span class="lab">' + esc(kindLabel(p.s)) + (p.m[1] ? ' · ' + esc(p.m[1]) : '') + ' · Pip’s tip</span>' + esc(p.m[2] || p.s.tip) + '</p>' +
+    '<p class="tell"><span class="lab">First line in your file</span>' + lineHTML(p.s.L[0], 'show') + '</p></div>';
+  if (ok) sparks($('.rhead svg'));
+  view.insertAdjacentHTML('beforeend', bar(R.i + 1 < R.list.length ? 'Next' : 'See how it went', 'spotnext'));
+  $('#rv').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+}
+function spotNext(){
+  if (R.i + 1 < R.list.length){ R.i++; drawSpot(); return; }
+  var n = R.list.length;
+  view.innerHTML = '<div class="result card">' + PIP(R.right / n < 0.5 ? 'big sad' : 'big') + '<p class="score">' + R.right + ' of ' + n + '</p>' +
+    '<p>' + (R.right === n ? 'Every picture named. Pip is very proud.' : 'The ones you missed come back first next time.') + '</p>' +
+    (R.misses.length ? '<div class="rows mt">' + R.misses.map(function(p){ return stRow(p.s, p.m[0]); }).join('') + '</div>' : '') +
+    '<button class="btn wax big" data-a="spot">Ten more pictures</button><button class="link" data-a="leave">Done for now</button></div>';
+  window.scrollTo(0, 0);
+}
+
+/* ---------- examiner questions: say it, then check yourself ---------- */
+function startViva(){
+  var per = {}, list = [];
+  ASKS.map(function(a){ var v = S.vq[a.k] || [0, 0]; return [Math.random() * 2 + (v[0] + v[1] ? 0 : 3) + (v[1] > v[0] ? 5 : 0), a]; })
+    .sort(function(x, y){ return y[0] - x[0]; }).forEach(function(x){ var a = x[1]; if (list.length < 10 && (per[a.s.id] || 0) < 2){ per[a.s.id] = (per[a.s.id] || 0) + 1; list.push(a); } });
+  R = { kind: 'viva', list: shuffle(list), i: 0, right: 0, misses: [], back: 'practice' };
+  document.body.classList.add('inround'); hidePip(); drawViva();
+}
+function drawViva(){
+  var a = R.list[R.i];
+  view.innerHTML = '<div class="rtop"><button class="x" data-a="leave" aria-label="Stop">✕</button><div class="rbar"><i style="width:' + Math.round(R.i / R.list.length * 100) + '%"></i></div><span class="rcount">' + (R.i + 1) + ' of ' + R.list.length + '</span></div>' +
+    '<div class="vhead"><img src="img/' + a.s.im[0][0] + '.jpg" alt=""><div><span class="eyebrow">' + esc(kindLabel(a.s)) + '</span><b>' + esc(a.s.n) + '</b></div></div>' +
+    '<p class="vq">' + esc(a.q[0]) + '</p><p class="muted">Say it out loud, as you would to the examiner.</p><div id="rv"></div>' + bar('Show the answer', 'vshow');
+  window.scrollTo(0, 0);
+}
+function vivaShow(){
+  var a = R.list[R.i];
+  $('#rv').innerHTML = '<div class="reveal"><p class="tell"><span class="lab">The answer</span>' + esc(a.q[1]) + '</p></div>';
+  $('.nextbar').innerHTML = '<div class="duo"><button class="btn" data-a="vmark" data-v="0">Not yet</button><button class="btn wax" data-a="vmark" data-v="1">I knew it</button></div>';
+}
+function vivaMark(ok){
+  var a = R.list[R.i], v = S.vq[a.k] || [0, 0]; v[ok ? 0 : 1]++; S.vq[a.k] = v; save();
+  if (ok) R.right++; else R.misses.push(a);
+  if (R.i + 1 < R.list.length){ R.i++; drawViva(); return; }
+  var n = R.list.length;
+  view.innerHTML = '<div class="result card">' + PIP(R.right / n < 0.5 ? 'big sad' : 'big') + '<p class="score">' + R.right + ' of ' + n + '</p>' +
+    '<p>' + (R.right === n ? 'You knew every one. The examiner has nothing left to ask.' : 'The ones below come back first next time.') + '</p>' +
+    (R.misses.length ? '<div class="rows mt">' + R.misses.map(function(m){ return '<div class="note"><b>' + esc(m.q[0]) + '</b><p>' + esc(m.q[1]) + '</p></div>'; }).join('') + '</div>' : '') +
+    '<button class="btn wax big" data-a="viva">Ten more questions</button><button class="link" data-a="leave">Done for now</button></div>';
+  if (R.right === n) sparks($('.score'));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- mock practical ---------- */
+var E = null, tick = 0;
+function startExam(){
+  var n = Math.min(S.exn, D.ST.length), per = {}, list = [];
+  shuffle(D.ST).sort(function(a, b){ return (locked(a.id) ? 1 : 0) - (locked(b.id) ? 1 : 0); }).forEach(function(s){
+    if (list.length >= n) return;
+    if (n < D.ST.length && (per[s.f] || 0) >= Math.ceil(n / 2.2)) return;
+    per[s.f] = (per[s.f] || 0) + 1; list.push(s);
+  });
+  D.ST.forEach(function(s){ if (list.length < n && list.indexOf(s) < 0) list.push(s); });
+  E = { list: shuffle(list), i: 0, ans: [], t0: Date.now() };
+  document.body.classList.add('inround'); hidePip(); drawExam();
+}
+function drawExam(){
+  var s = E.list[E.i], looks = s.im.concat((s.x || []).filter(function(x){ return x[2] === 'spot'; })), ims = s.diagram ? s.im : [looks[Math.floor(Math.random() * looks.length)]];
+  E.shown = ims[0][0]; E.left = S.ext;
+  view.innerHTML = '<div class="rtop"><button class="x" data-a="leave" aria-label="Stop">✕</button><b class="fd grow">Station ' + (E.i + 1) + ' of ' + E.list.length + '</b><span class="rcount" id="clock"></span></div>' +
+    (S.ext ? '<div class="tbar"><i id="tb"></i></div>' : '') +
+    picsHTML(s, ims, false) + '<p class="eyebrow mt">' + esc(kindWord(s)) + '</p>' +
+    '<form data-f="exam" class="memform"><label class="fl">Identify<input id="mname" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></label>' +
+    '<label class="fl">Describe<textarea id="mtext" rows="6" spellcheck="false"></textarea></label></form>' +
+    bar(E.i + 1 < E.list.length ? 'Next station' : 'Hand it in', 'examnext');
+  clearInterval(tick);
+  if (S.ext){
+    var t1 = Date.now();
+    tick = setInterval(function(){
+      var c = $('#clock'); if (!c){ clearInterval(tick); return; }
+      var left = S.ext - (Date.now() - t1) / 1000; c.textContent = clock(Math.max(0, left) * 1000);
+      var tb = $('#tb'); if (tb) tb.style.width = Math.max(0, left / S.ext * 100) + '%';
+      if (left <= 0) examNext();
+    }, 250);
+  }
+  window.scrollTo(0, 0);
+}
+function clock(ms){ var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+function examNext(){
+  clearInterval(tick);
+  E.ans.push({ s: E.list[E.i], name: $('#mname') ? $('#mname').value : '', text: $('#mtext') ? $('#mtext').value : '', img: E.shown });
+  if (E.i + 1 < E.list.length){ E.i++; drawExam(); return; }
+  var secs = Math.round((Date.now() - E.t0) / 1000), total = 0, h = '';
+  E.ans.forEach(function(a, k){
+    var res = resultHTML(a.s, a.name, a.text), m = (res.nameOK ? 2 : 0) + Math.round(res.frac * 6) / 2;
+    total += m;
+    h += '<details class="exrow"' + (m < 3.5 ? ' open' : '') + '><summary><img src="img/' + a.img + '.jpg" alt=""><span><b>' + (k + 1) + '. ' + esc(a.s.n) + '</b><small>' + (res.nameOK ? 'Named' : 'Name missed') + ' · ' + res.w.n + ' of ' + res.w.of + ' key words</small></span><i>' + m + '/5</i></summary>' + res.html + '</details>';
+  });
+  var out = E.list.length * 5, pct = total / out;
+  S.ex.push([total, out, secs]); save();
+  view.innerHTML = '<div class="result card">' + PIP(pct < 0.5 ? 'big sad' : 'big') + '<p class="score">' + total + ' / ' + out + '</p>' +
+    '<p>' + (pct >= 0.85 ? 'That is a practical ready round.' : pct >= 0.6 ? 'Good round. Open the weak stations below, then sit another.' : 'A start. Work the open stations below one by one.') + ' Time ' + clock(secs * 1000) + '.</p>' +
+    '<p class="muted small">Each station: 2 marks for the name, 3 for the key words. Tap a station to see your answer against the file.</p>' +
+    '<div class="exlist">' + h + '</div>' +
+    '<button class="btn wax big" data-a="exam">Sit another round</button><button class="link" data-a="leave">Done for now</button></div>';
+  E = null; window.scrollTo(0, 0);
+}
+
+/* ---------- screens ---------- */
+function stRow(s, img){
+  var r = S.st[s.id] || {}, state = r.m ? '<span class="n star">★</span>' : r.r ? '<span class="n">learning</span>' : '<span class="n new">new</span>';
+  return '<button class="row st" data-a="st" data-id="' + s.id + '"><img src="img/' + (img || s.im[0][0]) + '.jpg" alt="" loading="lazy"><div class="grow"><b>' + esc(s.n) + '</b><small>' + esc(kindLabel(s)) + '</small></div>' + state + '<span class="chev">›</span></button>';
+}
+var resetArmed = false;
+function daysLeft(){ var d = Math.round((new Date(EXAM_DAY + 'T09:00:00') - new Date(new Date().toDateString())) / 864e5); return d > 1 ? d + ' days to go' : d === 1 ? 'Tomorrow' : d === 0 ? 'Today' : ''; }
+function practice(){
+  var total = D.ST.length, m = lockedCount(), nx = nextStation(), started = Object.keys(S.st).length, dl = daysLeft();
+  view.innerHTML =
+    '<section class="card hero"><p class="eyebrow">Pathology practical' + (dl ? ' · ' + dl : '') + '</p><h2>Name it. Say what it shows.</h2>' +
+    '<p class="muted">' + total + ' stations from your three practical files: every slide, jar and picture, in the file’s own words.</p>' +
+    (nx ? '<button class="btn wax big" data-a="st" data-id="' + nx.id + '">' + (started ? 'Continue: ' : 'Start: ') + esc(nx.n) + '</button>'
+        : '<button class="btn wax big" data-go="exam">All locked in. Sit a mock practical</button>') +
+    '<div class="duo quick"><button class="btn" data-a="spot">Quick spot<small>name ten pictures</small></button><button class="btn" data-a="viva">Examiner asks<small>ten questions</small></button></div></section>' +
+    '<section class="card mt"><div class="boxhead"><b>Locked in</b><span>' + m + ' of ' + total + '</span></div>' +
+    '<div class="gems">' + D.ST.map(function(s){ return '<i class="' + (locked(s.id) ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+    '<p class="muted small mt">Each station has three steps: read it, fill the blanks, then write it from memory. Memory locks it in.</p></section>' +
+    D.F.map(function(f){
+      var list = D.ST.filter(function(s){ return s.f === f[0]; });
+      return '<h3>' + esc(f[1]) + ' <span class="scope">' + esc(f[2]) + ' · ' + lockedCount(f[0]) + '/' + list.length + '</span></h3><div class="rows">' + list.map(function(s){ return stRow(s); }).join('') + '</div>';
+    }).join('') +
+    (started ? '<p class="foot"><button class="link" data-a="reset">' + (resetArmed ? 'Tap again to clear everything' : 'Start over') + '</button></p>' : '');
+  say(started ? '' : 'Hi Farah, I am Pip, and this is my specimen jar. One station at a time: read, fill, then from memory.', 8000);
+}
+function sheet(){
+  var t = S.sheet || 'renew', chips = D.F.map(function(f){ return [f[0], f[1]]; }).concat([['mix', 'Tell apart']]);
+  var h = '<h2>Study sheet</h2><p class="muted mt">Everything in scope on one page. Read it the night before.</p>' +
+    '<div class="chips">' + chips.map(function(c){ return '<button data-a="stab" data-t="' + c[0] + '" aria-pressed="' + (t === c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>';
+  if (t === 'mix'){
+    h += '<div class="rows">' + D.TW.map(function(x){ return '<div class="note"><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div>' +
+      '<h3>How a jar answer is laid out</h3><div class="note"><p>' + D.JAR.map(function(j, i){ return (i + 1) + '. ' + esc(j); }).join(' · ') + '</p></div>' + D.TB.map(tableHTML).join('');
+  } else {
+    h += '<div class="seg"><button data-a="hide" data-v="0" aria-pressed="' + !S.hide + '">Show the answers</button><button data-a="hide" data-v="1" aria-pressed="' + !!S.hide + '">Hide them, test me</button></div><div class="sheet">' +
+      D.ST.filter(function(s){ return s.f === t; }).map(function(s){
+        return '<article class="scard"><div class="sthumbs">' + s.im.map(function(m){ return '<button class="thumb" data-a="zoom" data-src="img/' + m[0] + '.jpg" aria-label="Enlarge the picture"><img src="img/' + m[0] + '.jpg" alt="" loading="lazy"></button>'; }).join('') + '</div>' +
+          '<p class="eyebrow">' + esc(kindLabel(s)) + (locked(s.id) ? ' · ★' : '') + '</p><h3>' + (S.hide ? '<button class="peek" data-a="peek" aria-label="Show the name"><span>' + esc(s.n) + '</span></button>' : esc(s.n)) + '</h3>' +
+          linesHTML(s, S.hide ? 'hide' : 'show') + (s.P ? '<p class="picline">' + lineHTML(s.P, S.hide ? 'hide' : 'show') + '</p>' : '') +
+          (s.ask ? '<details class="more"><summary>Examiner questions (' + s.ask.length + ')</summary>' + s.ask.map(function(q){ return '<p><b>' + esc(q[0]) + '</b><br>' + esc(q[1]) + '</p>'; }).join('') + '</details>' : '') +
+          '<button class="link" data-a="st" data-id="' + s.id + '">Practise this one</button></article>';
+      }).join('') + '</div>';
+  }
+  h += '<p class="src">Made from “Practical Dent Tissue renewal”, “Practical Dent Granuloma” (slides 1 to 5 only) and “Practical Dent Circulatory”. The lines are the files’ own. Examiner questions and lecture notes also draw on Prof. Mahmoud Tag’s lectures on tuberculosis and circulatory disorders, and say so. Pip’s spotting tips are not from the files.</p>';
+  view.innerHTML = h; hidePip();
+}
+function exam(){
+  var last = S.ex[S.ex.length - 1], best = S.ex.reduce(function(m, x){ return Math.max(m, x[0] / x[1]); }, 0);
+  function chip(key, v, label){ return '<button data-a="set" data-k="' + key + '" data-v="' + v + '" aria-pressed="' + (S[key] === v) + '">' + label + '</button>'; }
+  view.innerHTML = '<h2>Mock practical</h2>' +
+    '<section class="card mt"><p>One station at a time, like walking round the lab. You see a slide, a jar or a picture, you write its name and what it shows, and you move on. No going back, no marks until the end.</p>' +
+    '<p class="fd mt">How many stations</p><div class="chips">' + chip('exn', 8, '8') + chip('exn', 12, '12') + chip('exn', D.ST.length, 'All ' + D.ST.length) + '</div>' +
+    '<p class="fd">Time at each station</p><div class="chips">' + chip('ext', 0, 'No timer') + chip('ext', 120, '2 minutes') + chip('ext', 60, '1 minute') + '</div>' +
+    '<button class="btn wax big" data-a="exam">Start the round</button></section>' +
+    (last ? '<section class="card mt"><div class="boxhead"><b>Last round</b><span>' + last[0] + ' / ' + last[1] + '</span></div><p class="muted small">Best so far ' + Math.round(best * 100) + '% · rounds sat ' + S.ex.length + '</p></section>' : '') +
+    '<p class="src">I do not know exactly how your practical is run or marked, so this is a best guess: name the specimen, then describe it in the file’s words. The marker looks for the key words and forgives small spelling slips. Your examiner may not, so learn the spelling too.</p>';
+  hidePip();
+}
+
+/* ---------- routing ---------- */
+var SCREENS = { practice: practice, sheet: sheet, exam: exam };
+function endRound(){ R = null; E = null; clearInterval(tick); document.body.classList.remove('inround'); }
+function show(name){
+  if (!SCREENS[name]) name = 'practice';
+  if (name !== 'practice') resetArmed = false;
+  $$('nav.tabs button').forEach(function(b){ if (b.dataset.go === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  SCREENS[name](); window.scrollTo(0, 0);
+}
+function go(name){ if (location.hash.slice(1) === name) show(name); else location.hash = name; }
+window.addEventListener('hashchange', function(){ endRound(); show(location.hash.slice(1)); });
+
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-go]');
+  if (g){ endRound(); go(g.dataset.go); return; }
+  var el = e.target.closest('[data-a]'); if (!el) return;
+  var a = el.dataset.a;
+  if (a === 'st') openStation(el.dataset.id, null, R ? R.back : (location.hash.slice(1) || 'practice'));
+  else if (a === 'step'){ R.step = el.dataset.s; drawStation(); }
+  else if (a === 'hint') hint();
+  else if (a === 'checkfill') checkFill();
+  else if (a === 'checkmem') checkMem();
+  else if (a === 'lockit') lockIt();
+  else if (a === 'spot') startSpot();
+  else if (a === 'pick') answerSpot(el.dataset.v, el);
+  else if (a === 'spotnext') spotNext();
+  else if (a === 'viva') startViva();
+  else if (a === 'vshow') vivaShow();
+  else if (a === 'vmark') vivaMark(el.dataset.v === '1');
+  else if (a === 'exam') startExam();
+  else if (a === 'examnext') examNext();
+  else if (a === 'leave'){ var back = (R && R.back) || 'practice'; endRound(); go(location.hash.slice(1) || back); }
+  else if (a === 'set'){ S[el.dataset.k] = +el.dataset.v; save(); exam(); }
+  else if (a === 'stab'){ S.sheet = el.dataset.t; save(); sheet(); }
+  else if (a === 'hide'){ S.hide = el.dataset.v === '1'; save(); sheet(); }
+  else if (a === 'peek') el.classList.toggle('open');
+  else if (a === 'zoom') zoom(el.dataset.src);
+  else if (a === 'unzoom'){ zoomer.hidden = true; zoomer.innerHTML = ''; }
+  else if (a === 'reset'){
+    if (!resetArmed){ resetArmed = true; practice(); return; }
+    resetArmed = false; S.st = {}; S.sp = {}; S.vq = {}; S.ex = []; save(); practice();
+  }
+});
+document.addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = e.target.dataset.f;
+  if (f === 'fill'){
+    var ins = $$('.fillform input'), cur = ins.indexOf(document.activeElement);
+    if (cur >= 0 && cur + 1 < ins.length) ins[cur + 1].focus(); else checkFill();
+  } else if (f === 'mem' || f === 'exam'){ var t = $('#mtext'); if (t && document.activeElement !== t) t.focus(); }
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !zoomer.hidden){ zoomer.hidden = true; zoomer.innerHTML = ''; } });
+
+if (location.search === '?test') window.__mj = { judge: judge, markWriting: markWriting, D: D, BY: BY, blanksOf: blanksOf };
+show(location.hash.slice(1) || 'practice');
+})();
+
+</script>
+
+</body>
+</html>
