@@ -1505,7 +1505,8 @@ render();
 loadL1().then(()=>{ if(panel.hidden) render(); paintTogether(); });
 loadBook("bab").then(()=>{ if(panel.hidden) render(); paintTogether(); });
 connectRest();
-if(API && "serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+if(API && "serviceWorker" in navigator && location.protocol==="https:"){ const hadCtl=!!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js").catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange", ()=>{ if(!hadCtl) return; try{ if(sessionStorage.getItem("miftah.swr")) return; sessionStorage.setItem("miftah.swr","1"); }catch(e){} location.reload(); }); }
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
 </script>
 </body></html>
