@@ -1,0 +1,457 @@
+[
+ {
+  "id": "micro",
+  "name": "Microbiology",
+  "counts": {
+   "mcq": 340,
+   "card": 189,
+   "tf": 192,
+   "recall": 31,
+   "case": 12,
+   "pic": 157
+  },
+  "lectures": [
+   {
+    "id": "L3",
+    "name": "Bacterial genetics and antimicrobials",
+    "kind": "theory",
+    "n": 101,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Gram positive cocci and bacilli (summary)",
+    "kind": "theory",
+    "n": 131,
+    "learn": true
+   },
+   {
+    "id": "GP",
+    "name": "Gram positive cocci and rods (lectures 7 to 8)",
+    "kind": "theory",
+    "n": 212,
+    "learn": true
+   },
+   {
+    "id": "MY",
+    "name": "Mycology and oral candidiasis (lecture 9)",
+    "kind": "theory",
+    "n": 80,
+    "learn": true
+   },
+   {
+    "id": "VI",
+    "name": "General and systemic virology (lectures 10 to 11)",
+    "kind": "theory",
+    "n": 176,
+    "learn": true
+   },
+   {
+    "id": "VD",
+    "name": "Lab diagnosis of viral infections",
+    "kind": "theory",
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "P-safety",
+    "name": "Lab safety",
+    "kind": "practical",
+    "n": 37,
+    "learn": true
+   },
+   {
+    "id": "P-scope",
+    "name": "Microscopes and stains",
+    "kind": "practical",
+    "n": 20,
+    "learn": true
+   },
+   {
+    "id": "P-media",
+    "name": "Culture media",
+    "kind": "practical",
+    "n": 23,
+    "learn": true
+   },
+   {
+    "id": "P-biochem",
+    "name": "Biochemical tests and AST",
+    "kind": "practical",
+    "n": 13,
+    "learn": true
+   },
+   {
+    "id": "P-agab",
+    "name": "Antigen and antibody tests",
+    "kind": "practical",
+    "n": 14,
+    "learn": true
+   },
+   {
+    "id": "P-steril",
+    "name": "Sterilization and disinfection",
+    "kind": "practical",
+    "n": 22,
+    "learn": true
+   },
+   {
+    "id": "P-viral",
+    "name": "Viral diagnosis",
+    "kind": "practical",
+    "n": 6,
+    "learn": true
+   },
+   {
+    "id": "P-myco",
+    "name": "Mycobacteria",
+    "kind": "practical",
+    "n": 9,
+    "learn": true
+   },
+   {
+    "id": "P-spiro",
+    "name": "Spirochaetes",
+    "kind": "practical",
+    "n": 13,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "patho",
+  "name": "General Pathology",
+  "counts": {
+   "mcq": 138,
+   "tf": 119,
+   "card": 41,
+   "recall": 20,
+   "case": 10,
+   "pic": 20,
+   "blank": 91,
+   "tf1": 85
+  },
+  "lectures": [
+   {
+    "id": "TB",
+    "name": "Granuloma and Tuberculosis",
+    "kind": "theory",
+    "n": 141,
+    "learn": true
+   },
+   {
+    "id": "CD",
+    "name": "Circulatory Disorders (1–34)",
+    "kind": "theory",
+    "n": 187,
+    "learn": true
+   },
+   {
+    "id": "P-renew",
+    "name": "Tissue renewal (practical)",
+    "kind": "practical",
+    "n": 68,
+    "learn": true
+   },
+   {
+    "id": "P-gran",
+    "name": "Granulomas (practical)",
+    "kind": "practical",
+    "n": 38,
+    "learn": true
+   },
+   {
+    "id": "P-circ",
+    "name": "Circulatory disorders (practical)",
+    "kind": "practical",
+    "n": 90,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "physio",
+  "name": "General Physiology",
+  "counts": {
+   "mcq": 137,
+   "tf": 131,
+   "card": 39,
+   "case": 8,
+   "blank": 446,
+   "pic": 38
+  },
+  "lectures": [
+   {
+    "id": "L4",
+    "name": "Blood Pressure",
+    "kind": "theory",
+    "n": 146,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Pituitary Gland",
+    "kind": "theory",
+    "n": 98,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Thyroid Gland",
+    "kind": "theory",
+    "n": 87,
+    "learn": true
+   },
+   {
+    "id": "P-hs",
+    "name": "Heart sounds (practical)",
+    "kind": "practical",
+    "n": 109,
+    "learn": true
+   },
+   {
+    "id": "P-ecg",
+    "name": "ECG (practical)",
+    "kind": "practical",
+    "n": 109,
+    "learn": true
+   },
+   {
+    "id": "P-abp",
+    "name": "Blood pressure (practical)",
+    "kind": "practical",
+    "n": 75,
+    "learn": true
+   },
+   {
+    "id": "P-meas",
+    "name": "Measuring it (practical)",
+    "kind": "practical",
+    "n": 37,
+    "learn": true
+   },
+   {
+    "id": "P-pain",
+    "name": "Pain (practical)",
+    "kind": "practical",
+    "n": 113,
+    "learn": true
+   },
+   {
+    "id": "P-examd",
+    "name": "Model paper: Exam D (5 stations)",
+    "kind": "practical",
+    "n": 25,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "oralbio",
+  "name": "Oral Biology",
+  "counts": {
+   "mcq": 228,
+   "tf": 240,
+   "card": 54,
+   "pic": 96
+  },
+  "lectures": [
+   {
+    "id": "L4",
+    "name": "Lecture 4: Origins and dental lamina, Bud and cap stages and more",
+    "kind": "theory",
+    "n": 168,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Enamel properties, Rods and features",
+    "kind": "theory",
+    "n": 161,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Surface, amelogenesis, age",
+    "kind": "theory",
+    "n": 79,
+    "learn": true
+   },
+   {
+    "id": "P-dev",
+    "name": "Tooth development slides",
+    "kind": "practical",
+    "n": 40,
+    "learn": true
+   },
+   {
+    "id": "P-enamel",
+    "name": "Enamel slides",
+    "kind": "practical",
+    "n": 11,
+    "learn": true
+   },
+   {
+    "id": "P-dentin",
+    "name": "Dentin slides (textbook)",
+    "kind": "practical",
+    "n": 24,
+    "learn": true
+   },
+   {
+    "id": "T-dentin",
+    "name": "Dentin (textbook)",
+    "kind": "theory",
+    "n": 33,
+    "learn": true
+   },
+   {
+    "id": "P-pulp",
+    "name": "Pulp slides (textbook)",
+    "kind": "practical",
+    "n": 6,
+    "learn": true
+   },
+   {
+    "id": "T-pulp",
+    "name": "Pulp (textbook)",
+    "kind": "theory",
+    "n": 27,
+    "learn": true
+   },
+   {
+    "id": "P-cem",
+    "name": "Cementum slides (textbook)",
+    "kind": "practical",
+    "n": 10,
+    "learn": true
+   },
+   {
+    "id": "T-cem",
+    "name": "Cementum (textbook)",
+    "kind": "theory",
+    "n": 27,
+    "learn": true
+   },
+   {
+    "id": "P-pdl",
+    "name": "Periodontal ligament slides (textbook)",
+    "kind": "practical",
+    "n": 5,
+    "learn": true
+   },
+   {
+    "id": "T-pdl",
+    "name": "Periodontal ligament (textbook)",
+    "kind": "theory",
+    "n": 27,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "fixed",
+  "name": "Fixed Prosthodontics",
+  "counts": {
+   "mcq": 203,
+   "tf": 220,
+   "card": 78,
+   "recall": 29,
+   "case": 8
+  },
+  "lectures": [
+   {
+    "id": "MR",
+    "name": "Path of insertion & mechanical principles",
+    "kind": "theory",
+    "n": 222,
+    "learn": true
+   },
+   {
+    "id": "BE",
+    "name": "Biologic, durability & esthetic principles",
+    "kind": "theory",
+    "n": 104,
+    "learn": true
+   },
+   {
+    "id": "CP",
+    "name": "All-ceramic crown preparation",
+    "kind": "theory",
+    "n": 212,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "removable",
+  "name": "Removable Prosthodontics",
+  "counts": {
+   "mcq": 171,
+   "tf": 226,
+   "card": 68
+  },
+  "lectures": [
+   {
+    "id": "Ch 4",
+    "name": "Chapter 4: Impression trays, Techniques, spacer, boxing",
+    "kind": "theory",
+    "n": 144,
+    "learn": true
+   },
+   {
+    "id": "Ch 5",
+    "name": "Chapter 5: Relief",
+    "kind": "theory",
+    "n": 53,
+    "learn": true
+   },
+   {
+    "id": "Ch 6",
+    "name": "Chapter 6: Post-dam",
+    "kind": "theory",
+    "n": 75,
+    "learn": true
+   },
+   {
+    "id": "Ch 7",
+    "name": "Chapter 7: Face-bow, Articulators",
+    "kind": "theory",
+    "n": 109,
+    "learn": true
+   },
+   {
+    "id": "Ch 8",
+    "name": "Chapter 8: Occlusion blocks",
+    "kind": "theory",
+    "n": 84,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "operative",
+  "name": "Operative Dentistry",
+  "counts": {
+   "mcq": 146,
+   "tf": 140,
+   "card": 44
+  },
+  "lectures": [
+   {
+    "id": "Ch 3",
+    "name": "Chapter 3: Caries: definition and origin, Caries: location and more",
+    "kind": "theory",
+    "n": 207,
+    "learn": true
+   },
+   {
+    "id": "Ch 4",
+    "name": "Chapter 4: Biologic fundamentals, Mechanical, esthetic, Black's steps",
+    "kind": "theory",
+    "n": 123,
+    "learn": true
+   }
+  ]
+ }
+]
