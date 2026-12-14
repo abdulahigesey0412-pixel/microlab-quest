@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1E5A4A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Miftāḥ"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="The ḥawza, in English. The seminary’s own subjects, taught from its own books: one short passage, one question, one key at a time. Free and self taught."><meta property="og:type" content="website"><meta property="og:site_name" content="Miftāḥ"><meta property="og:title" content="Miftāḥ: the ḥawza, in English"><meta property="og:description" content="The seminary’s own subjects, taught from its own books. One door at a time. Free, and every passage names its source."><meta property="og:url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/miftah/"><meta property="og:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/miftah/card.jpg"><meta property="og:image:secure_url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/miftah/card.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Miftāḥ: your faith, from its own books"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/miftah/card.jpg"><script>window.MIFTAH_API="https://miftah-study.netlify.app/api/progress";window.MIFTAH_BOOK_API="https://miftah-study.netlify.app/api/book";window.MIFTAH_HOME="https://miftah-study.netlify.app/";</script><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style><title>Miftāḥ</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1E5A4A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Miftāḥ"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="The ḥawza, in English. The seminary’s own subjects, taught from its own books: one short passage, one question, one key at a time. Free and self taught."><meta property="og:type" content="website"><meta property="og:site_name" content="Miftāḥ"><meta property="og:title" content="Miftāḥ: the ḥawza, in English"><meta property="og:description" content="The seminary’s own subjects, taught from its own books. One door at a time. Free, and every passage names its source."><meta property="og:url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/miftah/"><meta property="og:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/miftah/card.jpg"><meta property="og:image:secure_url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/miftah/card.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Miftāḥ: your faith, from its own books"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/miftah/card.jpg"><script>window.MIFTAH_API="https://miftah-study.netlify.app/api/progress";window.MIFTAH_BOOK_API="https://miftah-study.netlify.app/api/book";window.MIFTAH_JOIN_API="https://miftah-study.netlify.app/api/join";window.MIFTAH_STATIC="./";</script><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style><title>Miftāḥ</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://miftah-study.netlify.app; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -303,6 +303,8 @@ let LINK_KEY = (() => { try{ const k=new URL(location.href).searchParams.get("k"
 const API = window.MIFTAH_API || null;                 // progress service
 const BOOK_API = window.MIFTAH_BOOK_API || null;       // book text, personal links only
 const JOIN_API = window.MIFTAH_JOIN_API || null;       // makes a private link for a new reader
+const STATIC_BASE = window.MIFTAH_STATIC || null;      // the course as plain files (GitHub Pages): opens even where the service cannot be reached
+const LOCAL = (() => { try{ return localStorage.getItem("miftah.local")==="1"; }catch(e){ return false; } })();
 const INVITE = (() => { try{ const c=new URL(location.href).searchParams.get("invite"); if(c){ localStorage.setItem("miftah.invite",c); return c; } return localStorage.getItem("miftah.invite"); }catch(e){ return null; } })();
 if(!LINK_KEY && !JOIN_API && window.MIFTAH_HOME){ location.replace(window.MIFTAH_HOME); }
 let STORE = API && LINK_KEY ? "miftah.v2." + LINK_KEY : "miftah.v2";
@@ -364,9 +366,11 @@ const isPaused = () => S.paused && S.paused >= today();
 const fetchT = (url, opt={}, ms=12000) => { const c=new AbortController(), t=setTimeout(()=>c.abort(), ms); return fetch(url, {...opt, signal:c.signal}).finally(()=>clearTimeout(t)); };
 let BOOK = null, BOOK_STATE = "loading";
 const BOOK_CACHE = id => "miftah.book." + id + "." + (LINK_KEY||"local");
+async function fromStatic(file){ try{ const r=await fetchT(STATIC_BASE+file,{},20000); if(r.ok) return await r.json(); }catch(e){} return null; }
 async function loadBook(id){
   if(window.MIFTAH_BOOKS && window.MIFTAH_BOOKS[id]){ BOOK=window.MIFTAH_BOOKS[id]; BOOK_STATE="ok"; return; }
-  try{ const t=localStorage.getItem(BOOK_CACHE(id)); if(t){ BOOK=JSON.parse(t); BOOK_STATE="ok"; } }catch(e){}
+  if(!STATIC_BASE) try{ const t=localStorage.getItem(BOOK_CACHE(id)); if(t){ BOOK=JSON.parse(t); BOOK_STATE="ok"; } }catch(e){}
+  if(STATIC_BASE){ try{ localStorage.removeItem(BOOK_CACHE(id)); }catch(e){} const j=await fromStatic("book_"+id+".json"); if(j){ BOOK=j; BOOK_STATE="ok"; } else if(!BOOK) BOOK_STATE="offline"; return; }   // plain files live in the browser cache, never in this site’s small shared storage
   if(!BOOK_API || !LINK_KEY){ if(!BOOK) BOOK_STATE = LINK_KEY ? "offline" : "nokey"; return; }
   try{
     const r = await fetchT(BOOK_API+"?id="+encodeURIComponent(id)+"&k="+encodeURIComponent(LINK_KEY)+"&have="+encodeURIComponent(BOOK?BOOK.rev:""),{cache:"no-store"});
@@ -380,7 +384,8 @@ async function loadBook(id){
 let L1=null, L1_STATE="loading";
 async function loadL1(){
   if(window.MIFTAH_BOOKS && window.MIFTAH_BOOKS.level1){ L1=window.MIFTAH_BOOKS.level1; L1_STATE="ok"; return; }
-  try{ const t=localStorage.getItem(BOOK_CACHE("level1")); if(t){ L1=JSON.parse(t); L1_STATE="ok"; } }catch(e){}
+  if(!STATIC_BASE) try{ const t=localStorage.getItem(BOOK_CACHE("level1")); if(t){ L1=JSON.parse(t); L1_STATE="ok"; } }catch(e){}
+  if(STATIC_BASE){ try{ localStorage.removeItem(BOOK_CACHE("level1")); }catch(e){} const j=await fromStatic("level1.json"); if(j){ L1=j; L1_STATE="ok"; } else if(!L1) L1_STATE="offline"; return; }
   if(!BOOK_API || !LINK_KEY){ if(!L1) L1_STATE = LINK_KEY ? "offline" : "nokey"; return; }
   try{
     const r = await fetchT(BOOK_API+"?id=level1&k="+encodeURIComponent(LINK_KEY)+"&have="+encodeURIComponent(L1?L1.rev:""),{cache:"no-store"});
@@ -525,7 +530,7 @@ function paintTogether(){ document.querySelectorAll("[data-together]").forEach(e
 
 /* ---------- shell ---------- */
 function render(){
-  if(!LINK_KEY && JOIN_API){ tabs.hidden=true; return welcome(); }
+  if(!LINK_KEY && JOIN_API && !LOCAL && !S.local){ tabs.hidden=true; return welcome(); }
   document.body.classList.remove("is-welcome");
   if(!S.dayOne){ tabs.hidden=true; return dayOne(); }
   tabs.hidden=false;
@@ -594,7 +599,8 @@ function welcome(){
       if(!r.ok) throw 0; const j=await r.json(); document.body.classList.remove("is-welcome"); adoptKey(j.k, j.label);
       if(j.full) S.circleFull=true;
       try{ localStorage.removeItem("miftah.invite"); }catch(e){}
-    }catch(e){ $("#msg").textContent="Miftāḥ could not be reached just now. Check the connection and press Begin again."; b.disabled=false; b.textContent="Begin"; } };
+    }catch(e){ if(STATIC_BASE){ try{ localStorage.setItem("miftah.local","1"); }catch(_){} document.body.classList.remove("is-welcome"); S=fresh(); S.local=true; save(); render(); loadL1().then(()=>render()); loadBook("bab"); toast("Starting on this phone. Your progress stays here."); return; }
+      $("#msg").textContent="Miftāḥ could not be reached just now. Check the connection and press Begin again."; b.disabled=false; b.textContent="Begin"; } };
   $("#open").onclick=()=>{ const v=$("#lk").value.trim(); let k=null; try{ k=new URL(v).searchParams.get("k"); }catch(e){ k=v; } if(k){ location.href=location.pathname+"?k="+encodeURIComponent(k); } };
 }
 function adoptKey(k, label){
