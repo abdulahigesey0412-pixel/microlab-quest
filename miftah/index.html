@@ -507,7 +507,7 @@ function personRow(id){
   const quiet = !s.paused && s.active && s.active < iso(new Date(Date.now()-3*DAY));
   const pill = s.paused ? `<span class="pill gold">Paused until ${fmt(s.paused)}</span>` : quiet ? `<span class="pill gold">Quiet since ${fmt(s.active)}</span>` : s.start ? `<span class="pill">${s.passed} of ${s.total}</span>` : `<span class="pill gold">Not started</span>`;
   return `<div class="person"><div class="row" style="justify-content:space-between"><b>${nm}</b>${pill}</div>
-    ${dots}<p class="small muted">${esc(s.book)} · ${s.units? (s.keys||0)+" keys · level "+(s.level||1)+" · "+(s.xpWeek||0)+" XP this week · streak "+(s.streak||0) : s.passed+" lessons passed · "+s.taqrir+" taqrīrs · "+s.exams+" exams"} · ${s.openQ} open question${s.openQ===1?"":"s"}</p>${s.now?`<p class="small">Now: ${esc(s.now)}</p>`:""}${s.hard?`<p class="small"><span class="muted">Hard this week:</span> ${esc(s.hard)}</p>`:""}</div>`;
+    ${dots}<p class="small muted">${esc(s.book)} · ${s.units? (s.keys||0)+((s.keys||0)===1?" key":" keys")+" · level "+(s.level||1)+" · "+(s.xpWeek||0)+" XP this week · streak "+(s.streak||0) : s.passed+(s.passed===1?" lesson":" lessons")+" passed · "+s.taqrir+(s.taqrir===1?" taqrīr":" taqrīrs")+" · "+s.exams+(s.exams===1?" exam":" exams")} · ${s.openQ} open question${s.openQ===1?"":"s"}</p>${s.now?`<p class="small">Now: ${esc(s.now)}</p>`:""}${s.hard?`<p class="small"><span class="muted">Hard this week:</span> ${esc(s.hard)}</p>`:""}</div>`;
 }
 function paintTogether(){ document.querySelectorAll("[data-together]").forEach(el => el.innerHTML = togetherHTML()); }
 
