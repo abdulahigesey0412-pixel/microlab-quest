@@ -272,6 +272,18 @@ body.is-welcome::before{background:transparent}
 .wtile-ar{font-family:var(--f-ar);font-size:1.3rem;color:var(--gold);line-height:1.5;text-align:left;direction:rtl;align-self:flex-start}
 .wtile.soon{opacity:.62;border-style:dashed}
 .wsoon{margin-top:auto;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:600}
+
+/* subject pages, practise, mistakes, search (the same shape for every subject) */
+.subj-banner{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--green) 22%,var(--surface)) 0%,var(--surface) 70%);border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--green-soft)}
+.seg button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 .86rem var(--f-ui);padding:10px 6px;border-radius:9px;min-height:44px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.prow{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.prow span{display:flex;flex-direction:column;gap:2px}
+.meter.mini{height:6px}
+.kcount{display:block;font:500 .72rem var(--f-ui);color:var(--muted);margin-top:2px}
+.shit{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.shit:disabled{opacity:.6;cursor:default}
 </style>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs" hidden aria-label="Rooms"><div class="in">
@@ -933,7 +945,7 @@ function renderMap(){
     status=`<button class="statusline" id="stat" aria-label="Your progress: ${si.n} day streak, level ${L.n} (${esc(L.name)}), ${Math.min(dayXP,g)} of ${g} XP today">${goalRing()}<span><b>${Math.min(dayXP,g)} of ${g} XP today</b><span class="small muted">${si.rested?"Yesterday was your rest day; the streak holds.":si.atRisk?`Study today to keep your ${si.n} day streak.`:si.n?`${si.n} day streak`:"Study today to begin a streak."}</span></span><span class="lv">Level ${L.n}</span></button>`; }
   const saveHint = JOIN_API && LINK_KEY && started && !S.hintHome ? `<div class="note stack"><span><b>Keep Miftāḥ one tap away.</b> This page is your private link. On iPhone: Share, then Add to Home Screen. On Android: the menu, then Add to Home screen.</span><button class="linkish" id="hh" style="align-self:flex-start">Done</button></div>` : "";
   const grid = `<div class="keygrid">${discs.map(d=>{ const rows=plan.filter(x=>x.discipline===d), keys=rows.filter(x=>unitPassed(x.id)).length;
-    return `<button class="krow ${d===curDisc?"sel":""}" data-land="${esc(d)}" aria-pressed="${d===curDisc}" aria-label="${esc(d)}: ${keys} of 8 keys"><span class="kname">${esc(d)}</span><span class="kdots" aria-hidden="true">${rows.map(x=>`<i class="${unitPassed(x.id)?"on":u&&u.id===x.id?"now":""}"></i>`).join("")}</span></button>`; }).join("")}</div>`;
+    return `<button class="krow ${d===curDisc?"sel":""}" data-land="${esc(d)}" aria-label="Open ${esc(d)}: ${keys} of 8 keys"><span class="kname">${esc(d)}<span class="kcount">${keys} of 8</span></span><span class="kdots" aria-hidden="true">${rows.map(x=>`<i class="${unitPassed(x.id)?"on":u&&u.id===x.id?"now":""}"></i>`).join("")}</span></button>`; }).join("")}</div>`;
   const rows=plan.filter(x=>x.discipline===curDisc);
   const doors = `<div class="doors">${rows.map(x=>{ const ok=ready.has(x.id), un=ok&&doorOpen(x.id), k=unitPassed(x.id), isNext=u&&u.id===x.id;
       return `<button class="door ${k?"done":""} ${un?"":"locked"} ${isNext?"next":""}" data-door="${x.id}" ${un?"":"disabled"} aria-label="Door ${x.n}: ${esc(x.title)}${k?", key earned":isNext?", next":un?"":ok?", locked":", being written"}"><span class="door-n">${k?ICON.key:x.n}</span><span class="door-t">${esc(x.title)}</span>${k?starsHTML(S.stars[x.id]):isNext?`<span class="pill">Next</span>`:un?"":`<span class="lockic" aria-hidden="true">${ICON.lock}</span>`}</button>`; }).join("")}</div>`;
@@ -942,7 +954,7 @@ function renderMap(){
     <label class="small muted" for="hard">What was hard this week?${DB&&Object.keys(PEOPLE).length>1?` <span class="muted">(your circle sees this line)</span>`:""}</label><input type="text" id="hard" value="${esc(S.hard[ws]||"")}" placeholder="One line"></div>
     ${DB?`<div class="card"><h3 style="margin-bottom:4px">Your circle</h3><div data-together>${togetherHTML()}</div>${Object.keys(PEOPLE).length<2?`<button class="btn" id="inv" style="margin-top:8px">Invite someone to study with you</button>`:""}</div>`:""}` : "";
   app.innerHTML=`<div class="wrap stack">${header("Miftāḥ","Journey")}${back}${cont}${rvCard}${status}${saveHint}
-    <h2 class="sec">The preliminaries</h2><p class="small muted" style="margin-top:-6px">Muqaddamāt: six subjects, eight doors each. Earn a door’s key and the next one opens.</p>${grid}${doors}
+    <div class="row" style="justify-content:space-between;align-items:flex-end"><h2 class="sec">The preliminaries</h2><button class="linkish" id="srch1">Search the course</button></div><p class="small muted" style="margin-top:-6px">Muqaddamāt: six subjects, eight doors each. Open a subject to see its doors, practise, and your mistakes.</p>${grid}
     ${week}
     ${!isPaused()&&u&&started?`<button class="linkish" id="pause" style="align-self:center">Exams or a hard month? Pause new doors</button>`:""}${FOOT}</div>`;
   const go=$("#go"); if(go) go.onclick=()=>goOn(u);
@@ -950,7 +962,8 @@ function renderMap(){
   const sh=$("#shelf"); if(sh) sh.onclick=()=>{ TAB="shelf"; render(); };
   const st=$("#stat"); if(st) st.onclick=()=>{ TAB="record"; render(); };
   const hh=$("#hh"); if(hh) hh.onclick=()=>{ S.hintHome=true; save(); render(); };
-  app.querySelectorAll("[data-land]").forEach(b=>b.onclick=()=>{ S.land=b.dataset.land; save(); const y=window.scrollY; render(); window.scrollTo(0,y); });
+  app.querySelectorAll("[data-land]").forEach(b=>b.onclick=()=>{ S.land=b.dataset.land; save(); openSubject(b.dataset.land); });
+  const s1=$("#srch1"); if(s1) s1.onclick=openCourseSearch;
   app.querySelectorAll("[data-door]").forEach(b=>b.onclick=()=>{ const x=unitsReady().find(z=>z.id===b.dataset.door); if(x) openDoor(x); });
   const rv=$("#rvw"); if(rv) rv.onclick=()=>openReview(()=>renderMap());
   const cl=$("#call"); if(cl) cl.onclick=()=>{ const doneU=unitsReady().filter(x=>((S.U[x.id]||{}).keyOn||"")>=ws); openUnitCall(ws, doneU); };
@@ -958,6 +971,42 @@ function renderMap(){
   const ps=$("#pause"); if(ps) ps.onclick=openPause;
   const rs=$("#resume"); if(rs) rs.onclick=()=>{ S.paused=null; save(); render(); };
   const iv=$("#inv"); if(iv) iv.onclick=openInvite;
+}
+/* ---------- a subject: the same page and the same three tabs for every subject ---------- */
+const SUBJECT_LINE = d => { for(const st of COURSE) for(const x of st.subjects) if(x[0]===d) return x[2]; return ""; };
+function missedItems(units){ const out=[]; for(const u of units){ const m=(S.U[u.id]||{}).miss||{}; const ids=Object.keys(m); if(!ids.length) continue; const all=((u.quest||{}).bank||[]); for(const id of ids){ const it=all.find(x=>x.id===id); if(it && !LANGQ.test(it.q||"")) out.push({...it, uid:u.id}); } } return out; }
+function openSubject(d, tab){
+  const plan=(L1&&L1.plan||[]).filter(x=>x.discipline===d), units=unitsReady().filter(u=>u.meta.discipline===d), ready=new Set(units.map(u=>u.id)), nu=nextUnit();
+  const keys=plan.filter(x=>unitPassed(x.id)).length; const T=tab||"doors";
+  const opened=units.filter(u=>doorOpen(u.id)), misses=missedItems(units);
+  let body="";
+  if(T==="doors") body=`<div class="doors">${plan.map(x=>{ const ok=ready.has(x.id), un=ok&&doorOpen(x.id), k=unitPassed(x.id), isNext=nu&&nu.id===x.id;
+      return `<button class="door ${k?"done":""} ${un?"":"locked"} ${isNext?"next":""}" data-door="${x.id}" ${un?"":"disabled"} aria-label="Door ${x.n}: ${esc(x.title)}${k?", key earned":isNext?", next":un?"":ok?", locked":", being written"}"><span class="door-n">${k?ICON.key:x.n}</span><span class="door-t">${esc(x.title)}</span>${k?starsHTML(S.stars[x.id]):isNext?`<span class="pill">Next</span>`:un?"":`<span class="lockic" aria-hidden="true">${ICON.lock}</span>`}</button>`; }).join("")}</div>`;
+  if(T==="practise") body = opened.length ? `<p class="small muted">A round of eight from any door you have opened. Questions you have not met come first.</p><div class="stack">${opened.map(u=>{ const bank=bankOf(u,false), seen=bank.filter(it=>(S.seenQ||{})[u.id+":"+it.id]).length; return `<button class="card prow" data-prac="${u.id}"><span><b>Door ${u.meta.unit} · ${esc(u.meta.title)}</b><span class="small muted">${seen} of ${bank.length} questions met</span></span><span class="meter mini" aria-hidden="true"><i style="width:${Math.round(100*seen/Math.max(1,bank.length))}%"></i></span></button>`; }).join("")}</div>` : `<div class="note">Open the first door of ${esc(d)} and its questions appear here.</div>`;
+  if(T==="mistakes") body = misses.length ? `<p class="small muted">Every question you missed in ${esc(d)}, until you answer it right. ${misses.length} waiting.</p><button class="btn primary" id="redo">Answer them again</button><div class="stack">${misses.slice(0,40).map(it=>`<div class="qitem"><b class="small">${rich(it.q)}</b><span class="small muted">Door ${esc(String((unitsReady().find(u=>u.id===it.uid)||{meta:{}}).meta.unit||""))} · ${rich(it.why||"")}</span></div>`).join("")}</div>` : `<div class="note">No mistakes waiting in ${esc(d)}. Anything you miss in a round comes here until you answer it right.</div>`;
+  openPanel(`<div class="subj-banner"><div class="eyebrow gold">Muqaddamāt · Subject</div><h1>${esc(d)}</h1><p class="read muted">${esc(SUBJECT_LINE(d))}</p><div class="meter" role="img" aria-label="${keys} of 8 keys"><i style="width:${Math.round(100*keys/8)}%"></i></div><p class="small muted">${keys} of 8 keys</p></div>
+    <div class="seg" role="tablist">${[["doors","Doors"],["practise","Practise"],["mistakes","My mistakes"+(misses.length?" ("+misses.length+")":"")]].map(([k,l])=>`<button role="tab" aria-selected="${k===T}" data-t="${k}">${l}</button>`).join("")}</div>
+    ${body}`, ()=>{
+      panel.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>openSubject(d,b.dataset.t));
+      panel.querySelectorAll("[data-door]").forEach(b=>b.onclick=()=>{ const x=unitsReady().find(z=>z.id===b.dataset.door); if(x){ openDoor(x); $("#bk").onclick=()=>openSubject(d,"doors"); } });
+      panel.querySelectorAll("[data-prac]").forEach(b=>b.onclick=()=>{ const u=unitsReady().find(z=>z.id===b.dataset.prac); const bank=bankOf(u,false), seen=S.seenQ||{}; const fresh=bank.filter(it=>!seen[u.id+":"+it.id]), old=bank.filter(it=>seen[u.id+":"+it.id]);
+        const pick=[...shuffleSeed(fresh.length,Date.now()%911).map(i=>fresh[i]), ...shuffleSeed(old.length,Date.now()%907).map(i=>old[i])].slice(0,8);
+        runRound({title:"Practise · Door "+u.meta.unit, items:pick, hearts:0, xpEach:5, retry:true, back:()=>openSubject(d,"practise"), onEnd:(res)=>resultPanel({title:"Practise", right:res.right, total:res.total, xp0:res.xp0, secs:res.secs, best:res.best, extra:missedHTML(pick), nextLabel:"Back to "+d, onNext:()=>openSubject(d,"practise"), onDoor:()=>openSubject(d,"practise")}) }); });
+      const rd=$("#redo"); if(rd) rd.onclick=()=>{ const pick=misses.slice(0,8); runRound({title:"My mistakes", items:pick, hearts:0, xpEach:5, retry:true, back:()=>openSubject(d,"mistakes"), onEnd:(res)=>resultPanel({title:"My mistakes", right:res.right, total:res.total, xp0:res.xp0, secs:res.secs, best:res.best, extra:missedHTML(pick), nextLabel:"Back to "+d, onNext:()=>openSubject(d,"mistakes"), onDoor:()=>openSubject(d,"mistakes")}) }); };
+    }, "‹ Journey");
+}
+/* after a round: what was missed, with the reason, so the report teaches */
+function missedHTML(items){ const miss=items.filter(it=>it.uid && ((S.U[it.uid]||{}).miss||{})[it.id]); if(!miss.length) return ""; return `<div class="card stack"><b>What you missed</b><p class="small muted">These wait in My mistakes until you answer them right.</p>${miss.map(it=>`<div class="qitem"><b class="small">${rich(it.q)}</b><span class="small muted">${rich(it.why||"")}</span></div>`).join("")}</div>`; }
+/* search across every door: titles, lessons and the āyāt */
+function openCourseSearch(){
+  openPanel(`<div class="eyebrow">Miftāḥ</div><h1>Search the course</h1><label class="small muted" for="cq">A word, a name, a book or a verse</label><input type="search" id="cq" autocomplete="off" placeholder="taqlīd, Ghadīr, al‑Kāfī, 2:255"><div id="cr" class="stack" aria-live="polite"></div>`, ()=>{
+    const idx=[]; for(const u of unitsReady()){ (u.partA.lessons||[]).forEach((l,k)=>(l.blocks||[]).forEach((b,j)=>idx.push({u,k,j,where:"Lesson "+(k+1)+" · "+l.title,text:b.text||""}))); ((u.partB||{}).ayat||[]).forEach(a=>idx.push({u,k:-1,where:"The proof in the Qurʾān · "+(a.heading||""),text:(a.heading||"")+" "+(a.translation||"")})); idx.push({u,k:-2,where:"Door title",text:u.meta.title+" "+(u.meta.subtitle||"")}); }
+    const plain=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be‘’ʿʾ]/g,"").toLowerCase();
+    const go=()=>{ const q=plain($("#cq").value.trim()); const cr=$("#cr"); if(q.length<2){ cr.innerHTML=""; return; }
+      const hits=idx.filter(x=>plain(x.text).includes(q)).slice(0,30);
+      cr.innerHTML = hits.length ? `<p class="small muted">${hits.length>=30?"The first 30 places":hits.length+" place"+(hits.length===1?"":"s")}.</p>`+hits.map((x,i)=>{ const t=x.text.replace(/\*\*/g,""), at=plain(t).indexOf(q), snip=(at>40?"…":"")+t.slice(Math.max(0,at-40),at+90)+"…"; const open=doorOpen(x.u.id); return `<button class="card shit" data-h="${i}" ${open?"":"disabled"}><span class="eyebrow">${esc(x.u.meta.discipline)} · Door ${x.u.meta.unit} · ${esc(x.where)}</span><span class="small">${esc(snip)}</span>${open?"":`<span class="small muted">Opens when you reach this door.</span>`}</button>`; }).join("") : `<p class="small muted">Nothing found. Try a shorter word.</p>`;
+      cr.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{ const x=hits[+b.dataset.h]; if(x.k>=0){ const plan=readingPlan(x.u); const i=plan.findIndex(p=>!p.ayat&&p.k===x.k&&x.j>=p.from&&x.j<=p.to); S.U[x.u.id]=S.U[x.u.id]||{step:0,gq:{}}; openReading(x.u, i<0?0:i); } else if(x.k===-1){ S.U[x.u.id]=S.U[x.u.id]||{step:0,gq:{}}; openReading(x.u, readingPlan(x.u).length-1); } else openDoor(x.u); }); };
+    $("#cq").oninput=go; $("#cq").focus(); });
 }
 function doorOpen(id){ const plan=(L1&&L1.plan)||[], i=plan.findIndex(x=>x.id===id); if(i<=0) return true; const prev=plan[i-1]; return unitPassed(prev.id) || !unitsReady().some(x=>x.id===prev.id) && prev.discipline!==plan[i].discipline; }
 
@@ -1115,7 +1164,7 @@ function openTrials(u){
     if((rec.trials.passed||0)>=1 && !(rec.done||{}).trials) markStage(u,"trials",0); setStars(u); save();
     const ni=nextStage(u);
     resultPanel({title: won?"Round won":"Round over", right:Math.min(right,total), total, xp0:res.xp0, secs:res.secs, best:res.best,
-      extra:`<p class="read">${res.hearts<=0?"Out of hearts. Read again where you slipped, then try another round: the questions you missed come first.":won?(stageDone(u,"guardian")?"Round won.":"Round won. The Guardian is open."):"Seventy percent wins a round. The questions you missed come first next time."}</p>`,
+      extra:missedHTML(items)+`<p class="read">${res.hearts<=0?"Out of hearts. Read again where you slipped, then try another round: the questions you missed come first.":won?(stageDone(u,"guardian")?"Round won.":"Round won. The Guardian is open."):"Seventy percent wins a round. The questions you missed come first next time."}</p>`,
       nextLabel: won&&ni>=0&&STAGES[ni].k==="guardian" ? "Next: The Guardian" : "Another round", onNext: won&&ni>=0&&STAGES[ni].k==="guardian" ? ()=>openGuardian(u) : ()=>openTrials(u), onDoor:()=>openDoor(u)});
   }});
 }
@@ -1128,8 +1177,8 @@ function openGuardian(u){
     setStars(u); save();
     const nu=nextUnit();
     resultPanel({title:"The Guardian", right:res.right, total:res.total, xp0:res.xp0, secs:res.secs, best:res.best,
-      extra: firstWin ? `<div class="card moment keymoment"><div class="keywrap">${ICON.keyBig}</div><h2>The key is yours</h2><p class="read">${nu?"Door "+nu.meta.unit+" of "+esc(nu.meta.discipline)+" is open: "+esc(nu.meta.title)+".":"Every door written so far is open."} For the third star, write the Scroll: the assessment you mark yourself.</p>${starsHTML(S.stars[u.id])}</div><div class="card"><b>Now explain this door to someone.</b><p class="small">Miftāḥ can test you. Only a person can hear you explain it.</p></div>`
-        : won ? `<p class="read">Won again. Your key was already earned.</p>` : `<p class="read">Eighty percent wins the key. Play a trial round, read again where you slipped, and face the Guardian once more.</p>`,
+      extra: missedHTML(items) + (firstWin ? `<div class="card moment keymoment"><div class="keywrap">${ICON.keyBig}</div><h2>The key is yours</h2><p class="read">${nu?"Door "+nu.meta.unit+" of "+esc(nu.meta.discipline)+" is open: "+esc(nu.meta.title)+".":"Every door written so far is open."} For the third star, write the Scroll: the assessment you mark yourself.</p>${starsHTML(S.stars[u.id])}</div><div class="card"><b>Now explain this door to someone.</b><p class="small">Miftāḥ can test you. Only a person can hear you explain it.</p></div>`
+        : won ? `<p class="read">Won again. Your key was already earned.</p>` : `<p class="read">Eighty percent wins the key. Play a trial round, read again where you slipped, and face the Guardian once more.</p>`),
       nextLabel: firstWin ? "Next: The Scroll" : won ? "Back to the door" : "Play a trial round", onNext: firstWin ? ()=>runStage(u, STAGES.findIndex(s=>s.k==="scroll")) : won ? ()=>openDoor(u) : ()=>openTrials(u), onDoor:()=>openDoor(u)});
   }}); });
 }
