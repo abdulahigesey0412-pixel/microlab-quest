@@ -246,13 +246,39 @@ h2.sec{margin-top:18px;font-size:1.2rem}
 .wland{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:.95rem}
 .wland .kdots i{width:9px;height:9px;border-radius:3px}
 @media (hover:none),(pointer:coarse){.kbd{display:none}}
+
+/* seminary rebuild: English chrome, āyāt as proof texts, the welcome in the Sabaq manner */
+.date-h{font-size:.8rem;color:var(--gold);font-weight:600;letter-spacing:.02em}
+.ayah{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.ayah-ar{font-family:var(--f-q);font-size:1.55rem;line-height:2.05;text-align:right;direction:rtl;color:var(--ink);letter-spacing:0}
+.ayah-en{font-family:var(--f-read);font-size:1.06rem;line-height:1.55}
+body.is-welcome{background:#0A1511 radial-gradient(130% 700px at 50% 0%,#1E5A4A 0%,#0E1E18 60%,#0A1511 100%) no-repeat;color:#EEF3EF;--ink:#EEF3EF;--muted:#A9BAB1;--line:#2A3D35;--surface:#13221C;--green:#7FD0B3;--gold:#E6B95E;--paper:#0A1511;--gold-soft:#2A2416}
+body.is-welcome::before{background:transparent}
+.welcome{padding-top:40px;gap:18px;text-align:center}
+.wmark{color:var(--gold);display:flex;justify-content:center}
+.wname{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wname [lang=ar]{font-family:var(--f-ar);font-size:1.6rem;color:var(--gold);line-height:1.4}
+.wh{font-family:var(--f-read);font-size:2.3rem;line-height:1.1;font-weight:600;text-align:center}
+.wh span{display:block;color:var(--gold)}
+.wsub{font-size:1.06rem;line-height:1.5;color:var(--muted);max-width:30em;margin:0 auto}
+.welcome .btn.primary{background:var(--gold);border-color:var(--gold);color:#16120A;font-weight:600}
+.wtrust{font-size:.86rem;color:var(--muted)}
+.wstage{display:flex;flex-direction:column;gap:12px;margin-top:10px;text-align:left}
+.wstage-h{display:flex;flex-direction:column;gap:2px}
+.eyebrow.gold{color:var(--gold)}
+.wtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wtile{display:flex;flex-direction:column;gap:3px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);position:relative;min-height:118px}
+.wtile b{font-family:var(--f-read);font-size:1.08rem;font-weight:600}
+.wtile-ar{font-family:var(--f-ar);font-size:1.3rem;color:var(--gold);line-height:1.5;text-align:left;direction:rtl;align-self:flex-start}
+.wtile.soon{opacity:.62;border-style:dashed}
+.wsoon{margin-top:auto;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:600}
 </style>
 </head><body><div id="app"></div>
 <nav class="tabs" id="tabs" hidden aria-label="Rooms"><div class="in">
-  <button data-tab="today"><span class="ar-l" lang="ar" dir="rtl">الرحلة</span>Journey</button>
-  <button data-tab="shelf"><span class="ar-l" lang="ar" dir="rtl">الكتب</span>Shelf</button>
-  <button data-tab="ask"><span class="ar-l" lang="ar" dir="rtl">سؤال</span>Questions</button>
-  <button data-tab="record"><span class="ar-l" lang="ar" dir="rtl">السجلّ</span>Record</button>
+  <button data-tab="today">Journey</button>
+  <button data-tab="shelf">Shelf</button>
+  <button data-tab="ask">Questions</button>
+  <button data-tab="record">Record</button>
 </div></nav>
 <div id="panel" class="panel" hidden role="dialog" aria-modal="true"></div>
 <div id="printout" class="printout" hidden></div>
@@ -323,6 +349,7 @@ function logToday(k){ const t=today(); S.log[t]={...(S.log[t]||{}), [k]:(S.log[t
 const isPaused = () => S.paused && S.paused >= today();
 
 /* ---------- the book (served only to personal links) ---------- */
+const fetchT = (url, opt={}, ms=12000) => { const c=new AbortController(), t=setTimeout(()=>c.abort(), ms); return fetch(url, {...opt, signal:c.signal}).finally(()=>clearTimeout(t)); };
 let BOOK = null, BOOK_STATE = "loading";
 const BOOK_CACHE = id => "miftah.book." + id + "." + (LINK_KEY||"local");
 async function loadBook(id){
@@ -330,7 +357,7 @@ async function loadBook(id){
   try{ const t=localStorage.getItem(BOOK_CACHE(id)); if(t){ BOOK=JSON.parse(t); BOOK_STATE="ok"; } }catch(e){}
   if(!BOOK_API || !LINK_KEY){ if(!BOOK) BOOK_STATE = LINK_KEY ? "offline" : "nokey"; return; }
   try{
-    const r = await fetch(BOOK_API+"?id="+encodeURIComponent(id)+"&k="+encodeURIComponent(LINK_KEY)+"&have="+encodeURIComponent(BOOK?BOOK.rev:""),{cache:"no-store"});
+    const r = await fetchT(BOOK_API+"?id="+encodeURIComponent(id)+"&k="+encodeURIComponent(LINK_KEY)+"&have="+encodeURIComponent(BOOK?BOOK.rev:""),{cache:"no-store"});
     if(r.status===304) return;
     if(r.status===403){ if(!BOOK) BOOK_STATE="nokey"; return; }
     if(!r.ok) throw 0;
@@ -344,7 +371,7 @@ async function loadL1(){
   try{ const t=localStorage.getItem(BOOK_CACHE("level1")); if(t){ L1=JSON.parse(t); L1_STATE="ok"; } }catch(e){}
   if(!BOOK_API || !LINK_KEY){ if(!L1) L1_STATE = LINK_KEY ? "offline" : "nokey"; return; }
   try{
-    const r = await fetch(BOOK_API+"?id=level1&k="+encodeURIComponent(LINK_KEY)+"&have="+encodeURIComponent(L1?L1.rev:""),{cache:"no-store"});
+    const r = await fetchT(BOOK_API+"?id=level1&k="+encodeURIComponent(LINK_KEY)+"&have="+encodeURIComponent(L1?L1.rev:""),{cache:"no-store"});
     if(r.status===304) return;
     if(r.status===403){ if(!L1) L1_STATE="nokey"; return; }
     if(!r.ok) throw 0;
@@ -449,7 +476,7 @@ async function connectRest(){
   if(!API) return;
   if(!LINK_KEY){ SYNC="nokey"; paintTogether(); return; }
   try{
-    const r=await fetch(API+"?k="+encodeURIComponent(LINK_KEY),{cache:"no-store"});
+    const r=await fetchT(API+"?k="+encodeURIComponent(LINK_KEY),{cache:"no-store"});
     if(!r.ok){ SYNC = r.status===403 ? "badkey" : "local"; paintTogether(); return; }
     const j=await r.json(); DB="rest"; UID=j.me.id;
     if(S.owner && S.owner!==UID) S=fresh();
@@ -487,6 +514,7 @@ function paintTogether(){ document.querySelectorAll("[data-together]").forEach(e
 /* ---------- shell ---------- */
 function render(){
   if(!LINK_KEY && JOIN_API){ tabs.hidden=true; return welcome(); }
+  document.body.classList.remove("is-welcome");
   if(!S.dayOne){ tabs.hidden=true; return dayOne(); }
   tabs.hidden=false;
   tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.tab===TAB ? "page" : "false"));
@@ -498,7 +526,7 @@ tabs.addEventListener("click", e => { const b=e.target.closest("button"); if(!b)
 function header(eyebrow, title){
   const d=new Date(), h=hijri(d);
   return `<div class="top"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1></div>
-  <div style="text-align:right"><div class="date-ar" lang="ar" dir="rtl">${toAr(h.d)} ${HMA[h.m-1]} ${toAr(h.y)}</div><div class="small muted">${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</div></div></div>`;
+  <div style="text-align:right"><div class="date-h">${h.d} ${HM[h.m-1]} ${h.y}</div><div class="small muted">${d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</div></div></div>`;
 }
 let lastFocus=null;
 function openPanel(html, after, backLabel="‹ Back"){
@@ -515,27 +543,46 @@ const bookMissing = () => BOOK_STATE==="loading" ? `<p class="muted">Opening the
 
 /* ---------- Welcome: a new reader gets a private link ---------- */
 const LANDS=[["Sīrah","The Prophet ﷺ and his household"],["ʿAqīdah","Belief, by proof"],["Aḥkām","Worship, done knowingly"],["ʿUlūm al‑Qurʾān","How the Qurʾān came to us"],["Ḥadīth","How the words were carried"],["Manṭiq","The logic beneath it all"]];
+/* the seminary’s course load, in English: what is open and what is being written */
+const COURSE=[
+  {stage:"Muqaddamāt", name:"The preliminaries", note:"Eight doors in each subject. Earn a door’s key and the next one opens.", subjects:[
+    ["Sīrah","السيرة","The Prophet ﷺ and his household, from the sources",1],
+    ["ʿAqīdah","العقائد","The five roots of the faith, held by proof",1],
+    ["Aḥkām","الفقه","Worship and practice, known from their proofs",1],
+    ["ʿUlūm al‑Qurʾān","علوم القرآن","How the Qurʾān came down and was kept",1],
+    ["Ḥadīth","الحديث","How a report is carried, and how it is weighed",1],
+    ["Manṭiq","المنطق","The art of sound reasoning",1],
+    ["Akhlāq","الأخلاق","The discipline of the soul and of the student",0],
+    ["Uṣūl al‑Fiqh","أصول الفقه","How a ruling is drawn from its sources",0]]},
+  {stage:"Suṭūḥ", name:"The set texts", note:"The ḥawza’s own books, read line by line with their commentaries.", subjects:[
+    ["The Eleventh Chapter","الباب الحادي عشر","al‑ʿAllāma al‑Ḥillī on the creed",1],
+    ["The Damascene Gleam","اللمعة الدمشقية","The law, book by book",0],
+    ["The Beginning of Wisdom","بداية الحكمة","The first book of philosophy",0],
+    ["The Principles","أصول الفقه","al‑Muẓaffar on legal theory",0]]}];
+const courseHTML = () => COURSE.map(st=>`<section class="wstage"><div class="wstage-h"><span class="eyebrow gold">${esc(st.stage)}</span><h2>${esc(st.name)}</h2><p class="small muted">${esc(st.note)}</p></div>
+  <div class="wtiles">${st.subjects.map(([en,ar,line,open])=>`<div class="wtile ${open?"":"soon"}"><span class="wtile-ar" lang="ar" dir="rtl">${ar}</span><b>${esc(en)}</b><span class="small muted">${esc(line)}</span>${open?"":`<span class="wsoon">Being written</span>`}</div>`).join("")}</div></section>`).join("");
 function welcome(){
+  document.body.classList.add("is-welcome");
   app.innerHTML=`<div class="wrap stack welcome">
     <div class="wmark" aria-hidden="true">${ICON.keyBig}</div>
-    <div class="eyebrow" style="text-align:center">Miftāḥ · Basma Press</div>
-    <h1 class="wh">Your faith, from its own books.</h1>
-    <p class="read wsub">A game in forty‑eight doors. Read a short passage, answer, earn the key, and the next door opens. In English, free, and self taught.</p>
+    <div class="wname"><span lang="ar" dir="rtl">مِفْتاح</span><span class="eyebrow">Miftāḥ · Basma Press</span></div>
+    <h1 class="wh">The ḥawza, in English.<span>One door at a time.</span></h1>
+    <p class="wsub">The seminary’s own subjects, taught from its own books. Read a short passage, answer, and earn the key to the next door.</p>
     ${INVITE?`<div class="note">Someone has invited you to study with them. Once you begin, you will see each other’s week.</div>`:""}
     <button class="btn primary big" id="go">Begin</button><p class="small" id="msg" aria-live="polite" style="text-align:center"></p>
-    <div class="wlands" aria-label="Six lands, eight doors each">${LANDS.map(([d,l])=>`<div class="wland"><span class="kdots" aria-hidden="true">${"<i></i>".repeat(8)}</span><span><b>${d}</b><span class="small muted"> · ${l}</span></span></div>`).join("")}</div>
-    <p class="small muted" style="text-align:center">Every passage names its source. Every report carries its grade. No account and no email: Miftāḥ makes you a private link.</p>
+    <p class="wtrust">Free. No account. Nothing to install. Every passage names its source.</p>
+    ${courseHTML()}
     <button class="linkish" id="have" style="align-self:center">I already have a link</button>
     <div class="card stack" id="haveBox" hidden><label class="small muted" for="lk">Paste your private link</label><input type="text" id="lk" autocomplete="off"><button class="btn" id="open">Open it</button></div>
     ${FOOT}</div>`;
   $("#have").onclick=()=>{ $("#haveBox").hidden=false; $("#have").hidden=true; $("#lk").focus(); };
   $("#go").onclick=async()=>{ const b=$("#go"); b.disabled=true; b.textContent="Opening…";
-    try{ const r=await fetch(JOIN_API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({label:"", invite:INVITE||undefined})});
+    try{ const r=await fetchT(JOIN_API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({label:"", invite:INVITE||undefined})});
       if(r.status===429){ $("#msg").textContent="Too many new links from this connection in the last hour. Please try again later."; b.disabled=false; b.textContent="Begin"; return; }
-      if(!r.ok) throw 0; const j=await r.json(); adoptKey(j.k, j.label);
+      if(!r.ok) throw 0; const j=await r.json(); document.body.classList.remove("is-welcome"); adoptKey(j.k, j.label);
       if(j.full) S.circleFull=true;
       try{ localStorage.removeItem("miftah.invite"); }catch(e){}
-    }catch(e){ $("#msg").textContent="Miftāḥ could not be reached. Check the connection and try again."; b.disabled=false; b.textContent="Begin"; } };
+    }catch(e){ $("#msg").textContent="Miftāḥ could not be reached just now. Check the connection and press Begin again."; b.disabled=false; b.textContent="Begin"; } };
   $("#open").onclick=()=>{ const v=$("#lk").value.trim(); let k=null; try{ k=new URL(v).searchParams.get("k"); }catch(e){ k=v; } if(k){ location.href=location.pathname+"?k="+encodeURIComponent(k); } };
 }
 function adoptKey(k, label){
@@ -864,7 +911,7 @@ function nextLine(u){ const rec=S.U[u.id]||{}, ni=nextStage(u); if(ni<0) return 
   const s=STAGES[ni]; if(s.k==="read"){ const pl=readingPlan(u), at=Math.min(rec.readAt||0, pl.length-1); return at>0 ? `Reading, passage ${at+1} of ${pl.length}` : `Reading, ${pl.length} short passages`; }
   return s.name; }
 function renderMap(){
-  if(!L1){ app.innerHTML=`<div class="wrap stack">${header("Miftāḥ","Journey")}${L1_STATE==="loading"?`<p class="muted">Opening…</p>`:bookMissing()}</div>`; return; }
+  if(!L1){ app.innerHTML=`<div class="wrap stack">${header("Miftāḥ","Journey")}${L1_STATE==="loading"?`<p class="muted">Opening the course…</p>`:L1_STATE==="offline"?`<div class="note stack"><span><b>Miftāḥ could not be reached.</b> The course opens from the internet the first time; after that it stays on this phone.</span><button class="btn" id="retry" style="align-self:flex-start">Try again</button></div>`:bookMissing()}</div>`; const rt=$("#retry"); if(rt) rt.onclick=()=>{ L1_STATE="loading"; render(); loadL1().then(()=>render()); }; return; }
   checkMarks();
   const plan=L1.plan||[], ready=new Set(unitsReady().map(u=>u.id)), u=nextUnit(), due=dueReview().length, last=Object.keys(S.log).sort().pop(), gap=last?daysSince(last):0, ws=weekStart();
   const discs=[...new Set(plan.map(x=>x.discipline))];
@@ -895,7 +942,7 @@ function renderMap(){
     <label class="small muted" for="hard">What was hard this week?${DB&&Object.keys(PEOPLE).length>1?` <span class="muted">(your circle sees this line)</span>`:""}</label><input type="text" id="hard" value="${esc(S.hard[ws]||"")}" placeholder="One line"></div>
     ${DB?`<div class="card"><h3 style="margin-bottom:4px">Your circle</h3><div data-together>${togetherHTML()}</div>${Object.keys(PEOPLE).length<2?`<button class="btn" id="inv" style="margin-top:8px">Invite someone to study with you</button>`:""}</div>`:""}` : "";
   app.innerHTML=`<div class="wrap stack">${header("Miftāḥ","Journey")}${back}${cont}${rvCard}${status}${saveHint}
-    <h2 class="sec">The map</h2><p class="small muted" style="margin-top:-6px">Six lands, eight doors each. Earn a door’s key and the next one opens.</p>${grid}${doors}
+    <h2 class="sec">The preliminaries</h2><p class="small muted" style="margin-top:-6px">Muqaddamāt: six subjects, eight doors each. Earn a door’s key and the next one opens.</p>${grid}${doors}
     ${week}
     ${!isPaused()&&u&&started?`<button class="linkish" id="pause" style="align-self:center">Exams or a hard month? Pause new doors</button>`:""}${FOOT}</div>`;
   const go=$("#go"); if(go) go.onclick=()=>goOn(u);
@@ -915,22 +962,21 @@ function renderMap(){
 function doorOpen(id){ const plan=(L1&&L1.plan)||[], i=plan.findIndex(x=>x.id===id); if(i<=0) return true; const prev=plan[i-1]; return unitPassed(prev.id) || !unitsReady().some(x=>x.id===prev.id) && prev.discipline!==plan[i].discipline; }
 
 /* a door: the stages of one unit */
-const STAGES=[{k:"read",name:"Read",sub:"Three lessons in short passages, a quick check after each",xp:"5 XP a check"},{k:"quran",name:"The Qurʾān speaks",sub:"The āyāt behind this door",xp:"20 XP",step:5},{k:"scholar",name:"Scholar spotlight",sub:"The scholar whose work anchors it",xp:"20 XP",step:6},{k:"words",name:"What the word carries",sub:"The words, and a matching round",xp:"20 XP",step:7},{k:"trials",name:"Trials",sub:"Rounds of eight questions, three hearts",xp:"10 XP a new right answer"},{k:"guardian",name:"The Guardian",sub:"The hardest questions: eight in ten wins the key",xp:"100 XP and the key"},{k:"scroll",name:"The Scroll",sub:"A written test you mark yourself, for the third star",xp:"50 XP",step:8},{k:"journal",name:"Journal",sub:"Three reflections, for you alone",xp:"20 XP",step:9},{k:"source",name:"The source behind this door",sub:"The book, and who wrote it",xp:"10 XP",step:10}];
+const STAGES=[{k:"read",name:"Read",sub:"Three lessons in short passages, a check after each, and the āyāt behind them",xp:"5 XP a check"},{k:"scholar",name:"Scholar spotlight",sub:"The scholar whose work anchors it",xp:"20 XP",step:6},{k:"trials",name:"Trials",sub:"Rounds of eight questions, three hearts",xp:"10 XP a new right answer"},{k:"guardian",name:"The Guardian",sub:"The hardest questions: eight in ten wins the key",xp:"100 XP and the key"},{k:"scroll",name:"The Scroll",sub:"A written test you mark yourself, for the third star",xp:"50 XP",step:8},{k:"journal",name:"Journal",sub:"Three reflections, for you alone",xp:"20 XP",step:9},{k:"source",name:"The source behind this door",sub:"The book, and who wrote it",xp:"10 XP",step:10}];
 function stageDone(u,k){ const rec=S.U[u.id]||{}; if(k==="guardian") return !!rec.key; if(k==="scroll") return !!rec.passed; return !!(rec.done||{})[k]; }
 function stageOpen(u,i){ if(i===0) return true; const k=STAGES[i].k; if(["scroll","journal","source"].includes(k)) return stageDone(u,"guardian"); return stageDone(u,STAGES[i-1].k); }
 function nextStage(u){ for(let i=0;i<STAGES.length;i++) if(!stageDone(u,STAGES[i].k) && stageOpen(u,i)) return i; return -1; }
-function doorProgress(u){ return `<div class="progress-dots" role="img" aria-label="Stages done">${STAGES.slice(0,6).map(s=>`<i class="${stageDone(u,s.k)?"on":""}"></i>`).join("")}</div>`; }
+function doorProgress(u){ return `<div class="progress-dots" role="img" aria-label="Stages done">${STAGES.slice(0,4).map(s=>`<i class="${stageDone(u,s.k)?"on":""}"></i>`).join("")}</div>`; }
 function markStage(u,k,xp){ const rec=S.U[u.id]=S.U[u.id]||{step:0,gq:{}}; rec.done=rec.done||{}; let first=false; if(!rec.done[k]){ rec.done[k]=today(); first=true; if(xp) addXP(xp,k); } rec.stage=k; save(); return first; }
 function runStage(u,i){ const s=STAGES[i], rec=S.U[u.id];
   if(s.k==="read") return openReading(u);
   if(s.k==="trials") return openTrials(u);
   if(s.k==="guardian") return openGuardian(u);
-  if(s.k==="words") return openUnit(u, s.step, ()=>openWordsGame(u));
   const xp0=S.xp||0, t0=Date.now();
   openUnit(u, s.step, ()=>{ if(s.k==="scroll"){ if(rec.passed){ markStage(u,"scroll",50); setStars(u); } } else markStage(u, s.k, s.k==="source"?10:20);
     const ni=nextStage(u); resultPanel({title:s.name, xp0, secs:(Date.now()-t0)/1000, nextLabel: ni>=0?"Next: "+STAGES[ni].name:"Back to the map", onNext: ni>=0?()=>runStage(u,ni):()=>{ closePanel(); }, onDoor:()=>openDoor(u)}); });
 }
-const STAGE_GROUPS=[["Learn","Read the door, then its Qurʾān, its scholar and its words",[0,1,2,3]],["Prove it","Win a trial round, then face the Guardian for the key",[4,5]],["Make it yours","After the key: write, reflect, and meet the source",[6,7,8]]];
+const STAGE_GROUPS=[["Learn","Read the door and its proofs, then meet its scholar",[0,1]],["Prove it","Win a trial round, then face the Guardian for the key",[2,3]],["Make it yours","After the key: write, reflect, and meet the source",[4,5,6]]];
 function openDoor(u){
   const rec=S.U[u.id]=S.U[u.id]||{step:0,gq:{}}, ni=nextStage(u);
   const stageBtn=(i)=>{ const s=STAGES[i], done=stageDone(u,s.k), open=stageOpen(u,i);
@@ -954,10 +1000,19 @@ function readingPlan(u){ const L=(u.partA||{}).lessons||[], checks=((u.quest||{}
   L.forEach((l,k)=>{ const cs=checks.filter(c=>c.lesson===k).sort((a,b)=>a.after-b.after); let from=0;
     cs.forEach(c=>{ out.push({k, from, to:Math.min(c.after, l.blocks.length-1), check:c}); from=Math.min(c.after, l.blocks.length-1)+1; });
     if(from<l.blocks.length) out.push({k, from, to:l.blocks.length-1, check:null, gq:true}); else if(out.length) out[out.length-1].gq=true; });
+  if(((u.partB||{}).ayat||[]).length) out.push({ayat:true});
   return out; }
+function ayatHTML(B){ return `${B.intro?`<p class="read">${rich(B.intro)}</p>`:""}${(B.ayat||[]).map(a=>`<figure class="ayah"><figcaption class="eyebrow">${esc(a.heading||"")}</figcaption><p class="ayah-ar" lang="ar" dir="rtl">${esc(a.arabic||"")}</p><p class="ayah-en">${rich(a.translation||"")}</p>${a.analysis?`<div class="read small">${rich(a.analysis)}</div>`:""}</figure>`).join("")}${B.closing?`<p class="read">${rich(B.closing)}</p>`:""}`; }
 function openReading(u, at){
   const rec=S.U[u.id], plan=readingPlan(u); let i = at!=null ? at : Math.min(rec.readAt||0, plan.length-1); const xp0=S.xp||0, t0=Date.now();
-  const draw=()=>{ const p=plan[i], L=u.partA.lessons[p.k];
+  const draw=()=>{ const p=plan[i];
+    if(p.ayat){ const B=u.partB||{};
+      openPanel(`<div class="meter" role="img" aria-label="Passage ${i+1} of ${plan.length}"><i style="width:100%"></i></div><div class="eyebrow">The proof in the Qurʾān</div><h2>${esc(B.title||"The Qurʾān on this door")}</h2>${ayatHTML(B)}
+        <div class="row" style="justify-content:space-between">${i>0?`<button class="btn ghost" id="pv">‹ Back</button>`:"<span></span>"}<button class="btn primary" id="nx">Finish reading</button></div>`, ()=>{
+        $("#bk").onclick=()=>openDoor(u); const pv=$("#pv"); if(pv) pv.onclick=()=>{ i--; draw(); };
+        $("#nx").onclick=()=>{ rec.readAt=0; markStage(u,"read",30); const ni=nextStage(u); resultPanel({title:"Reading complete", xp0, secs:(Date.now()-t0)/1000, nextLabel: ni>=0?"Next: "+STAGES[ni].name:"Back to the door", onNext: ni>=0?()=>runStage(u,ni):()=>openDoor(u), onDoor:()=>openDoor(u)}); };
+      }, "‹ Door"); return; }
+    const L=u.partA.lessons[p.k];
     const head = p.from===0 ? `<h2>Lesson ${p.k+1}. ${esc(L.title)}</h2>` : `<div class="eyebrow">Lesson ${p.k+1} · ${esc(L.title)}</div>`;
     let tail="";
     if(p.check){ const ord=shuffleSeed(p.check.options.length, i*31+7);
@@ -1100,7 +1155,7 @@ function recallItems(u){
 function blocksHTML(blocks){ return (blocks||[]).map(b=> b.type==="h" ? `<h3 style="margin-top:8px">${rich(b.text)}</h3>` : b.type==="note" ? `<div class="note">${rich(b.text)}</div>` : `<p>${rich(b.text)}</p>`).join(""); }
 function qList(qs, key, rec){ return `<ol class="read" style="padding-left:20px;margin:0">${(qs||[]).map((q,i)=>`<li style="margin-bottom:10px">${rich(q)}<textarea data-gq="${key}:${i}" placeholder="My answer (optional)" style="margin-top:6px;min-height:64px">${esc(((rec.gq||{})[key+":"+i])||"")}</textarea></li>`).join("")}</ol>`; }
 function renderTodayUnits(){
-  if(!L1){ app.innerHTML=`<div class="wrap stack">${header("Miftāḥ","Today")}${L1_STATE==="loading"?`<p class="muted">Opening…</p>`:bookMissing()}</div>`; return; }
+  if(!L1){ app.innerHTML=`<div class="wrap stack">${header("Miftāḥ","Today")}${L1_STATE==="loading"?`<p class="muted">Opening the course…</p>`:L1_STATE==="offline"?`<div class="note stack"><span><b>Miftāḥ could not be reached.</b> The course opens from the internet the first time; after that it stays on this phone.</span><button class="btn" id="retry" style="align-self:flex-start">Try again</button></div>`:bookMissing()}</div>`; const rt=$("#retry"); if(rt) rt.onclick=()=>{ L1_STATE="loading"; render(); loadL1().then(()=>render()); }; return; }
   const u=nextUnit(), ws=weekStart(), dow=new Date().getDay(), due=dueReview().length, last=Object.keys(S.log).sort().pop(), gap=last?daysSince(last):0;
   let main="";
   if(isPaused()) main=`<div class="card main stack"><div class="eyebrow">Paused</div><h2>New units wait until ${fmtH(S.paused)}.</h2><p class="read">Only murājaʿa until then, a few minutes when you can. Al‑Shahīd al‑Thānī allows “one lesson, or less”: what is possible.</p><button class="btn" id="resume">Resume now</button></div>`;
@@ -1231,16 +1286,16 @@ function renderShelf(){
   const plan = (L1&&L1.plan)||[], ready=new Set(unitsReady().map(u=>u.id));
   const discs=[...new Set(plan.map(x=>x.discipline))];
   const nk=(S.keys||[]).length;
-  const lvl1 = L1 ? `<div class="card stack main"><div class="book"><div class="spine" lang="ar">١</div><div><div class="eyebrow">Level One · Foundations</div><h2>The Journey</h2><p class="small muted">Six lands, forty‑eight doors, in the order the tradition builds a person: the man, then the message, then the practice, then the method.</p></div></div><div class="meter" role="img" aria-label="${nk} of 48 keys"><i style="width:${Math.round(100*nk/48)}%"></i></div><p class="small muted">${nk} of 48 keys</p>${cur==="level1"?`<button class="btn primary" id="toMap">Go to the map</button>`:`<button class="btn" id="toL1">Study this now</button>`}</div>` : bookMissing();
+  const lvl1 = L1 ? `<div class="card stack main"><div class="book"><div class="spine">I</div><div><div class="eyebrow">Level One · Foundations</div><h2>The Journey</h2><p class="small muted">Six lands, forty‑eight doors, in the order the tradition builds a person: the man, then the message, then the practice, then the method.</p></div></div><div class="meter" role="img" aria-label="${nk} of 48 keys"><i style="width:${Math.round(100*nk/48)}%"></i></div><p class="small muted">${nk} of 48 keys</p>${cur==="level1"?`<button class="btn primary" id="toMap">Go to the map</button>`:`<button class="btn" id="toL1">Study this now</button>`}</div>` : bookMissing();
   app.innerHTML=`<div class="wrap stack">${header("Basma Press","The shelf")}
     ${lvl1}
-    <div class="row" style="justify-content:space-between;margin-top:10px"><h2 class="sec">Level Two · The texts</h2>${cur==="bab"?`<span class="pill">Studying now</span>`:""}</div>
+    <div class="row" style="justify-content:space-between;margin-top:10px"><h2 class="sec">Suṭūḥ · The set texts</h2>${cur==="bab"?`<span class="pill">Studying now</span>`:""}</div>
     <p class="read muted">The classical set texts themselves, read line by line through their commentaries, as the ḥawza reads them. Best begun after Level One ʿAqīdah.</p>
     ${BOOK?`<div class="row"><button class="btn" id="srch">Search the book</button><button class="btn" id="terms">Terms (${glossary().length})</button></div>`:""}
-    <div class="card stack"><div class="book"><div class="spine" lang="ar">١١</div><div><div class="eyebrow">ʿAqīdah · Level Two</div><h2>The Eleventh Chapter</h2><p class="small muted">al‑ʿAllāma al‑Ḥillī (d. 726 AH / 1325 CE), with al‑Miqdād al‑Suyūrī (d. 826 AH / 1423 CE). 26 lessons.</p></div></div>${cur==="bab"?"":`<button class="btn" id="toBab">Study this now</button>`}${BOOK?list:""}</div>
-    <h2 class="sec">Level Three, planned</h2>
+    <div class="card stack"><div class="book"><div class="spine">XI</div><div><div class="eyebrow">ʿAqīdah · Level Two</div><h2>The Eleventh Chapter</h2><p class="small muted">al‑ʿAllāma al‑Ḥillī (d. 726 AH / 1325 CE), with al‑Miqdād al‑Suyūrī (d. 826 AH / 1423 CE). 26 lessons.</p></div></div>${cur==="bab"?"":`<button class="btn" id="toBab">Study this now</button>`}${BOOK?list:""}</div>
+    <h2 class="sec">Being written</h2>
     <p class="small muted">“Finish the book in one art before you move on. Beware moving from book to book and from art to art without cause: it is a sign of boredom and of failure.” <span class="src">Munyat al‑Murīd, ed. al‑Mukhtārī, pp. 231 to 232. English ours.</span></p>
-    ${later.filter(b=>b.year>=2).map(b=>`<div class="book" style="padding:6px 0"><div class="spine soon" lang="ar">${b.spine}</div><div><div class="eyebrow">${esc(b.discipline)}</div><h3>${esc(b.title)}</h3><p class="small muted">${esc(b.author)}</p></div></div>`).join("")}
+    ${later.filter(b=>b.year>=2).map(b=>`<div class="book" style="padding:6px 0"><div class="spine soon">${esc((b.title||"").replace(/^(The|al‑)\s*/,"").charAt(0))}</div><div><div class="eyebrow">${esc(b.discipline)}</div><h3>${esc(b.title)}</h3><p class="small muted">${esc(b.author)}</p></div></div>`).join("")}
     ${FOOT}</div>`;
   app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.l));
   app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ const u=unitsReady().find(x=>x.id===b.dataset.u); if(u) openDoor(u); });
