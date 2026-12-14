@@ -414,7 +414,7 @@ function nextThing(){
   if(!(S.exams[BOOK.id+":book"]||{}).passed) return {kind:"bookexam"};
   return {kind:"done"};
 }
-const unlockedLesson = n => n===1 || (passed(n-1) && (()=>{ const prev=chapterOf(n-1), cur=chapterOf(n); return prev.n===cur.n || !!(S.exams[examKey(prev)]||{}).passed; })());
+const unlockedLesson = n => true;   // nothing is locked
 
 /* ---------- murājaʿa: spaced review of passed lessons ---------- */
 const RV=[1,3,7,16,35,90];
@@ -562,7 +562,7 @@ const bookMissing = () => BOOK_STATE==="loading" ? `<p class="muted">Opening the
 const LANDS=[["Sīrah","The Prophet ﷺ and his household"],["ʿAqīdah","Belief, by proof"],["Aḥkām","Worship, done knowingly"],["ʿUlūm al‑Qurʾān","How the Qurʾān came to us"],["Ḥadīth","How the words were carried"],["Manṭiq","The logic beneath it all"]];
 /* the seminary’s course load, in English: what is open and what is being written */
 const COURSE=[
-  {stage:"Muqaddamāt", name:"The preliminaries", note:"Eight doors in each subject. Earn a door’s key and the next one opens.", subjects:[
+  {stage:"Muqaddamāt", name:"The preliminaries", note:"Eight doors in each subject. Every door is open: begin anywhere, in any order.", subjects:[
     ["Sīrah","السيرة","The Prophet ﷺ and his household, from the sources",1],
     ["ʿAqīdah","العقائد","The five roots of the faith, held by proof",1],
     ["Aḥkām","الفقه","Worship and practice, known from their proofs",1],
@@ -584,7 +584,7 @@ function welcome(){
     <div class="wmark" aria-hidden="true">${ICON.keyBig}</div>
     <div class="wname"><span lang="ar" dir="rtl">مِفْتاح</span><span class="eyebrow">Miftāḥ · Basma Press</span></div>
     <h1 class="wh">The ḥawza, in English.<span>One door at a time.</span></h1>
-    <p class="wsub">The seminary’s own subjects, taught from its own books. Read a short passage, answer, and earn the key to the next door.</p>
+    <p class="wsub">The seminary’s own subjects, taught from its own books. Read a short passage, answer, and earn each door’s key. Every door is open from the first day.</p>
     ${INVITE?`<div class="note">Someone has invited you to study with them. Once you begin, you will see each other’s week.</div>`:""}
     <button class="btn primary big" id="go">Begin</button><p class="small" id="msg" aria-live="polite" style="text-align:center"></p>
     <p class="wtrust">Free. No account. Nothing to install. Every passage names its source.</p>
@@ -1010,16 +1010,16 @@ function openCourseSearch(){
     const plain=t=>String(t).normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be‘’ʿʾ]/g,"").toLowerCase();
     const go=()=>{ const q=plain($("#cq").value.trim()); const cr=$("#cr"); if(q.length<2){ cr.innerHTML=""; return; }
       const hits=idx.filter(x=>plain(x.text).includes(q)).slice(0,30);
-      cr.innerHTML = hits.length ? `<p class="small muted">${hits.length>=30?"The first 30 places":hits.length+" place"+(hits.length===1?"":"s")}.</p>`+hits.map((x,i)=>{ const t=x.text.replace(/\*\*/g,""), at=plain(t).indexOf(q), snip=(at>40?"…":"")+t.slice(Math.max(0,at-40),at+90)+"…"; const open=doorOpen(x.u.id); return `<button class="card shit" data-h="${i}" ${open?"":"disabled"}><span class="eyebrow">${esc(x.u.meta.discipline)} · Door ${x.u.meta.unit} · ${esc(x.where)}</span><span class="small">${esc(snip)}</span>${open?"":`<span class="small muted">Opens when you reach this door.</span>`}</button>`; }).join("") : `<p class="small muted">Nothing found. Try a shorter word.</p>`;
+      cr.innerHTML = hits.length ? `<p class="small muted">${hits.length>=30?"The first 30 places":hits.length+" place"+(hits.length===1?"":"s")}.</p>`+hits.map((x,i)=>{ const t=x.text.replace(/\*\*/g,""), at=plain(t).indexOf(q), snip=(at>40?"…":"")+t.slice(Math.max(0,at-40),at+90)+"…"; const open=doorOpen(x.u.id); return `<button class="card shit" data-h="${i}" ${open?"":"disabled"}><span class="eyebrow">${esc(x.u.meta.discipline)} · Door ${x.u.meta.unit} · ${esc(x.where)}</span><span class="small">${esc(snip)}</span></button>`; }).join("") : `<p class="small muted">Nothing found. Try a shorter word.</p>`;
       cr.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{ const x=hits[+b.dataset.h]; if(x.k>=0){ const plan=readingPlan(x.u); const i=plan.findIndex(p=>!p.ayat&&p.k===x.k&&x.j>=p.from&&x.j<=p.to); S.U[x.u.id]=S.U[x.u.id]||{step:0,gq:{}}; openReading(x.u, i<0?0:i); } else if(x.k===-1){ S.U[x.u.id]=S.U[x.u.id]||{step:0,gq:{}}; openReading(x.u, readingPlan(x.u).length-1); } else openDoor(x.u); }); };
     $("#cq").oninput=go; $("#cq").focus(); });
 }
-function doorOpen(id){ const plan=(L1&&L1.plan)||[], i=plan.findIndex(x=>x.id===id); if(i<=0) return true; const prev=plan[i-1]; return unitPassed(prev.id) || !unitsReady().some(x=>x.id===prev.id) && prev.discipline!==plan[i].discipline; }
+function doorOpen(id){ return true; }   // the Director, 14 December 2026: nothing is locked; any door may be opened at any time
 
 /* a door: the stages of one unit */
 const STAGES=[{k:"read",name:"Read",sub:"Three lessons in short passages, a check after each, and the āyāt behind them",xp:"5 XP a check"},{k:"scholar",name:"Scholar spotlight",sub:"The scholar whose work anchors it",xp:"20 XP",step:6},{k:"trials",name:"Trials",sub:"Rounds of eight questions, three hearts",xp:"10 XP a new right answer"},{k:"guardian",name:"The Guardian",sub:"The hardest questions: eight in ten wins the key",xp:"100 XP and the key"},{k:"scroll",name:"The Scroll",sub:"A written test you mark yourself, for the third star",xp:"50 XP",step:8},{k:"journal",name:"Journal",sub:"Three reflections, for you alone",xp:"20 XP",step:9},{k:"source",name:"The source behind this door",sub:"The book, and who wrote it",xp:"10 XP",step:10}];
 function stageDone(u,k){ const rec=S.U[u.id]||{}; if(k==="guardian") return !!rec.key; if(k==="scroll") return !!rec.passed; return !!(rec.done||{})[k]; }
-function stageOpen(u,i){ if(i===0) return true; const k=STAGES[i].k; if(["scroll","journal","source"].includes(k)) return stageDone(u,"guardian"); return stageDone(u,STAGES[i-1].k); }
+function stageOpen(u,i){ return true; }   // every stage of a door is open; the order is suggested, never enforced
 function nextStage(u){ for(let i=0;i<STAGES.length;i++) if(!stageDone(u,STAGES[i].k) && stageOpen(u,i)) return i; return -1; }
 function doorProgress(u){ return `<div class="progress-dots" role="img" aria-label="Stages done">${STAGES.slice(0,4).map(s=>`<i class="${stageDone(u,s.k)?"on":""}"></i>`).join("")}</div>`; }
 function markStage(u,k,xp){ const rec=S.U[u.id]=S.U[u.id]||{step:0,gq:{}}; rec.done=rec.done||{}; let first=false; if(!rec.done[k]){ rec.done[k]=today(); first=true; if(xp) addXP(xp,k); } rec.stage=k; save(); return first; }
@@ -1183,7 +1183,7 @@ function openGuardian(u){
     setStars(u); save();
     const nu=nextUnit();
     resultPanel({title:"The Guardian", right:res.right, total:res.total, xp0:res.xp0, secs:res.secs, best:res.best,
-      extra: missedHTML(items) + (firstWin ? `<div class="card moment keymoment"><div class="keywrap">${ICON.keyBig}</div><h2>The key is yours</h2><p class="read">${nu?"Door "+nu.meta.unit+" of "+esc(nu.meta.discipline)+" is open: "+esc(nu.meta.title)+".":"Every door written so far is open."} For the third star, write the Scroll: the assessment you mark yourself.</p>${starsHTML(S.stars[u.id])}</div><div class="card"><b>Now explain this door to someone.</b><p class="small">Miftāḥ can test you. Only a person can hear you explain it.</p></div>`
+      extra: missedHTML(items) + (firstWin ? `<div class="card moment keymoment"><div class="keywrap">${ICON.keyBig}</div><h2>The key is yours</h2><p class="read">${nu?"Next on the Journey: Door "+nu.meta.unit+" of "+esc(nu.meta.discipline)+", "+esc(nu.meta.title)+".":"Every door written so far has its key."} For the third star, write the Scroll: the assessment you mark yourself.</p>${starsHTML(S.stars[u.id])}</div><div class="card"><b>Now explain this door to someone.</b><p class="small">Miftāḥ can test you. Only a person can hear you explain it.</p></div>`
         : won ? `<p class="read">Won again. Your key was already earned.</p>` : `<p class="read">Eighty percent wins the key. Play a trial round, read again where you slipped, and face the Guardian once more.</p>`),
       nextLabel: firstWin ? "Next: The Scroll" : won ? "Back to the door" : "Play a trial round", onNext: firstWin ? ()=>runStage(u, STAGES.findIndex(s=>s.k==="scroll")) : won ? ()=>openDoor(u) : ()=>openTrials(u), onDoor:()=>openDoor(u)});
   }}); });
