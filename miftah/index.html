@@ -1098,7 +1098,9 @@ function runRound({title, items, hearts, onEnd, back, xpEach, review, retry}){
   };
   draw();
 }
-function bankOf(u, boss){ return ((u.quest||{}).bank||[]).filter(x=>!!x.boss===!!boss).map(x=>({...x, uid:u.id})); }
+/* Miftāḥ teaches the subjects in English: questions that drill Arabic words or roots are left out of the rounds */
+const LANGQ=/(Match each (term|word|root)\b)|\broot meaning|\bwhat (its|the) root\b|the root carries|Ibn Fāris|al‑Rāghib|\blexicon\b|literally means|means literally/i;
+function bankOf(u, boss){ return ((u.quest||{}).bank||[]).filter(x=>!!x.boss===!!boss && !LANGQ.test(x.q||"")).map(x=>({...x, uid:u.id})); }
 function reviewForRound(n){ return pickReview().filter(x=>x.kind==="q").slice(0,n).map(x=>({type:"mcq", q:x.q.q, options:x.q.options, answer:x.q.answer, why:x.q.why, whynot:x.q.whynot, src:"", reviewOf:x.unitTitle||("Lesson "+x.n), rid:x.id, id:x.id})); }
 function openTrials(u){
   const rec=S.U[u.id], pool=bankOf(u,false); if(!pool.length){ toast("Trials are being written for this door."); return; }
@@ -1146,7 +1148,7 @@ const unitPassed = id => !!(S.U[id]||{}).key;
 function nextUnit(){ for(const u of unitsReady()) if(!unitPassed(u.id)) return u; return null; }
 function recallItems(u){
   const out=[], sec=((u.partF||{}).sections||[])[0]||{};
-  (sec.questions||[]).forEach((q,j)=>{
+  (sec.questions||[]).forEach((q,j)=>{ if(LANGQ.test(q.text||"")) return;
     if(Array.isArray(q.options) && q.options.length && Number.isInteger(q.answer)) out.push({kind:"q", id:"u:"+u.id+":"+(q.n||j), n:u.meta.unit, unitTitle:u.meta.discipline+" "+u.meta.unit, q:{q:q.text, options:q.options.map(o=>o.replace(/^[a-d]\)\s*/,"")), answer:q.answer, why:q.why||""}});
     else if(/true/i.test(q.type||"") && typeof q.answer==="boolean") out.push({kind:"q", id:"u:"+u.id+":"+(q.n||j), n:u.meta.unit, unitTitle:u.meta.discipline+" "+u.meta.unit, q:{q:q.text.replace(/\s*True\s*\/\s*False\s*$/,""), options:["True","False"], answer:q.answer?0:1, why:q.correction||q.why||""}});
   });
