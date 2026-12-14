@@ -296,7 +296,7 @@ if(!LINK_KEY && !JOIN_API && window.MIFTAH_HOME){ location.replace(window.MIFTAH
 let STORE = API && LINK_KEY ? "miftah.v2." + LINK_KEY : "miftah.v2";
 let OLD_STORE = API && LINK_KEY ? "miftah.v1." + LINK_KEY : "miftah.v1";
 const myLink = () => location.origin + location.pathname + "?k=" + encodeURIComponent(LINK_KEY||"");
-const $ = (s, r=document) => r.querySelector(s);
+const $ = (s, r) => { if(r) return r.querySelector(s); const pn=document.getElementById("panel"); return (pn && !pn.hidden && pn.querySelector(s)) || document.querySelector(s); };   // an open screen’s own controls come first
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g,"$1<i>$2</i>");
 const AR = s => `<span lang="ar" dir="rtl">${esc(s)}</span>`;
