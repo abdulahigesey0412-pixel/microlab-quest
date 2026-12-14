@@ -396,7 +396,7 @@ async function loadL1(){
     try{ localStorage.setItem(BOOK_CACHE("level1"), JSON.stringify(L1)); }catch(e){}
   }catch(e){ if(!L1) L1_STATE="offline"; }
 }
-const pathNow = () => S.path || "level1";
+const pathNow = () => (S.path==="bab" && S.babChosen) ? "bab" : "level1";   // The Eleventh Chapter opens only when the reader chose it on the Shelf; readers left on it by the 28 November version land on the Journey
 const lessonsOf = () => BOOK ? BOOK.lessons : [];
 const LK = n => BOOK.id+":"+n;
 const qid = (n,q,j) => LK(n)+":"+(q.id||("q"+(j+1)));
@@ -1360,7 +1360,7 @@ function renderShelf(){
   const sr=$("#srch"); if(sr) sr.onclick=openSearch;
   const t1=$("#toL1"); if(t1) t1.onclick=()=>{ S.path="level1"; save(); TAB="today"; render(); };
   const tm2=$("#toMap"); if(tm2) tm2.onclick=()=>{ TAB="today"; render(); };
-  const tb=$("#toBab"); if(tb) tb.onclick=()=>{ if(!confirm("Make The Eleventh Chapter your current study? One book at a time: Level One waits, and your progress in it is kept.")) return; S.path="bab"; save(); TAB="today"; render(); };
+  const tb=$("#toBab"); if(tb) tb.onclick=()=>{ if(!confirm("Make The Eleventh Chapter your current study? One book at a time: Level One waits, and your progress in it is kept.")) return; S.path="bab"; S.babChosen=true; save(); TAB="today"; render(); };
 }
 function glossary(){
   const met=new Set(lessonsOf().filter(l=>unlockedLesson(l.n)).map(l=>l.n));
