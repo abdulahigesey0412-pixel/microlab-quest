@@ -310,7 +310,9 @@ document.addEventListener('visibilitychange', function(){ if (!document.hidden){
 if ('serviceWorker' in navigator && location.protocol === 'https:'){
   var had = !!navigator.serviceWorker.controller, once = false;
   navigator.serviceWorker.register('sw.js').then(function(r){ document.addEventListener('visibilitychange', function(){ if (!document.hidden) r.update().catch(function(){}); }); }).catch(function(){});
-  navigator.serviceWorker.addEventListener('controllerchange', function(){ if (once) return; once = true; if (had) location.reload(); else toast('Saved on this phone. It now works with no signal.'); });
+  navigator.serviceWorker.addEventListener('controllerchange', function(){ if (once) return; once = true; if (had) location.reload(); });
+  navigator.serviceWorker.addEventListener('message', function(e){ if (e.data === 'saved' && !S.saved){ S.saved = 1; save(); toast('Saved on this phone. It now works with no signal.'); } });
+  navigator.serviceWorker.ready.then(function(r){ r.active.postMessage('rest'); });
 }
 window.__trip = { ics:ics, stops:allStops, print:buildPrint, S:S };
 })();
