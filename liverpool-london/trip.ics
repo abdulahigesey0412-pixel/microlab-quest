@@ -1,0 +1,884 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//trip//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Liverpool, then London
+REFRESH-INTERVAL;VALUE=DURATION:PT2H
+X-PUBLISHED-TTL:PT2H
+BEGIN:VEVENT
+UID:t1@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261217T200000Z
+DTEND:20261217T221500Z
+SUMMARY:Fly to Orlando
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#thu/t1
+DESCRIPTION:ETA approval saved on your phone\, adapter in the bag.\nhttps
+ ://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#th
+ u/t1
+END:VEVENT
+BEGIN:VEVENT
+UID:t2@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261217T222000Z
+DTEND:20261217T225000Z
+SUMMARY:Asr\, then Maghrib
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#thu/t2
+DESCRIPTION:Asr comes in at 3:13 pm\, while you are in the air\, and ends
+  at 5:31. Pray it in your seat before the plane starts down. Maghrib is 
+ for the airport.\nhttps://abdulahigesey0412-pixel.github.io/microlab-que
+ st/liverpool-london/#thu/t2
+END:VEVENT
+BEGIN:VEVENT
+UID:t2b@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261217T225000Z
+DTEND:20261218T002000Z
+SUMMARY:The bag\, then eat
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#thu/t2b
+DESCRIPTION:On two separate tickets? Check the bag in again by 8:30 pm. N
+ o halal kitchen was found in this airport\, so eat what you brought from
+  home.\nhttps://abdulahigesey0412-pixel.github.io/microlab-quest/liverpo
+ ol-london/#thu/t2b
+END:VEVENT
+BEGIN:VEVENT
+UID:t3@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T003000Z
+DTEND:20261218T021000Z
+SUMMARY:Terminal C\, and Isha
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#thu/t3
+DESCRIPTION:Isha came in at 6:41 pm. There is no prayer room here\, so a 
+ quiet corner near the gate.\nhttps://abdulahigesey0412-pixel.github.io/m
+ icrolab-quest/liverpool-london/#thu/t3
+END:VEVENT
+BEGIN:VEVENT
+UID:t4@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T024000Z
+DTEND:20261218T103000Z
+SUMMARY:Over the Atlantic
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#thu/t4
+DESCRIPTION:It is already tomorrow where you are going. Sleep now and set
+  an alarm for 8:10 am UK time: Fajr comes in about then\, and the sun is
+  up about an hour later.\nTakeoff 9:40 pm. Landing 10:30 am UK time\nhtt
+ ps://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#
+ thu/t4
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Over the Atlantic
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f1@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T103000Z
+DTEND:20261218T111500Z
+SUMMARY:England\, from above
+LOCATION:Terminal 2 Arrivals Hall\, ground floor\, by Exit Door 5\, Manch
+ ester Airport M90 1QX
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f1
+DESCRIPTION:Low cloud\, wet green fields\, then Manchester\, long called 
+ the world’s first industrial city. The wheels touch\, and you are here
+ .\nTerminal 2. Chip passport: use the eGates. Then follow Exit 5. Wifi: 
+ _FreeWIFI\nhttps://maps.apple.com/?daddr=53.3667001%2C-2.2794675&q=Termi
+ nal%202%20prayer%20room%2C%20Manchester%20Airport&dirflg=r\nhttps://abdu
+ lahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#fri/f1
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:England\, from above
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f2@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T111500Z
+DTEND:20261218T123500Z
+SUMMARY:Wash\, eat\, buy the train ticket
+LOCATION:Manchester Airport station\, Terminal Road North\, M90 3RR
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f2
+DESCRIPTION:An Off Peak single to Liverpool from the station machine\, so
+  any train will do. About £12 ($15).\nhttps://maps.apple.com/?daddr=53.
+ 365183%2C-2.2720385&q=Manchester%20Airport%20station&dirflg=r\nhttps://a
+ bdulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#fri/f2
+END:VEVENT
+BEGIN:VEVENT
+UID:f3@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T124500Z
+DTEND:20261218T133000Z
+SUMMARY:First thing: Jumuʿah
+LOCATION:Terminal 2 Arrivals Hall\, ground floor\, by Exit Door 5\, Manch
+ ester Airport M90 1QX
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f3
+DESCRIPTION:Through the doors\, toward Exit 5\, and into a row with whoev
+ er else just landed. Your first Jumuʿah in England.\nListed at 12:45 an
+ d 1:30 pm. Terminal 3 at 1:00 pm is the backup. A place to wash inside. 
+ Bags stay outside: ask a brother to watch yours\nhttps://maps.apple.com/
+ ?daddr=53.3667001%2C-2.2794675&q=Terminal%202%20prayer%20room%2C%20Manch
+ ester%20Airport&dirflg=w\nhttps://abdulahigesey0412-pixel.github.io/micr
+ olab-quest/liverpool-london/#fri/f3
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:First thing: Jumuʿah
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f4@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T134400Z
+DTEND:20261218T150000Z
+SUMMARY:The train west
+LOCATION:Manchester Airport station\, Terminal Road North\, M90 3RR
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f4
+DESCRIPTION:The world’s first railway between two cities ran here\, Liv
+ erpool to Manchester\, in 1830. Take a window seat. The line ends in the
+  middle of Liverpool.\n1:44 pm\, change at Piccadilly\, in at 3:00\nhttp
+ s://maps.apple.com/?daddr=53.365183%2C-2.2720385&q=Manchester%20Airport%
+ 20station&dirflg=r\nhttps://abdulahigesey0412-pixel.github.io/microlab-q
+ uest/liverpool-london/#fri/f4
+END:VEVENT
+BEGIN:VEVENT
+UID:f8a@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T151000Z
+DTEND:20261218T164500Z
+SUMMARY:Hotel: Asr\, Maghrib\, a short sleep
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f8a
+DESCRIPTION:Asr first\, it ends at 3:56 pm. Maghrib comes in then. After 
+ that\, sleep 25 minutes so the evening is yours.\nhttps://abdulahigesey0
+ 412-pixel.github.io/microlab-quest/liverpool-london/#fri/f8a
+END:VEVENT
+BEGIN:VEVENT
+UID:f8@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T165500Z
+DTEND:20261218T173500Z
+SUMMARY:A room full of quiet
+LOCATION:William Brown Street\, Liverpool L3 8EW
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f8
+DESCRIPTION:A round room of books under a dome\, opened in 1879 and one o
+ f the first libraries in the country lit by electricity. Sit down. Nobod
+ y here is in a hurry.\n7 minutes on foot from Lime Street\nhttps://maps.
+ apple.com/?daddr=53.409906%2C-2.9806463&q=Central%20Library%20and%20Pict
+ on%20Reading%20Room&dirflg=w\nhttps://abdulahigesey0412-pixel.github.io/
+ microlab-quest/liverpool-london/#fri/f8
+END:VEVENT
+BEGIN:VEVENT
+UID:f10@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T174500Z
+DTEND:20261218T190000Z
+SUMMARY:First dinner\, Bold Street
+LOCATION:54 Bold Street\, Liverpool L1 4EA
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f10
+DESCRIPTION:Its Moroccan owner named it after the loose change in your po
+ cket. Charcoal\, garlic\, warm bread\, coffee with dates. Eat slowly. Yo
+ u made it.\n10 minutes on foot\nhttps://maps.apple.com/?daddr=53.4033909
+ %2C-2.9793956&q=Bakchich&dirflg=w\nhttps://abdulahigesey0412-pixel.githu
+ b.io/microlab-quest/liverpool-london/#fri/f10
+END:VEVENT
+BEGIN:VEVENT
+UID:f10b@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T191000Z
+DTEND:20261218T194000Z
+SUMMARY:The red shop
+LOCATION:7 South John Street\, Liverpool L1 8BU
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f10b
+DESCRIPTION:The club’s own store\, in the middle of a city dressed for 
+ Christmas. Get the scarf tonight. Tomorrow everybody wants one.\n10 minu
+ tes downhill on foot\nhttps://maps.apple.com/?daddr=53.403927%2C-2.98741
+ &q=Liverpool%20ONE%20and%20the%20LFC%20store&dirflg=w\nhttps://abdulahig
+ esey0412-pixel.github.io/microlab-quest/liverpool-london/#fri/f10b
+END:VEVENT
+BEGIN:VEVENT
+UID:f11@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T195000Z
+DTEND:20261218T202000Z
+SUMMARY:The docks after dark
+LOCATION:Royal Albert Dock\, Liverpool L3 4AQ
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f11
+DESCRIPTION:Prince Albert opened it in 1846\, all brick\, iron and stone\
+ , so that nothing could burn. Tonight the brick glows gold and lies upsi
+ de down in the water.\n5 minutes on foot\nhttps://maps.apple.com/?daddr=
+ 53.4000893%2C-2.9924731&q=Royal%20Albert%20Dock&dirflg=w\nhttps://abdula
+ higesey0412-pixel.github.io/microlab-quest/liverpool-london/#fri/f11
+END:VEVENT
+BEGIN:VEVENT
+UID:f12@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T203200Z
+DTEND:20261218T210000Z
+SUMMARY:Where your people landed
+LOCATION:Pier Head\, Liverpool L3 1DP
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f12
+DESCRIPTION:The first Somalis in Britain were sailors who came ashore in 
+ ports like this one\, and stayed. You are not the first of your people t
+ o stand here at night and look up at that clock.\n13 minutes along the w
+ ater\nhttps://maps.apple.com/?daddr=53.4058473%2C-2.9958431&q=Pier%20Hea
+ d%20and%20Christmas%20Wonderland&dirflg=w\nhttps://abdulahigesey0412-pix
+ el.github.io/microlab-quest/liverpool-london/#fri/f12
+END:VEVENT
+BEGIN:VEVENT
+UID:f13@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261218T212000Z
+DTEND:20261218T230000Z
+SUMMARY:Isha\, then sleep
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#fri/f13
+DESCRIPTION:Isha came in at 5:16 pm. Tomorrow Fajr is at 6:26 am.\nhttps:
+ //abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#fri
+ /f13
+END:VEVENT
+BEGIN:VEVENT
+UID:s0@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T062600Z
+DTEND:20261219T082400Z
+SUMMARY:Fajr
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s0
+DESCRIPTION:Until sunrise at 8:24 am. Then sleep a little more.\nhttps://
+ abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#sat/s
+ 0
+END:VEVENT
+BEGIN:VEVENT
+UID:s1@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T090000Z
+DTEND:20261219T094000Z
+SUMMARY:Chai\, and wake up
+LOCATION:5A Bold Street\, Liverpool L1 4DJ
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s1
+DESCRIPTION:Karak chai\, strong and sweet\, while Bold Street pulls up it
+ s shutters. A founder’s great grandfather sold it in New Delhi in the 
+ 1920s.\nhttps://maps.apple.com/?daddr=53.404132%2C-2.9799993&q=Chaiiwala
+ %20Bold%20Street&dirflg=w\nhttps://abdulahigesey0412-pixel.github.io/mic
+ rolab-quest/liverpool-london/#sat/s1
+END:VEVENT
+BEGIN:VEVENT
+UID:s2@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T100000Z
+DTEND:20261219T120000Z
+SUMMARY:A hundred men looking out to sea
+LOCATION:Crosby Beach\, Crosby\, Sefton
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s2
+DESCRIPTION:Every one is cast from the artist’s own body. He made them 
+ about leaving home: sad to go\, and hoping for something on the other si
+ de. The tide covers them\, then gives them back.\n20 minutes by Merseyra
+ il from Central\, 13 on foot\nThe tide is going out until 12:45. Stay ne
+ ar the promenade\nhttps://maps.apple.com/?daddr=53.48599%2C-3.05105&q=An
+ other%20Place%2C%20Crosby%20Beach&dirflg=r\nhttps://abdulahigesey0412-pi
+ xel.github.io/microlab-quest/liverpool-london/#sat/s2
+END:VEVENT
+BEGIN:VEVENT
+UID:s6@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T124500Z
+DTEND:20261219T131200Z
+SUMMARY:Something hot on Bold Street
+LOCATION:54 Bold Street\, Liverpool L1 4EA
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s6
+DESCRIPTION:You have a long afternoon outside. Sit down and eat properly.
+ \nhttps://maps.apple.com/?daddr=53.4033909%2C-2.9793956&q=Bakchich&dirfl
+ g=w\nhttps://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-
+ london/#sat/s6
+END:VEVENT
+BEGIN:VEVENT
+UID:s5@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T132200Z
+DTEND:20261219T142000Z
+SUMMARY:The house on Brougham Terrace
+LOCATION:8 to 10 Brougham Terrace\, West Derby Road\, Liverpool L6 1AE
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s5
+DESCRIPTION:In 1891 a visitor watched Quilliam give the adhan from a wind
+ ow here\, in Arabic and then in English. A crowd gathered in the street 
+ and listened in silence.\n5 minutes by taxi\nDhuhr ends at 1:39 pm. Asr 
+ together at 2:00 pm\nhttps://maps.apple.com/?daddr=53.4142882%2C-2.96050
+ 68&q=Abdullah%20Quilliam%20Mosque&dirflg=d\nhttps://abdulahigesey0412-pi
+ xel.github.io/microlab-quest/liverpool-london/#sat/s5
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The house on Brougham Terrace
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:s7a@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T144000Z
+DTEND:20261219T152500Z
+SUMMARY:Two grounds\, one park
+LOCATION:Stanley Park\, Anfield\, Liverpool
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s7a
+DESCRIPTION:Everton played at Anfield first. In 1892 they fell out over t
+ he rent\, crossed this park and built Goodison. The man left with an emp
+ ty ground started a club called Liverpool.\n5 to 10 minutes by taxi\nhtt
+ ps://maps.apple.com/?daddr=53.4343896%2C-2.9626861&q=Stanley%20Park&dirf
+ lg=d\nhttps://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool
+ -london/#sat/s7a
+END:VEVENT
+BEGIN:VEVENT
+UID:s7b@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T153000Z
+DTEND:20261219T161500Z
+SUMMARY:Somewhere warm\, then Maghrib
+LOCATION:51 Oakfield Road\, Liverpool L4 0UE
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s7b
+DESCRIPTION:Waffles round the corner. Maghrib comes in at 3:56 pm and end
+ s at 5:16. The club has a prayer room off 97 Avenue\, by the hospitality
+  ticket booth: ask a steward.\nhttps://maps.apple.com/?daddr=53.4260804%
+ 2C-2.9569813&q=Milk%20Sheikhs&dirflg=w\nhttps://abdulahigesey0412-pixel.
+ github.io/microlab-quest/liverpool-london/#sat/s7b
+END:VEVENT
+BEGIN:VEVENT
+UID:s7@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T162000Z
+DTEND:20261219T173200Z
+SUMMARY:The streets around Anfield
+LOCATION:Anfield Road\, Liverpool L4 0TH
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s7
+DESCRIPTION:Scarves\, burger smoke\, songs coming round corners before th
+ e people do. Find Shankly’s statue\, then the memorial with 97 names. 
+ At 5:28 stand by the Kop and listen.\nKick off 5:30 pm. Bags no bigger t
+ han a small paperback\nhttps://maps.apple.com/?daddr=53.4309011%2C-2.960
+ 9719&q=Anfield&dirflg=w\nhttps://abdulahigesey0412-pixel.github.io/micro
+ lab-quest/liverpool-london/#sat/s7
+END:VEVENT
+BEGIN:VEVENT
+UID:s10@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T173500Z
+DTEND:20261219T181500Z
+SUMMARY:The anthem\, then bus 27 back
+LOCATION:Lime Street\, Liverpool L1 1JD
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s10
+DESCRIPTION:You can hear it from the street. Follow the match on BBC Radi
+ o Merseyside\, one earbud in.\nhttps://maps.apple.com/?daddr=53.40761%2C
+ -2.9774316&q=Liverpool%20Lime%20Street%20station&dirflg=r\nhttps://abdul
+ ahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#sat/s10
+END:VEVENT
+BEGIN:VEVENT
+UID:s11@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T183000Z
+DTEND:20261219T194500Z
+SUMMARY:Fire
+LOCATION:33 Bold Street\, Liverpool L1 4DN
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s11
+DESCRIPTION:Lamb and chicken straight off the charcoal\, at a table you w
+ ill not want to leave.\n9 minutes on foot from Lime Street\nhttps://maps
+ .apple.com/?daddr=53.403656%2C-2.9788602&q=Elif%20Turkish%20BBQ&dirflg=w
+ \nhttps://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lon
+ don/#sat/s11
+END:VEVENT
+BEGIN:VEVENT
+UID:s12@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T200000Z
+DTEND:20261219T211500Z
+SUMMARY:Ice under the columns
+LOCATION:St George’s Plateau\, Liverpool L1 1JJ
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s12
+DESCRIPTION:A 25 year old beat more than eighty rivals for this job\, and
+  died before it opened. Now there is a market at its feet\, and people h
+ olding on to each other on the ice.\nOpposite Lime Street\nhttps://maps.
+ apple.com/?daddr=53.4086595%2C-2.9801624&q=St%20George%E2%80%99s%20Hall%
+ 2C%20Christmas%20market%20and%20skating&dirflg=w\nhttps://abdulahigesey0
+ 412-pixel.github.io/microlab-quest/liverpool-london/#sat/s12
+END:VEVENT
+BEGIN:VEVENT
+UID:s14@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T215500Z
+DTEND:20261219T223500Z
+SUMMARY:One sweet thing
+LOCATION:41 Strand Street\, Liverpool L1 8LT
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s14
+DESCRIPTION:Warm\, late and bright\, with everybody else who is not ready
+  to go home.\n13 minutes on foot\nhttps://maps.apple.com/?daddr=53.40276
+ 58%2C-2.9898586&q=Heavenly%20Desserts&dirflg=w\nhttps://abdulahigesey041
+ 2-pixel.github.io/microlab-quest/liverpool-london/#sat/s14
+END:VEVENT
+BEGIN:VEVENT
+UID:s15@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261219T225000Z
+DTEND:20261219T234000Z
+SUMMARY:Isha\, pack\, sleep
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sat/s15
+DESCRIPTION:The train is at 10:43 am\, so close the bag tonight. Fajr in 
+ Liverpool is at 6:26 am.\nhttps://abdulahigesey0412-pixel.github.io/micr
+ olab-quest/liverpool-london/#sat/s15
+END:VEVENT
+BEGIN:VEVENT
+UID:u0@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T091500Z
+DTEND:20261220T101500Z
+SUMMARY:Breakfast\, and a last look
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u0
+DESCRIPTION:Eat properly. The next real meal is in London.\nhttps://abdul
+ ahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#sun/u0
+END:VEVENT
+BEGIN:VEVENT
+UID:u1@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T102000Z
+DTEND:20261220T104000Z
+SUMMARY:Walk to Lime Street
+LOCATION:Lime Street\, Liverpool L1 1JD
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u1
+DESCRIPTION:There is engineering work near Rugby today\, so check the boa
+ rd before you leave the room.\nhttps://maps.apple.com/?daddr=53.40761%2C
+ -2.9774316&q=Liverpool%20Lime%20Street%20station&dirflg=w\nhttps://abdul
+ ahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#sun/u1
+END:VEVENT
+BEGIN:VEVENT
+UID:u3@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T104300Z
+DTEND:20261220T131200Z
+SUMMARY:The whole length of England
+LOCATION:Lime Street\, Liverpool L1 1JD
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u3
+DESCRIPTION:Two and a half hours of fields\, canals\, church towers and s
+ heep\, at 125 miles an hour. Sit back. Nobody needs you until London.\n1
+ 0:43 am from Lime Street\, due in about 1:12\nDhuhr on board\, from 12:1
+ 5 pm. Qibla: a little left of the way you are traveling\nhttps://maps.ap
+ ple.com/?daddr=53.40761%2C-2.9774316&q=Liverpool%20Lime%20Street%20stati
+ on&dirflg=r\nhttps://abdulahigesey0412-pixel.github.io/microlab-quest/li
+ verpool-london/#sun/u3
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The whole length of England
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:u4@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T131500Z
+DTEND:20261220T133000Z
+SUMMARY:Leave the bag
+LOCATION:Euston station\, platforms 16 to 18\, NW1 2DU
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u4
+DESCRIPTION:At the hotel\, or the desk inside Euston by platforms 16 to 1
+ 8. It shuts at 11 pm.\nhttps://maps.apple.com/?daddr=51.5278069%2C-0.134
+ 3148&q=Left%20luggage%20at%20Euston&dirflg=w\nhttps://abdulahigesey0412-
+ pixel.github.io/microlab-quest/liverpool-london/#sun/u4
+END:VEVENT
+BEGIN:VEVENT
+UID:u5@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T133500Z
+DTEND:20261220T141000Z
+SUMMARY:Roti\, pulled and slapped
+LOCATION:40 Doric Way\, London NW1 1LH
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u5
+DESCRIPTION:A small room near the station\, flaky bread torn by hand and 
+ dipped in curry. London starts here.\nRound the corner from Euston\nhttp
+ s://maps.apple.com/?daddr=51.529158%2C-0.132077&q=Roti%20King%20(Euston)
+ &dirflg=w\nhttps://abdulahigesey0412-pixel.github.io/microlab-quest/live
+ rpool-london/#sun/u5
+END:VEVENT
+BEGIN:VEVENT
+UID:u4b@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T142500Z
+DTEND:20261220T144000Z
+SUMMARY:Asr
+LOCATION:Sandfield (basement)\, Cromer Street\, London WC1H 8DU
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u4b
+DESCRIPTION:It came in at 1:38 pm. A small mosque on the way to the Tube 
+ at King’s Cross.\nhttps://maps.apple.com/?daddr=51.528339%2C-0.121261&
+ q=King%E2%80%99s%20Cross%20Mosque&dirflg=w\nhttps://abdulahigesey0412-pi
+ xel.github.io/microlab-quest/liverpool-london/#sun/u4b
+END:VEVENT
+BEGIN:VEVENT
+UID:u6g@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T152000Z
+DTEND:20261220T160500Z
+SUMMARY:A roof with nothing above it
+LOCATION:120 Fenchurch Street\, London EC3M 5BA
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u6g
+DESCRIPTION:The biggest public roof in the City\, open to the sky\, the t
+ owers so close you could touch them. At 3:53 pm the sun goes\, and Londo
+ n switches itself on.\n25 minutes by Tube from King’s Cross\nSunset 3:
+ 53 pm. Free\, no ticket. Shuts in high wind\nhttps://maps.apple.com/?dad
+ dr=51.5121424%2C-0.0807811&q=The%20Garden%20at%20120&dirflg=r\nhttps://a
+ bdulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#sun/u6
+ g
+END:VEVENT
+BEGIN:VEVENT
+UID:u6b@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T161700Z
+DTEND:20261220T164000Z
+SUMMARY:Blue hour
+LOCATION:Potters Fields Park\, London SE1
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u6b
+DESCRIPTION:The sky goes deep blue for about twenty minutes and the bridg
+ e lights come up against it. This is the twenty minutes.\n12 minutes on 
+ foot\, down to the river\nhttps://maps.apple.com/?daddr=51.5041782%2C-0.
+ 0784078&q=Tower%20Bridge%20from%20Potters%20Fields&dirflg=w\nhttps://abd
+ ulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#sun/u6b
+END:VEVENT
+BEGIN:VEVENT
+UID:u7@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T170000Z
+DTEND:20261220T175000Z
+SUMMARY:Maghrib in Whitechapel
+LOCATION:82 to 92 Whitechapel Road\, E1 1JQ
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u7
+DESCRIPTION:In 1910 Britain ruled over millions of Muslims\, yet London h
+ ad no mosque\, so people started a fund. This building opened on a Frida
+ y in 1985. Shoes on the rack\, every language in the rows.\n20 minutes o
+ n foot\, or bus 78 and a short walk\nMaghrib until 5:33 pm. Isha comes i
+ n at 5:33 pm. Pray it here too\nhttps://maps.apple.com/?daddr=51.5173983
+ %2C-0.0653616&q=East%20London%20Mosque&dirflg=r\nhttps://abdulahigesey04
+ 12-pixel.github.io/microlab-quest/liverpool-london/#sun/u7
+END:VEVENT
+BEGIN:VEVENT
+UID:u8@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T180000Z
+DTEND:20261220T193000Z
+SUMMARY:Home\, in an alley in Whitechapel
+LOCATION:112 to 116 Vine Court\, off Whitechapel Road\, London E1 1JE
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u8
+DESCRIPTION:Lamb that slides off the bone onto bariis\, in a Somali famil
+ y kitchen down an alley. You came four thousand miles and walked into so
+ mething like home.\n3 minutes on foot\nhttps://maps.apple.com/?daddr=51.
+ 517979%2C-0.063729&q=Al%20Kahf&dirflg=w\nhttps://abdulahigesey0412-pixel
+ .github.io/microlab-quest/liverpool-london/#sun/u8
+END:VEVENT
+BEGIN:VEVENT
+UID:u9@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T194500Z
+DTEND:20261220T201500Z
+SUMMARY:One building\, three faiths
+LOCATION:59 Brick Lane\, E1 6QL
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u9
+DESCRIPTION:A chapel for French refugees in 1743\, a synagogue from 1897\
+ , a mosque since 1976. Look up at the sundial. The Latin says: we are bu
+ t shadow.\n12 minutes on foot\nhttps://maps.apple.com/?daddr=51.5194406%
+ 2C-0.0720511&q=Brick%20Lane%20Jamme%20Masjid&dirflg=w\nhttps://abdulahig
+ esey0412-pixel.github.io/microlab-quest/liverpool-london/#sun/u9
+END:VEVENT
+BEGIN:VEVENT
+UID:u14@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T205500Z
+DTEND:20261220T214000Z
+SUMMARY:The lights
+LOCATION:Regent Street by Hamleys\, London W1B 5BT
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u14
+DESCRIPTION:Angels made of light\, hung from roof to roof over Regent Str
+ eet. Walk down the middle of the evening and do not hurry.\n40 minutes b
+ y Tube\nhttps://maps.apple.com/?daddr=51.5128914%2C-0.1399477&q=West%20E
+ nd%20lights%20walk&dirflg=r\nhttps://abdulahigesey0412-pixel.github.io/m
+ icrolab-quest/liverpool-london/#sun/u14
+END:VEVENT
+BEGIN:VEVENT
+UID:u15@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261220T215500Z
+DTEND:20261220T223000Z
+SUMMARY:Collect the bag\, then bed
+LOCATION:Euston station\, platforms 16 to 18\, NW1 2DU
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#sun/u15
+DESCRIPTION:Two stops on the Victoria line to Euston. The desk shuts at 1
+ 1 pm. Fajr tomorrow is at 6:21 am.\nhttps://maps.apple.com/?daddr=51.527
+ 8069%2C-0.1343148&q=Left%20luggage%20at%20Euston&dirflg=r\nhttps://abdul
+ ahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#sun/u15
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Collect the bag\, then bed
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m0@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T062100Z
+DTEND:20261221T080100Z
+SUMMARY:Fajr
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m0
+DESCRIPTION:Until sunrise at 8:01 am.\nhttps://abdulahigesey0412-pixel.gi
+ thub.io/microlab-quest/liverpool-london/#mon/m0
+END:VEVENT
+BEGIN:VEVENT
+UID:m1@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T081000Z
+DTEND:20261221T084500Z
+SUMMARY:Coffee from the mountains of Yemen
+LOCATION:21 Warren Street\, London W1T 5LT
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m1
+DESCRIPTION:Sufis in Yemen drank this to stay awake for the night prayer\
+ , and mocha is named for their port. Good morning.\nNear Warren Street\n
+ https://maps.apple.com/?daddr=51.5239378%2C-0.1398742&q=Qima%20Cafe%20(W
+ arren%20Street)&dirflg=r\nhttps://abdulahigesey0412-pixel.github.io/micr
+ olab-quest/liverpool-london/#mon/m1
+END:VEVENT
+BEGIN:VEVENT
+UID:m2@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T091000Z
+DTEND:20261221T095000Z
+SUMMARY:There it is
+LOCATION:Elizabeth Tower\, Bridge Street\, London SW1A 0AA
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m2
+DESCRIPTION:Come up the steps and it is simply standing over you. Remembe
+ r Friday’s clock in Liverpool? That one is bigger.\nVictoria line to G
+ reen Park\, Jubilee line to Westminster\nhttps://maps.apple.com/?daddr=5
+ 1.5006944%2C-0.1245749&q=Big%20Ben%20and%20Parliament&dirflg=r\nhttps://
+ abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#mon/m
+ 2
+END:VEVENT
+BEGIN:VEVENT
+UID:m3@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T101500Z
+DTEND:20261221T114500Z
+SUMMARY:The palace guard
+LOCATION:Buckingham Palace\, London SW1A 1AA
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m3
+DESCRIPTION:Bearskin hats\, long gray winter coats. Today it is the Scots
+  Guards\, with the Band of the Irish Guards marching straight at you.\n1
+ 7 minutes on foot through the park\nhttps://maps.apple.com/?daddr=51.500
+ 8349%2C-0.1430045&q=Changing%20the%20Guard&dirflg=w\nhttps://abdulahiges
+ ey0412-pixel.github.io/microlab-quest/liverpool-london/#mon/m3
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The palace guard
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m4@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T120500Z
+DTEND:20261221T125000Z
+SUMMARY:A thousand years of kings
+LOCATION:20 Dean’s Yard\, London SW1P 3PA
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m4
+DESCRIPTION:Kings and queens have been crowned in here since 1066. Stand 
+ outside for free\, or go in among the tombs and look up.\n16 minutes on 
+ foot\nDhuhr comes in at 12:04 pm\nhttps://maps.apple.com/?daddr=51.49939
+ 9%2C-0.127391&q=Westminster%20Abbey&dirflg=w\nhttps://abdulahigesey0412-
+ pixel.github.io/microlab-quest/liverpool-london/#mon/m4
+END:VEVENT
+BEGIN:VEVENT
+UID:m7a@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T132200Z
+DTEND:20261221T135000Z
+SUMMARY:Dhuhr\, then Asr
+LOCATION:82 to 92 Whitechapel Road\, E1 1JQ
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m7a
+DESCRIPTION:Dhuhr ends at 1:38 pm and Asr comes in the same minute.\nhttp
+ s://maps.apple.com/?daddr=51.5173983%2C-0.0653616&q=East%20London%20Mosq
+ ue&dirflg=r\nhttps://abdulahigesey0412-pixel.github.io/microlab-quest/li
+ verpool-london/#mon/m7a
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dhuhr\, then Asr
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m7@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T135800Z
+DTEND:20261221T143800Z
+SUMMARY:Karahi\, no ceremony
+LOCATION:2 to 4 Umberston Street\, London E1 1PY
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m7
+DESCRIPTION:A plain room\, a roaring kitchen\, naan the size of the table
+ .\n8 minutes on foot\nhttps://maps.apple.com/?daddr=51.5144723%2C-0.0631
+ 409&q=Lahore%20Kebab%20House&dirflg=w\nhttps://abdulahigesey0412-pixel.g
+ ithub.io/microlab-quest/liverpool-london/#mon/m7
+END:VEVENT
+BEGIN:VEVENT
+UID:m8@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T150000Z
+DTEND:20261221T160500Z
+SUMMARY:The city from the 58th floor
+LOCATION:22 Bishopsgate\, London EC2N 4BQ
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m8
+DESCRIPTION:Forty one seconds in the elevator\, 58 floors. Every place yo
+ u have walked is down there\, coming on one light at a time.\n21 minutes
+  on foot\, or bus 15\nSunset 3:53 pm. Free\, with a booked time\nhttps:/
+ /maps.apple.com/?daddr=51.5144777%2C-0.0829731&q=Horizon%2022&dirflg=r\n
+ https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-londo
+ n/#mon/m8
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The city from the 58th floor
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:m8b@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T162500Z
+DTEND:20261221T164500Z
+SUMMARY:Maghrib
+LOCATION:82 to 92 Whitechapel Road\, E1 1JQ
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m8b
+DESCRIPTION:It lasts until 5:34 pm. East London Mosque\, 14 minutes on bu
+ s 25.\nhttps://maps.apple.com/?daddr=51.5173983%2C-0.0653616&q=East%20Lo
+ ndon%20Mosque&dirflg=r\nhttps://abdulahigesey0412-pixel.github.io/microl
+ ab-quest/liverpool-london/#mon/m8b
+END:VEVENT
+BEGIN:VEVENT
+UID:m9@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T171000Z
+DTEND:20261221T174500Z
+SUMMARY:The windows
+LOCATION:400 Oxford Street\, London W1A 1AB
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m9
+DESCRIPTION:An American from Wisconsin opened this store in 1909 and taug
+ ht London to look in windows. This year they travel the world.\nElizabet
+ h line\, Whitechapel to Bond Street\, 10 minutes\nhttps://maps.apple.com
+ /?daddr=51.5146022%2C-0.1528176&q=Selfridges&dirflg=r\nhttps://abdulahig
+ esey0412-pixel.github.io/microlab-quest/liverpool-london/#mon/m9
+END:VEVENT
+BEGIN:VEVENT
+UID:m9b@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T180500Z
+DTEND:20261221T183500Z
+SUMMARY:Something to take home
+LOCATION:181 Piccadilly\, London W1J 9LE
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m9b
+DESCRIPTION:Tea in a tin\, biscuits for the house. They have been wrappin
+ g things properly since 1707.\n15 minutes on foot through Mayfair\nhttps
+ ://maps.apple.com/?daddr=51.508186%2C-0.138141&q=Fortnum%20%26%20Mason&d
+ irflg=w\nhttps://abdulahigesey0412-pixel.github.io/microlab-quest/liverp
+ ool-london/#mon/m9b
+END:VEVENT
+BEGIN:VEVENT
+UID:m10@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T190000Z
+DTEND:20261221T195500Z
+SUMMARY:The last long dinner
+LOCATION:105 Edgware Road\, London W2 2HX
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m10
+DESCRIPTION:This was a Roman road\, and it still runs dead straight. Now 
+ it is London’s Arab high street: shawarma in the windows\, juice\, car
+ damom coffee\, open until the small hours.\n20 minutes by bus\nhttps://m
+ aps.apple.com/?daddr=51.5159702%2C-0.1647351&q=Cafe%20Helen&dirflg=r\nht
+ tps://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-london/
+ #mon/m10
+END:VEVENT
+BEGIN:VEVENT
+UID:m11@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T201000Z
+DTEND:20261221T213000Z
+SUMMARY:The fairground in the dark
+LOCATION:Hyde Park\, London W1K 7AN (Louisa Duckworth Walk)
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m11
+DESCRIPTION:A giant wheel\, an ice palace and half of London screaming ha
+ ppily in Hyde Park. There are bars inside too\, so stay with the rides a
+ nd the ice.\n10 minutes on foot\nhttps://maps.apple.com/?daddr=51.509376
+ %2C-0.156512&q=Hyde%20Park%20Winter%20Wonderland&dirflg=w\nhttps://abdul
+ ahigesey0412-pixel.github.io/microlab-quest/liverpool-london/#mon/m11
+END:VEVENT
+BEGIN:VEVENT
+UID:m15@uk2026
+DTSTAMP:20261217T080000Z
+DTSTART:20261221T221500Z
+DTEND:20261221T231500Z
+SUMMARY:Isha\, then pack for home
+LOCATION:
+URL:https://abdulahigesey0412-pixel.github.io/microlab-quest/liverpool-lo
+ ndon/#mon/m15
+DESCRIPTION:Passport on top\, phone charging\, alarm for Fajr at 6:21 am.
+  Nothing runs all night on the Tube on a Monday.\nhttps://abdulahigesey0
+ 412-pixel.github.io/microlab-quest/liverpool-london/#mon/m15
+END:VEVENT
+END:VCALENDAR
