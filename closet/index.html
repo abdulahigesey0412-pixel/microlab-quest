@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Closet concierge, Maadi</title>
-<meta name="claude:search" content="A starting plan for a closet concierge in Maadi, Cairo: someone visits a home, photographs every garment and leaves a sorted album on the client's phone. A yellow measuring tape opening with a drawn phone album, then the offer in English and Arabic, what the research found, the sums for one visit, the first thirty days, seven tests with go and stop counts, and a brief to paste into Claude. It has a visit calculator and a count reader. A business plan, launch plan, pitch page.">
+<meta name="claude:search" content="A starting plan for a closet concierge in Maadi, Cairo: someone visits a home, photographs every garment and leaves a sorted album on the client's phone. A dusty rose opening in a fashion serif with a drawn phone album and a crimson satin bow, then the offer in English and Arabic, what the research found, what a founder’s earlier brand taught, the sums for one visit, the first thirty days, seven tests with go and stop counts, the look and the voice, and a brief to paste into Claude. It has a visit calculator and a count reader. A business plan, launch plan, pitch page.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your whole wardrobe on your phone by tonight">
@@ -18,84 +18,88 @@
 <link rel="apple-touch-icon" href="https://abdulahigesey0412-pixel.github.io/microlab-quest/closet/icon180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=DM+Sans:opsz,wght@9..40,400..700&family=Amiri:wght@400;700&display=swap">
 <style>
-/* World: the measuring tape. One saturated field of tape yellow opens the page and returns only where something is measured.
-   Garment colours come from the drawn wardrobe; everything else is pressed cotton and ink. */
+/* World: her taste. Dusty rose is home, crimson is the one loud colour, espresso stands in for black.
+   Glamour first, with one cute detail: a satin bow. A fashion serif set large; everything else steps back. */
 :root{
-  --ground:#F1F2EE; --paper:#FFFFFF; --ink:#10191C; --soft:#4D5D61; --line:#D3D9D5;
-  --tape:#F5C400; --tape-deep:#C99A00; --tape-ink:#1A1500; --board:#F7F6F1;
-  --focus:#10191C;
-  --go:#1C7548; --go-bg:#DDF0E5; --stop:#AE2A20; --stop-bg:#F6DEDB; --mid:#7A5200; --mid-bg:#F6EBCD;
-  --display:"Alexandria","Hanken Grotesk",system-ui,sans-serif;
-  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --arabic:"Alexandria","Geeza Pro","Noto Naskh Arabic",Tahoma,sans-serif;
+  --ground:#FBF5F1; --paper:#FFFDFB; --ink:#3A2420; --soft:#6E4A45; --line:#EAD6D1; --rule:#3A2420;
+  --rose:#DBABAB; --rose-hi:#E9C4C2; --rose-lo:#C99595; --rose-ink:#3A2420;
+  --crimson:#B3123B; --on-crimson:#FBF5F1; --accent:#B3123B; --mauve:#A47472;
+  --cloth:#DBABAB; --cloth-2:#FBF5F1;
+  --focus:#B3123B;
+  --go:#1F6B4A; --go-bg:#DCEBE3; --stop:#B3123B; --stop-bg:#F8DFE5; --mid:#6B5A12; --mid-bg:#F6E7A1;
+  --display:"Bodoni Moda","Bodoni 72",Didot,"Playfair Display",Georgia,serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --arabic:"Amiri","Geeza Pro","Noto Naskh Arabic",Tahoma,serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --ground:#0D1417; --paper:#151E22; --ink:#ECF0ED; --soft:#A0B0B3; --line:#2A383D;
-    --tape:#F5C400; --tape-deep:#C99A00; --tape-ink:#1A1500; --board:#F7F6F1;
-    --focus:#F5C400;
-    --go:#6FD3A0; --go-bg:#143526; --stop:#F29A91; --stop-bg:#40201D; --mid:#EBC766; --mid-bg:#3A2F12;
+    --ground:#1D110F; --paper:#291916; --ink:#FBF5F1; --soft:#D6B8B2; --line:#432B27; --rule:#DBABAB;
+    --accent:#FF7F6B; --mauve:#C79A97;
+    --focus:#FF7F6B;
+    --go:#86D4AE; --go-bg:#16332A; --stop:#FF9C8E; --stop-bg:#47171F; --mid:#F6E7A1; --mid-bg:#3B3312;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --ground:#0D1417; --paper:#151E22; --ink:#ECF0ED; --soft:#A0B0B3; --line:#2A383D;
-  --tape:#F5C400; --tape-deep:#C99A00; --tape-ink:#1A1500; --board:#F7F6F1;
-  --focus:#F5C400;
-  --go:#6FD3A0; --go-bg:#143526; --stop:#F29A91; --stop-bg:#40201D; --mid:#EBC766; --mid-bg:#3A2F12;
+  --ground:#1D110F; --paper:#291916; --ink:#FBF5F1; --soft:#D6B8B2; --line:#432B27; --rule:#DBABAB;
+  --accent:#FF7F6B; --mauve:#C79A97;
+  --focus:#FF7F6B;
+  --go:#86D4AE; --go-bg:#16332A; --stop:#FF9C8E; --stop-bg:#47171F; --mid:#F6E7A1; --mid-bg:#3B3312;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);font-variant-numeric:tabular-nums;accent-color:var(--tape-deep)}
-::selection{background:var(--tape);color:var(--tape-ink)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 var(--body);font-variant-numeric:tabular-nums;accent-color:var(--crimson);caret-color:var(--crimson)}
+::selection{background:var(--rose);color:var(--rose-ink)}
 h1,h2,h3,p{margin:0}
-h1,h2{font-family:var(--display);text-wrap:balance;letter-spacing:-.03em}
-h2{font-size:clamp(1.65rem,5.4vw,2.35rem);font-weight:700;line-height:1.1;max-width:22ch}
+h1,h2{font-family:var(--display);font-optical-sizing:auto;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(1.8rem,5.8vw,2.6rem);font-weight:600;line-height:1.08;max-width:22ch}
 h3{font:700 1.08rem/1.3 var(--body)}
 p,li{text-wrap:pretty}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px;text-decoration-color:var(--mauve)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 strong{font-weight:700}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 .note{color:var(--soft);font-size:.95rem;max-width:66ch}
-main{display:flex;flex-direction:column;gap:92px;padding:40px 20px 80px}
+main{display:flex;flex-direction:column;gap:96px;padding:40px 20px 80px}
 section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:20px}
 section>p{max-width:66ch}
-.ledger p,.day p,.test p,ol.route p,.tapekey div{max-width:62ch}
+.ledger p,.day p,.test p,ol.route p,.ribbonkey div{max-width:62ch}
 .scroll,.tool{max-width:760px}
 
-/* ---------- the opening: one field of tape yellow */
-.hero{background:var(--tape);color:var(--tape-ink);padding:56px 0 0;overflow:hidden}
-.hero .wrap{display:grid;gap:36px}
+/* ---------- the opening: one field of dusty rose, the serif set large */
+.hero{background:var(--rose);color:var(--rose-ink);padding:60px 0 0;overflow:hidden}
+.hero .wrap{display:grid;gap:44px}
 .hero .text{display:grid;gap:22px}
-.hero h1{font-size:clamp(2.55rem,11.2vw,5.3rem);font-weight:800;line-height:.98;letter-spacing:-.04em}
-.hero h1 span{display:block;font-weight:500;letter-spacing:-.03em;margin-top:.22em}
+.hero h1{font-size:clamp(2.7rem,12vw,5.4rem);font-weight:600;line-height:.98;letter-spacing:-.02em}
+.hero h1 em{display:block;font-style:italic;font-weight:500;color:#8C0D2D;margin-top:.18em}
 .hero .lede{font-size:1.14rem;line-height:1.5;max-width:54ch}
-.hero a:focus-visible{outline-color:var(--tape-ink)}
-.chip{justify-self:start;background:var(--tape-ink);color:var(--tape);border-radius:12px;padding:9px 14px;font-weight:600;font-size:.9rem;line-height:1.35}
+.hero a:focus-visible{outline-color:var(--rose-ink)}
+.chip{justify-self:start;background:var(--rose-ink);color:var(--rose-hi);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.9rem;line-height:1.35}
 @media (min-width:900px){
   .hero .wrap{grid-template-columns:1.35fr .65fr;align-items:end;column-gap:44px}
-  .hero h1{font-size:clamp(3.4rem,6.6vw,4.9rem)}
+  .hero h1{font-size:clamp(3.6rem,6.9vw,5.2rem)}
   .hero .text{gap:26px;padding-bottom:64px}
   .hero .phone{justify-self:end}
 }
 
-/* the phone holds the product: an album of a wardrobe, drawn */
-.phone{width:min(292px,76vw);justify-self:center;background:var(--tape-ink);border-radius:38px 38px 0 0;padding:10px 10px 0;box-shadow:0 30px 60px -28px rgba(26,21,0,.55)}
-.screen{background:var(--board);color:#10191C;border-radius:29px 29px 0 0;padding:16px 14px 20px;display:grid;gap:12px}
-.screen .bar{display:flex;justify-content:space-between;align-items:baseline;font:700 .95rem/1.2 var(--display);letter-spacing:-.01em}
-.screen .bar small{font:600 .76rem/1.2 var(--body);color:#4D5D61}
+/* the phone holds the product: an album of a wardrobe, each piece on the rose cloth, drawn */
+.phone{position:relative;width:min(292px,76vw);justify-self:center;background:var(--rose-ink);border-radius:38px 38px 0 0;padding:10px 10px 0;box-shadow:0 30px 60px -28px rgba(58,36,32,.6)}
+.phone .bow{position:absolute;top:-50px;inset-inline-end:-26px;width:100px;transform:rotate(16deg);filter:drop-shadow(0 8px 10px rgba(58,36,32,.28))}
+.screen{background:#FBF5F1;color:#3A2420;border-radius:29px 29px 0 0;padding:16px 14px 20px;display:grid;gap:12px}
+.screen .bar{display:flex;justify-content:space-between;align-items:baseline;font:600 1.12rem/1.2 var(--display)}
+.screen .bar small{font:600 .76rem/1.2 var(--body);color:#6E4A45}
 .album{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.album span{aspect-ratio:1;background:#FFFFFF;border-radius:9px;display:grid;place-items:center;box-shadow:0 1px 0 rgba(16,25,28,.08)}
-.album svg{width:74%;height:74%;stroke:rgba(16,25,28,.3);stroke-width:1.1;stroke-linejoin:round}
+.album span{aspect-ratio:1;background:var(--cloth);border-radius:9px;display:grid;place-items:center;box-shadow:0 1px 0 rgba(58,36,32,.1)}
+.album span.c{background:var(--cloth-2);box-shadow:inset 0 0 0 1px #EAD6D1}
+.album svg{width:74%;height:74%;stroke:rgba(58,36,32,.34);stroke-width:1.1;stroke-linejoin:round}
 .sorted{display:flex;flex-wrap:wrap;gap:6px;font:600 .74rem/1 var(--body)}
-.sorted b{font-weight:600;background:#10191C;color:#F7F6F1;border-radius:999px;padding:6px 10px}
-.sorted i{font-style:normal;border:1px solid #C9CFCB;border-radius:999px;padding:5px 10px;color:#4D5D61}
+.sorted b{font-weight:600;background:#3A2420;color:#FBF5F1;border-radius:999px;padding:6px 10px}
+.sorted i{font-style:normal;border:1px solid #DCC3BE;border-radius:999px;padding:5px 10px;color:#6E4A45}
 @media (prefers-reduced-motion:no-preference){
   .album span{animation:lay .7s var(--ease) backwards;animation-delay:calc(var(--i)*55ms + 250ms)}
   @keyframes lay{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(3px)}}
@@ -106,37 +110,37 @@ section>p{max-width:66ch}
 .toc a{padding:12px 0;text-decoration:none}
 .toc a:hover{text-decoration:underline}
 
-/* ---------- the offer: two hang tags */
-.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:40px 18px;padding-top:18px}
-.hangtag{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:54px 24px 26px;display:flex;flex-direction:column;gap:13px;min-width:0;box-shadow:0 18px 36px -26px rgba(16,25,28,.45)}
-.hangtag::before{content:"";position:absolute;top:18px;inset-inline-start:50%;width:18px;height:18px;margin-inline-start:-9px;border-radius:50%;background:var(--ground);border:2px solid var(--ink)}
-.hangtag::after{content:"";position:absolute;top:-16px;inset-inline-start:50%;width:2px;height:36px;margin-inline-start:-1px;background:var(--ink)}
-.hangtag h3{font:700 1.42rem/1.18 var(--display);letter-spacing:-.02em}
-.hangtag .price{font:800 2.1rem/1 var(--display);letter-spacing:-.03em}
-.hangtag .price small{font:500 .95rem/1.3 var(--body);letter-spacing:0;color:var(--soft);margin-inline-start:8px}
+/* ---------- the offer: two tags, each tied with the one bow */
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:56px 18px;padding-top:34px}
+.hangtag{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:58px 24px 26px;display:flex;flex-direction:column;gap:13px;min-width:0;box-shadow:0 22px 40px -28px rgba(58,36,32,.5)}
+.hangtag .bow{position:absolute;top:-32px;inset-inline-start:50%;width:112px;margin-inline-start:-56px;filter:drop-shadow(0 8px 9px rgba(58,36,32,.22))}
+.hangtag h3{font:600 1.62rem/1.14 var(--display);letter-spacing:-.01em}
+.hangtag .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font:600 2.5rem/1 var(--display);color:var(--accent)}
+.hangtag .price small{white-space:nowrap;font:500 .95rem/1.3 var(--body);color:var(--soft)}
 .hangtag .book{align-self:flex-start;border:1.5px dashed var(--soft);color:var(--soft);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.95rem}
-.hangtag[dir="rtl"]{font-family:var(--arabic);font-size:1.08rem;line-height:1.9}
-.hangtag[dir="rtl"] h3,.hangtag[dir="rtl"] .price{letter-spacing:0;line-height:1.5}
-.hangtag[dir="rtl"] .price small,.hangtag[dir="rtl"] .book{font-family:var(--arabic)}
+.hangtag[dir="rtl"]{font-family:var(--arabic);font-size:1.16rem;line-height:1.9}
+.hangtag[dir="rtl"] h3{font:700 1.7rem/1.5 var(--arabic);letter-spacing:0}
+.hangtag[dir="rtl"] .price{font:700 2.3rem/1.4 var(--arabic)}
+.hangtag[dir="rtl"] .price small,.hangtag[dir="rtl"] .book{font-family:var(--arabic);font-size:1.02rem}
 
-/* ---------- the visit, on a tape drawn to scale: 32 marks of ten minutes */
-.tape{background:var(--tape);color:var(--tape-ink);border-radius:10px;padding:12px 14px 10px;display:grid;gap:6px;box-shadow:0 14px 28px -22px rgba(16,25,28,.5)}
+/* ---------- the visit, on a satin ribbon cut to scale: 32 marks of ten minutes */
+.ribbon{background:linear-gradient(180deg,var(--rose-hi) 0%,var(--rose) 42%,var(--rose-lo) 100%);color:var(--rose-ink);padding:14px 26px 11px;display:grid;gap:6px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%)}
 .marks{display:grid;grid-template-columns:repeat(32,1fr);align-items:end;height:26px}
-.marks i{display:block;height:11px;border-inline-start:1.5px solid var(--tape-ink)}
+.marks i{display:block;height:11px;border-inline-start:1.5px solid var(--rose-ink)}
 .marks i:nth-child(6n+1){height:26px}
-.marks i.her{background:var(--tape-deep);height:26px}
-.marks i:last-child{border-inline-end:1.5px solid var(--tape-ink)}
+.marks i.her{background:var(--crimson);height:26px}
+.marks i:last-child{border-inline-end:1.5px solid var(--rose-ink)}
 .hours{display:grid;grid-template-columns:repeat(32,1fr);font:700 .78rem/1 var(--body)}
 .hours span{grid-column:span 6}
 .hours span:last-child{grid-column:span 2}
-.tapekey{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-.tapekey div{border-top:2px solid var(--ink);padding-top:10px}
-.tapekey b{display:block;font:700 1.15rem/1.2 var(--display);letter-spacing:-.02em;margin-bottom:2px}
+.ribbonkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.ribbonkey div{border-top:1.5px solid var(--rule);padding-top:10px}
+.ribbonkey b{display:block;font:600 1.3rem/1.2 var(--display);margin-bottom:2px}
 
 /* ---------- what was found: a ledger, figure first */
-.ledger{display:grid;border-top:2px solid var(--ink)}
+.ledger{display:grid;border-top:1.5px solid var(--rule)}
 .ledger>div{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:6px 22px;padding:18px 0;border-bottom:1px solid var(--line)}
-.ledger .fig{font:700 1.2rem/1.2 var(--display);letter-spacing:-.02em}
+.ledger .fig{font:600 1.36rem/1.2 var(--display)}
 .ledger p+p{margin-top:6px}
 .ledger .src{color:var(--soft);font-size:.88rem}
 @media (max-width:560px){.ledger>div{grid-template-columns:1fr}}
@@ -149,8 +153,8 @@ th:first-child,td:first-child{padding-inline-start:0}
 th:last-child,td:last-child{padding-inline-end:0}
 th{font:700 .84rem/1.3 var(--body);color:var(--soft)}
 td.r,th.r{text-align:end;white-space:nowrap}
-tr.total td{font:700 1.12rem/1.3 var(--display);border-bottom:0;border-top:2px solid var(--ink)}
-.tool{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+tr.total td{font:600 1.3rem/1.3 var(--display);border-bottom:0;border-top:1.5px solid var(--rule)}
+.tool{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 label{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600;color:var(--soft)}
 label:has(select){grid-column:1 / -1}
@@ -161,17 +165,17 @@ input[aria-invalid="true"]{border-color:var(--stop)}
 .out.neg strong{color:var(--stop)}
 
 /* ---------- thirty days */
-.days{display:grid;border-top:2px solid var(--ink)}
+.days{display:grid;border-top:1.5px solid var(--rule)}
 .day{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:8px 22px;padding:20px 0;border-bottom:1px solid var(--line)}
-.day .when{font:700 1.05rem/1.3 var(--display);letter-spacing:-.02em}
+.day .when{font:600 1.24rem/1.25 var(--display)}
 .day .do{display:grid;gap:12px}
 .q6{margin:0;padding-inline-start:1.3em;color:var(--soft);font-size:.95rem;display:grid;gap:5px}
 @media (max-width:560px){.day{grid-template-columns:1fr}}
 
 /* ---------- seven tests: rows, not boxes */
-.tests{display:grid;border-top:2px solid var(--ink)}
+.tests{display:grid;border-top:1.5px solid var(--rule)}
 .test{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:4px 12px;padding:20px 0;border-bottom:1px solid var(--line)}
-.test .n{font:800 1.7rem/1 var(--display);letter-spacing:-.04em;color:var(--soft)}
+.test .n{font:italic 500 2rem/1 var(--display);color:var(--mauve)}
 .test .body{display:grid;gap:8px}
 .test .when{color:var(--soft);font-size:.9rem;font-weight:600}
 .pills{display:flex;gap:8px;flex-wrap:wrap}
@@ -182,19 +186,29 @@ input[aria-invalid="true"]{border-color:var(--stop)}
 .pill.mid{background:var(--mid-bg);color:var(--mid)}
 
 /* ---------- lists */
-ol.route{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;border-top:2px solid var(--ink)}
+ol.route{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;border-top:1.5px solid var(--rule)}
 ol.route li{counter-increment:r;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
-ol.route li::before{content:counter(r);font:800 1.7rem/1 var(--display);letter-spacing:-.04em;color:var(--soft)}
-.nolist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px;border-top:2px solid var(--ink)}
+ol.route li::before{content:counter(r);font:italic 500 2rem/1 var(--display);color:var(--mauve)}
+.nolist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 32px;border-top:1.5px solid var(--rule)}
 .nolist li{padding:15px 0;border-bottom:1px solid var(--line)}
-.nolist b{display:block;font:700 1.2rem/1.25 var(--display);letter-spacing:-.02em}
+.nolist b{display:block;font:600 1.36rem/1.25 var(--display)}
 .nolist span{color:var(--soft);font-size:.97rem}
+
+/* ---------- the look: her colours as one cut of ribbon, then the voice */
+.swatches{display:grid;grid-template-columns:repeat(7,1fr);border-radius:14px;overflow:hidden;box-shadow:0 16px 28px -24px rgba(58,36,32,.5);max-width:760px}
+.swatches i{display:block;height:72px}
+.swkey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 20px;max-width:760px;font-size:.95rem}
+.swkey b{font-weight:700}
+.swkey span{color:var(--soft)}
+.voice{display:grid;gap:4px;border-top:1.5px solid var(--rule);padding-top:16px;max-width:760px}
+.voice p{font:italic 500 clamp(1.5rem,5vw,2.1rem)/1.2 var(--display);text-wrap:balance}
+.voice p:nth-child(2){color:var(--accent)}
 
 /* ---------- hand it on */
 .brief{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;font:400 .86rem/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
 details summary{cursor:pointer;padding:12px 0;color:var(--soft);font-weight:600}
-button{font:700 1rem var(--body);background:var(--tape);color:var(--tape-ink);border:0;border-radius:999px;padding:13px 24px;min-height:48px;cursor:pointer;align-self:flex-start;box-shadow:0 10px 22px -14px rgba(26,21,0,.7)}
-@media (prefers-reduced-motion:no-preference){button{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}button:hover{transform:translateY(-2px);box-shadow:0 16px 26px -14px rgba(26,21,0,.75)}button:active{transform:none}}
+button{font:700 1rem var(--body);background:var(--crimson);color:var(--on-crimson);border:0;border-radius:999px;padding:13px 24px;min-height:48px;cursor:pointer;align-self:flex-start;box-shadow:0 12px 22px -14px rgba(140,13,45,.8)}
+@media (prefers-reduced-motion:no-preference){button{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}button:hover{transform:translateY(-2px);box-shadow:0 18px 26px -14px rgba(140,13,45,.85)}button:active{transform:none}}
 footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);padding:22px 0 0;display:grid;gap:10px}
 </style>
 </head>
@@ -210,39 +224,51 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
   <symbol id="g-bag" viewBox="0 0 48 48"><path d="M11 20h26l3 22H8Z"/><path d="M18 20c0-12 12-12 12 0" fill="none" stroke-width="2.4"/></symbol>
   <symbol id="g-shoe" viewBox="0 0 48 48"><path d="M5 34c0-6 6-6 10-10l8 6c6 2 20 2 20 8v3H5Z"/></symbol>
   <symbol id="g-scarf" viewBox="0 0 48 48"><path d="M9 11h30v9H23v21h-9V20H9Z"/></symbol>
+  <symbol id="bow" viewBox="0 0 120 84">
+    <path d="M55 46C48 60 38 72 25 81l15-2 4-9c6-6 12-13 16-21Z" fill="#8C0D2D"/>
+    <path d="M65 46c7 14 17 26 30 35l-15-2-4-9c-6-6-12-13-16-21Z" fill="#8C0D2D"/>
+    <path d="M60 38C44 6 6 2 8 32c2 28 34 28 52 10Z" fill="#B3123B"/>
+    <path d="M60 38C76 6 114 2 112 32c-2 28-34 28-52 10Z" fill="#B3123B"/>
+    <path d="M18 25c8-11 22-10 32 2" fill="none" stroke="#F3A4B4" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+    <path d="M102 25c-8-11-22-10-32 2" fill="none" stroke="#F3A4B4" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+    <path d="M22 44c9 7 20 6 29-1M98 44c-9 7-20 6-29-1" fill="none" stroke="#8C0D2D" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+    <rect x="51" y="29" width="18" height="21" rx="7" fill="#8C0D2D"/>
+    <path d="M56 33c3-1.6 5-1.6 8 0" fill="none" stroke="#F3A4B4" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  </symbol>
 </svg>
 
 <header class="hero">
   <div class="wrap">
     <div class="text">
-      <h1>Your whole wardrobe on your phone by tonight.<span>We come to you.</span></h1>
+      <h1>Your whole wardrobe on your phone by tonight.<em>We come to you.</em></h1>
       <p class="lede">That is the promise a client would hear. This page is the plan to test it in Maadi, Cairo: thirty days of counting, to learn whether women in Degla and Sarayat will pay someone to do the part of a digital wardrobe that nobody finishes, the photographing.</p>
-      <p class="chip">Written 22 December 2026. Nothing here has been tested yet.</p>
+      <p class="chip">Written 22 December 2026, restyled the next day. Nothing here has been tested yet.</p>
     </div>
-    <div class="phone" role="img" aria-label="A drawing of a phone showing a wardrobe album: a grid of clothes, one hundred pieces, sorted into tops, bottoms, dresses, coats, shoes and bags">
+    <div class="phone" role="img" aria-label="A drawing of a phone, tied with a crimson satin bow, showing a wardrobe album numbered one of ten: a grid of clothes, each on a dusty rose cloth, one hundred pieces, sorted into tops, bottoms, dresses, coats, shoes and bags">
+      <svg class="bow" viewBox="0 0 120 84" aria-hidden="true"><use href="#bow"/></svg>
       <div class="screen">
-        <div class="bar"><span>My wardrobe</span><small>100 pieces</small></div>
+        <div class="bar"><span>Album No. 1</span><small>100 pieces</small></div>
         <div class="album">
-          <span style="--i:0"><svg fill="#3E5C8A"><use href="#g-shirt"/></svg></span>
-          <span style="--i:1"><svg fill="#F1F1EC"><use href="#g-tee"/></svg></span>
-          <span style="--i:2"><svg fill="#B23A48"><use href="#g-dress"/></svg></span>
-          <span style="--i:3"><svg fill="#C19A6B"><use href="#g-coat"/></svg></span>
-          <span style="--i:4"><svg fill="#1E1E22"><use href="#g-trousers"/></svg></span>
-          <span style="--i:5"><svg fill="#6B7F59"><use href="#g-skirt"/></svg></span>
-          <span style="--i:6"><svg fill="#D98C2B"><use href="#g-scarf"/></svg></span>
-          <span style="--i:7"><svg fill="#7A4E7A"><use href="#g-bag"/></svg></span>
-          <span style="--i:8"><svg fill="#2F6F6A"><use href="#g-dress"/></svg></span>
-          <span style="--i:9"><svg fill="#1E1E22"><use href="#g-coat"/></svg></span>
-          <span style="--i:10"><svg fill="#E8D9C4"><use href="#g-shirt"/></svg></span>
-          <span style="--i:11"><svg fill="#3E5C8A"><use href="#g-trousers"/></svg></span>
-          <span style="--i:12"><svg fill="#C19A6B"><use href="#g-shoe"/></svg></span>
-          <span style="--i:13"><svg fill="#B23A48"><use href="#g-tee"/></svg></span>
-          <span style="--i:14"><svg fill="#F1F1EC"><use href="#g-skirt"/></svg></span>
-          <span style="--i:15"><svg fill="#6B7F59"><use href="#g-coat"/></svg></span>
-          <span style="--i:16"><svg fill="#7A4E7A"><use href="#g-scarf"/></svg></span>
-          <span style="--i:17"><svg fill="#1E1E22"><use href="#g-shoe"/></svg></span>
-          <span style="--i:18"><svg fill="#D98C2B"><use href="#g-dress"/></svg></span>
-          <span style="--i:19"><svg fill="#2F6F6A"><use href="#g-bag"/></svg></span>
+          <span style="--i:0"><svg fill="#6F9BD8"><use href="#g-shirt"/></svg></span>
+          <span style="--i:1"><svg fill="#FBF5F1"><use href="#g-tee"/></svg></span>
+          <span style="--i:2"><svg fill="#B3123B"><use href="#g-dress"/></svg></span>
+          <span style="--i:3"><svg fill="#C8A07A"><use href="#g-coat"/></svg></span>
+          <span style="--i:4"><svg fill="#3A2420"><use href="#g-trousers"/></svg></span>
+          <span style="--i:5"><svg fill="#1F6B4A"><use href="#g-skirt"/></svg></span>
+          <span style="--i:6"><svg fill="#FF7F6B"><use href="#g-scarf"/></svg></span>
+          <span class="c" style="--i:7"><svg fill="#EE347F"><use href="#g-bag"/></svg></span>
+          <span style="--i:8"><svg fill="#BFE3D6"><use href="#g-dress"/></svg></span>
+          <span style="--i:9"><svg fill="#3A2420"><use href="#g-coat"/></svg></span>
+          <span style="--i:10"><svg fill="#F6E7A1"><use href="#g-shirt"/></svg></span>
+          <span style="--i:11"><svg fill="#6F9BD8"><use href="#g-trousers"/></svg></span>
+          <span style="--i:12"><svg fill="#C8A07A"><use href="#g-shoe"/></svg></span>
+          <span class="c" style="--i:13"><svg fill="#DBABAB"><use href="#g-tee"/></svg></span>
+          <span style="--i:14"><svg fill="#FBF5F1"><use href="#g-skirt"/></svg></span>
+          <span style="--i:15"><svg fill="#1F6B4A"><use href="#g-coat"/></svg></span>
+          <span style="--i:16"><svg fill="#C9B6E4"><use href="#g-scarf"/></svg></span>
+          <span style="--i:17"><svg fill="#3A2420"><use href="#g-shoe"/></svg></span>
+          <span class="c" style="--i:18"><svg fill="#EE347F"><use href="#g-dress"/></svg></span>
+          <span style="--i:19"><svg fill="#B3123B"><use href="#g-bag"/></svg></span>
         </div>
         <div class="sorted"><b>All</b><i>Tops</i><i>Bottoms</i><i>Dresses</i><i>Coats</i><i>Shoes</i><i>Bags</i></div>
       </div>
@@ -252,43 +278,47 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
 
 <main class="wrap">
 
-<nav class="toc" aria-label="On this page"><a href="#s-offer">The offer</a><a href="#s-visit">The visit</a><a href="#s-sums">The sums</a><a href="#s-days">Thirty days</a><a href="#s-tests">The tests</a><a href="#s-no">The no list</a><a href="#s-take">Take it with you</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#s-offer">The offer</a><a href="#s-visit">The visit</a><a href="#s-sums">The sums</a><a href="#s-days">Thirty days</a><a href="#s-tests">The tests</a><a href="#s-look">The look</a><a href="#s-no">The no list</a><a href="#s-take">Take it with you</a></nav>
 
 <section aria-labelledby="s-offer">
   <h2 id="s-offer">What a client would see: the whole product on one tag.</h2>
   <div class="tags">
     <div class="hangtag">
+      <svg class="bow" viewBox="0 0 120 84" aria-hidden="true"><use href="#bow"/></svg>
       <h3>Your whole wardrobe on your phone by tonight.</h3>
       <p>We come to your home. In about five hours, up to 100 pieces are steamed, photographed and sorted into an album on your phone. You give us ten minutes at the start and ten at the end.</p>
       <p class="price">EGP 4,000<small>the whole price</small></p>
       <p>EGP 25 a piece after the first hundred. EGP 500 holds your day, returned in full if you change your mind.</p>
       <p><strong>Your pictures stay with you. We keep nothing.</strong></p>
+      <p>Ten homes first. Each album is numbered.</p>
       <span class="book">Book on WhatsApp · sample</span>
     </div>
     <div class="hangtag" dir="rtl" lang="ar">
+      <svg class="bow" viewBox="0 0 120 84" aria-hidden="true"><use href="#bow"/></svg>
       <h3>دولابك كله على موبايلك النهارده.</h3>
       <p>بنيجي لحد البيت. في حوالي خمس ساعات، لحد 100 قطعة بتتكوي بالبخار وتتصور وتترتب في ألبوم على موبايلك. محتاجين منك عشر دقايق في الأول وعشر دقايق في الآخر.</p>
       <p class="price">4,000 جنيه<small>السعر كله</small></p>
       <p>25 جنيه للقطعة بعد أول 100. و500 جنيه عربون بيحجز يومك، وبيرجع كامل لو غيّرتي رأيك.</p>
       <p><strong>صورك بتفضل معاكي. إحنا مش بنحتفظ بحاجة.</strong></p>
+      <p>أول عشر بيوت بس، وكل ألبوم له رقمه.</p>
       <span class="book">احجزي على واتساب · نموذج</span>
     </div>
   </div>
-  <p class="note">The two buttons are samples; nothing is live. The price, the deposit and the rate for each extra piece are choices made from prices found in Cairo, Dubai and the US. The tests below exist to check them.</p>
+  <p class="note">The two buttons are samples; nothing is live. The price, the deposit and the rate for each extra piece are choices made from prices found in Cairo, Dubai and the US. The tests below exist to check them. Ten founding homes is a true limit: no one is hired before ten paid visits.</p>
 </section>
 
 <section aria-labelledby="s-visit">
   <h2 id="s-visit">The visit takes 320 minutes and needs her for 20 of them.</h2>
-  <div class="tape" role="img" aria-label="A measuring tape of 320 minutes with a mark every ten minutes. The first ten and the last ten minutes, shaded darker, are spent with the client; the 300 minutes between are the work">
+  <div class="ribbon" role="img" aria-label="A satin ribbon of 320 minutes with a mark every ten minutes. The first ten and the last ten minutes, in crimson, are spent with the client; the 300 minutes between are the work">
     <div class="marks"><i class="her"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="her"></i></div>
     <div class="hours"><span>0</span><span>1 h</span><span>2 h</span><span>3 h</span><span>4 h</span><span>5 h</span></div>
   </div>
-  <div class="tapekey">
+  <div class="ribbonkey">
     <div><b>10 minutes with her</b>What to include, and the consent signed in Arabic.</div>
-    <div><b>300 minutes of work</b>Steam, a white backdrop, one photograph, sorted. Only garments are in the frame, never a person, a face or a room.</div>
+    <div><b>300 minutes of work</b>Steam, a dusty rose cloth, one lamp, a grey card in the first frame, one photograph, sorted, with nothing cut out or filtered. Only garments are in the frame, never a person, a face or a room.</div>
     <div><b>10 minutes with her</b>She checks every piece is back and sees the album on her own phone.</div>
   </div>
-  <p class="note">The tape is drawn to scale, one mark for every ten minutes; the two darker ends are her twenty. The pace, three minutes a piece, is the one the US service Indyx publishes for its own home visits. Its co founder managed 15 pieces in her first hour doing it herself, and that hour is what a client pays to skip.</p>
+  <p class="note">The ribbon is cut to scale, one mark for every ten minutes; the two crimson ends are her twenty. The pace, three minutes a piece, is the one the US service Indyx publishes for its own home visits. Its co founder managed 15 pieces in her first hour doing it herself, and that hour is what a client pays to skip.</p>
 </section>
 
 <section aria-labelledby="s-found">
@@ -301,6 +331,20 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
     <div><p class="fig">The law</p><div><p>It touches the photographs: pictures inside a home, personal data sent to a service abroad, contracts in Arabic, and 14 days to withdraw from a booking. This page describes and does not judge; a lawyer’s answers come first.</p><p class="src">Study R5, law text read in translation</p></div></div>
     <div><p class="fig">Not found</p><div><p>Whether women expect a woman to do the visit, how many affluent households Maadi has, how large their wardrobes are, and whether anyone will pay.</p><p class="src">Study R2, the gaps</p></div></div>
   </div>
+</section>
+
+<section aria-labelledby="s-taught">
+  <h2 id="s-taught">What a founder’s earlier brand taught this plan.</h2>
+  <p>One of us built and sold a small fashion brand. On 22 December its whole archive was audited and scored, area by area. Six things came across.</p>
+  <div class="ledger">
+    <div><p class="fig">Her taste</p><div><p>Shine, a pink home colour with one loud accent, pairs of friends, playful words in two languages. The audit named it; it is now the look of this page and of the service.</p></div></div>
+    <div><p class="fig">Pictures first</p><div><p>That brand’s weakest score was its product pictures: colour that drifted and rough cut outs. Here the picture is the product. So the visit keeps one light, starts with a grey card and cuts nothing out, and in our own two wardrobes 95 of the first 100 pictures must be true to the garment held beside them.</p></div></div>
+    <div><p class="fig">No waiting</p><div><p>Its orders waited and the news came late. Here a day is offered within seven days of the deposit, there are at most three visits a week, and she hears before any date moves.</p></div></div>
+    <div><p class="fig">Ten, numbered</p><div><p>A small, numbered first run sold for her. Ten founding homes open on 15 January. One large test found that a countdown clock did nothing, so there is none.</p></div></div>
+    <div><p class="fig">Two friends</p><div><p>Her pictures always show two. Two friends may book the same week, at the same price.</p></div></div>
+    <div><p class="fig">Ours only</p><div><p>Every picture, character and pattern we publish is our own, and none shows a garment that does not exist.</p></div></div>
+  </div>
+  <p class="note">This is one brand’s record read by one reviewer: practice, not a tested finding. Its buyers were mostly abroad, so it says nothing about whether a woman in Maadi will pay. The seven counts below still decide.</p>
 </section>
 
 <section aria-labelledby="s-sums">
@@ -319,7 +363,7 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
     </tbody>
   </table>
   </div>
-  <p class="note">The middle wage is a Maadi assistant’s, EGP 55.29 an hour; the freelance rate is what Cairo households pay a carer by the hour, EGP 204.55. A freelance visitor is not an employee, so no insurance share is added there. Not included: paid travel time, the time to build the album, and tax. An assistant at the middle wage costs EGP 13,656 a month with the insurance share, and 13,656 ÷ 2,882 = 4.7 visits. Redrawing waits on the lawyer’s answer; without it, EGP 3,443 is left.</p>
+  <p class="note">The middle wage is a Maadi assistant’s, EGP 55.29 an hour; the freelance rate is what Cairo households pay a carer by the hour, EGP 204.55. A freelance visitor is not an employee, so no insurance share is added there. Not included: paid travel time, the time to build the album, and tax. An assistant at the middle wage costs EGP 13,656 a month with the insurance share, and 13,656 ÷ 2,882 = 4.7 visits. Redrawing waits on the lawyer’s answer and on the picture count; without it, EGP 3,443 is left.</p>
 
   <div class="tool" aria-labelledby="calc-h">
     <h3 id="calc-h">Try your own numbers</h3>
@@ -343,9 +387,9 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
   <div class="days">
     <div class="day"><p class="when">This week, to 31 December</p><div class="do"><p><strong>Ask an Egyptian lawyer these six questions.</strong> Until they are answered, only your own home is photographed.</p>
       <ol class="q6"><li>Is a picture of a garment, tied to a client, personal data?</li><li>Does sending it to a service abroad need the permit the law describes?</li><li>What written consent covers photographing inside a home, and who signs it?</li><li>Do we need a licence from the data protection centre from the first day?</li><li>When does a garment picture count as sensitive: a child’s clothes, prayer clothes?</li><li>May a client’s album be shown as a sample, with no name?</li></ol>
-      <p><strong>Buy the kit and catalogue your own two wardrobes, timed.</strong> These pictures, and only these, are the samples you show.</p><p><strong>Write down the seven tests below, with their counts, and date them</strong> before any result.</p></div></div>
+      <p><strong>Buy the kit, with a grey card and two cloths, and catalogue your own two wardrobes, timed.</strong> Hold each of the first 100 pieces beside its picture and count the true ones. These pictures, and only these, are the samples you show.</p><p><strong>Write down the seven tests below, with their counts, and date them</strong> before any result.</p></div></div>
     <div class="day"><p class="when">1 to 14 January</p><div class="do"><p><strong>Twelve conversations about the last real time.</strong> First question: who would you let do this in your home?</p><p><strong>Ten strangers read the offer above.</strong></p></div></div>
-    <div class="day"><p class="when">15 to 31 January</p><div class="do"><p><strong>The offer goes by hand,</strong> one person at a time, to everyone you know in Degla and Sarayat who fits. One of you is at every visit.</p><p><strong>Each client is asked for one introduction,</strong> after her visit and never at first contact.</p></div></div>
+    <div class="day"><p class="when">15 to 31 January</p><div class="do"><p><strong>The ten founding homes open on 15 January.</strong> The offer goes by hand, one person at a time, to everyone you know in Degla and Sarayat who fits. One of you is at every visit, three visits a week at most.</p><p><strong>Each client is asked for one introduction,</strong> after her visit and never at first contact.</p></div></div>
     <div class="day"><p class="when">Before Ramaḍān</p><div class="do"><p><strong>Decide with the counts:</strong> go on, change one thing, or stop.</p></div></div>
   </div>
 </section>
@@ -357,7 +401,7 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
     <div class="test"><span class="n">2</span><div class="body"><h3>Ten strangers read the offer</h3><p class="when">1 to 14 January</p><p>Five seconds, then in full.</p><div class="pills"><span class="pill go">Go: <b>7 of 10</b> say back what it is and who it is for</span><span class="pill stop">Stop: <b>0 of 10</b></span><span class="pill mid">1 to 6: rewrite, 10 fresh</span></div></div></div>
     <div class="test"><span class="n">3</span><div class="body"><h3>The offer by hand</h3><p class="when">15 to 31 January</p><p>About 100 named people, one link each, two weeks.</p><div class="pills"><span class="pill go">Go: <b>10 or more</b> name a next step</span><span class="pill stop">Stop: under <b>5</b></span><span class="pill mid">5 to 9: change one thing</span></div></div></div>
     <div class="test"><span class="n">4</span><div class="body"><h3>Strangers pay a deposit</h3><p class="when">After test 3 passes</p><p>300 women who fit (they live nearby and have the kind of wardrobe this is for) see the real page through one route.</p><div class="pills"><span class="pill go">Go: <b>12 of 300</b></span><span class="pill stop">Stop: <b>0 of 300</b></span><span class="pill mid">1 to 11: change one thing</span></div></div></div>
-    <div class="test"><span class="n">5</span><div class="body"><h3>Five timed visits</h3><p class="when">This week for your own two; 15 to 31 January for three clients</p><p>Does the album satisfy, and does a hundred fit one day?</p><div class="pills"><span class="pill go">Go: <b>4 of 5</b> accept with no rework, at <b>4.6 minutes</b> a piece or less</span><span class="pill mid">If not, fix and repeat</span></div></div></div>
+    <div class="test"><span class="n">5</span><div class="body"><h3>Five timed visits</h3><p class="when">This week for your own two; 15 to 31 January for three clients</p><p>Does the album satisfy, is each picture true, and does a hundred fit one day?</p><div class="pills"><span class="pill go">Go: <b>4 of 5</b> accept with no rework, at <b>4.6 minutes</b> a piece or less, and <b>95 of 100</b> of your own pictures are true to the garment</span><span class="pill mid">If not, fix and repeat</span></div></div></div>
     <div class="test"><span class="n">6</span><div class="body"><h3>Do they come back?</h3><p class="when">Five weeks after each visit</p><p>The first 40 clients.</p><div class="pills"><span class="pill go">Go: <b>8 of 40</b> open the album in week 5; <b>3 of the first 10</b> buy a second paid thing in 60 days</span><span class="pill stop">Stop: <b>0 of 40</b></span><span class="pill mid">1 to 7: ask why, change one thing</span></div></div></div>
     <div class="test"><span class="n">7</span><div class="body"><h3>Partners</h3><p class="when">After test 3 passes</p><p>Ten written proposals to businesses already serving these wardrobes.</p><div class="pills"><span class="pill go">Go: <b>2 of 10</b> agree in writing within 45 days</span><span class="pill stop">Stop: <b>0 of 10</b></span><span class="pill mid">1 of 10: change one thing</span></div></div></div>
   </div>
@@ -376,11 +420,33 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
 <section aria-labelledby="s-route">
   <h2 id="s-route">How clients are found, in order.</h2>
   <ol class="route">
-    <li><p><strong>People you know, then one introduction from each client.</strong> In one trial a personal invitation converted about 10 percent a message; an automatic notice about 0.1 percent.</p></li>
+    <li><p><strong>People you know in Maadi, then one introduction from each client.</strong> Two friends may book the same week. In one trial a personal invitation converted about 10 percent a message; an automatic notice about 0.1 percent.</p></li>
     <li><p><strong>Where Maadi’s women already gather:</strong> the Thursday market on Road 250, the school parents’ bazaar in Degla, a mothers’ group where an admin says yes. Fees and rules were not found, so ask.</p></li>
     <li><p><strong>One Instagram page of real albums,</strong> answered on WhatsApp. Judge it by bookings, not views.</p></li>
   </ol>
   <p class="note">Only message people who wrote first or agreed to hear from you. The data protection law bars marketing messages without prior consent.</p>
+</section>
+
+<section aria-labelledby="s-look">
+  <h2 id="s-look">The look and the voice: glamour first, with one bow.</h2>
+  <p>Seven colours, two typefaces and one for Arabic, one ornament. They are fixed before anything is shown to a client, so that every tag, receipt and album looks like one hand made it.</p>
+  <div class="swatches" role="img" aria-label="Seven colours in a row: dusty rose, cream, espresso, crimson, mauve, palm green and butter yellow">
+    <i style="background:#DBABAB"></i><i style="background:#FBF5F1"></i><i style="background:#3A2420"></i><i style="background:#B3123B"></i><i style="background:#A47472"></i><i style="background:#1F6B4A"></i><i style="background:#F6E7A1"></i>
+  </div>
+  <ul class="swkey">
+    <li><b>Dusty rose</b> <span>home, and the cloth under every piece</span></li>
+    <li><b>Cream</b> <span>the page, and the second cloth</span></li>
+    <li><b>Espresso</b> <span>all text, in place of black</span></li>
+    <li><b>Crimson</b> <span>the one loud colour</span></li>
+    <li><b>Mauve</b> <span>rules and quiet marks</span></li>
+    <li><b>Palm and butter</b> <span>a go line and a wait line</span></li>
+  </ul>
+  <div class="voice">
+    <p>A hundred pieces. One album. Tonight.</p>
+    <p>You make the tea. We do the hangers.</p>
+    <p>Everything you own, in your hand.</p>
+  </div>
+  <p class="note">The three lines are drafts for the founders to settle, and the Arabic is theirs to write. All of this is a founder’s taste, chosen and not tested: the second and third counts above show whether it draws the woman it is for.</p>
 </section>
 
 <section aria-labelledby="s-no">
@@ -389,13 +455,13 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
     <li><b>No app</b><span>An album on her phone is the product until clients come back.</span></li>
     <li><b>No stylist yet</b><span>Ten outfits for EGP 2,000 is the second purchase, after day one.</span></li>
     <li><b>No advertising</b><span>Nor creators, bridal fairs or clubs, until one route converts.</span></li>
-    <li><b>No discounts or countdowns</b><span>One visit a day is a real limit and may be said.</span></li>
+    <li><b>No discounts, no countdown clock</b><span>One visit a day and ten founding homes are real limits and may be said.</span></li>
     <li><b>No second district</b><span>Maadi has to work first.</span></li>
     <li><b>No client details in GitHub</b><span>It holds counts only: never a name, an address, a phone or a picture.</span></li>
-    <li><b>No people in the frame</b><span>Only garments on a backdrop, never a face or a room.</span></li>
+    <li><b>No people in the frame</b><span>Only garments on the cloth, never a face or a room.</span></li>
     <li><b>No picture sent abroad</b><span>Not to any service, until the lawyer has answered.</span></li>
     <li><b>No hire</b><span>The first ten paid visits come before the first assistant.</span></li>
-    <li><b>No name or logo yet</b><span>The first ten clients will describe it in their own words.</span></li>
+    <li><b>No name or logo yet</b><span>The look is set; the name waits for the first ten clients’ words and a trade mark check.</span></li>
   </ul>
 </section>
 
@@ -405,9 +471,9 @@ footer{color:var(--soft);font-size:.92rem;border-top:1px solid var(--line);paddi
   <button type="button" id="copy">Copy the brief</button>
   <details><summary>Read the brief first</summary><div class="brief" id="brief">You are helping me test a small service business. Read this brief, then tell me what to do this week, in at most three steps.
 
-THE IDEA: a closet concierge. A trusted person comes to a client’s home, steams and photographs every garment (garments only: no person, face or room), and leaves a sorted album on the client’s own phone. The first plan was written for Maadi, Cairo, on 22 December 2026. Nothing has been tested.
+THE IDEA: a closet concierge. A trusted person comes to a client’s home, steams and photographs every garment (garments only: no person, face or room), and leaves a sorted album on the client’s own phone. The first plan was written for Maadi, Cairo, on 22 December 2026 and changed the next day after an audit of a founder’s earlier fashion brand. Nothing has been tested.
 
-THE OFFER, ON ONE SCREEN: “Your whole wardrobe on your phone by tonight. We come to you.” Up to 100 pieces in about five hours (3 minutes a piece, plus 10 minutes with the client at each end). EGP 4,000, the whole price; EGP 25 a piece after 100; EGP 500 refundable deposit. “Your pictures stay with you. We keep nothing.”
+THE OFFER, ON ONE SCREEN: “Your whole wardrobe on your phone by tonight. We come to you.” Up to 100 pieces in about five hours (3 minutes a piece, plus 10 minutes with the client at each end). EGP 4,000, the whole price; EGP 25 a piece after 100; EGP 500 refundable deposit. “Your pictures stay with you. We keep nothing.” Ten founding homes first, each album numbered: a true limit, since no one is hired before ten paid visits.
 
 THE SUMS (Maadi, 100 pieces): labour 5.333 hours at EGP 55.29 = 294.9; the employer’s social insurance at 18.75 percent = 55.3; taxi 70.0; redrawing by an image model (it turns each photo into a clean flat picture) 561.3 for three attempts a piece; kit 136.7. Left: 2,881.8. The price is a choice made from found anchors (a local styling session at 4,000 to 4,500; a Cairo bundle with wardrobe photos at 7,500; Dubai about 13,217; the US about 16,027).
 
@@ -416,20 +482,24 @@ THE TESTS, lines written first (adjusted Wald interval, p = (x + 2) / (n + 4); r
 2. Ten strangers read the one screen: go at 7 of 10 saying back what it is; stop at 0.
 3. The offer by hand to about 100 named people: go at 10; stop under 5.
 4. 300 strangers see the real page: go at 12 deposits; stop at 0.
-5. Five timed visits: go at 4 of 5 accepting the album, at 4.6 minutes a piece or less.
+5. Five timed visits: go at 4 of 5 accepting the album, at 4.6 minutes a piece or less; and in my own wardrobe, 95 of the first 100 pictures true to the garment held beside them (under 80: change the light or the cloth first).
 6. Return: go at 8 of the first 40 opening the album in week 5, and 3 of the first 10 buying a second thing in 60 days.
 7. Ten written proposals to partners: go at 2 of 10 within 45 days; stop at 0.
 
 THE RULES: counts, not opinions. Stated interest is not demand; only an action that costs something counts. Every number needs a source I can open; mark what is found, derived, chosen or unknown. No client’s name, address, phone or picture is ever stored or sent to an outside service. No pressure: no invented scarcity, countdowns or rewarded reviews. Message only people who wrote first or agreed. Give no ruling on law or tax: describe, and list questions for a lawyer and an accountant (first: is a picture of a garment tied to a client personal data, and may it be sent to a service abroad?).
 
-THE NO LIST: no app, no stylist yet, no advertising or creators until one route converts, no discounts, no second district, no hire before ten paid visits.
+THE PICTURES AND THE PROMISE: one lamp, a grey card in the first frame with the phone locked on it, each piece flat on a plain cloth (dusty rose, or cream when a piece disappears on rose), nothing cut out, filtered or redrawn. A day is offered within seven days of the deposit, at most three visits a week, and she hears before any date moves. Every visit’s real costs are written down the same evening.
+
+THE LOOK: a founder’s own taste, chosen and untested: dusty rose #DBABAB as home, cream #FBF5F1, espresso #3A2420 for text, crimson #B3123B as the one loud colour; Bodoni Moda, DM Sans, Amiri for Arabic; one drawn satin bow; glamour first with one cute detail; warm, short, playful, exact words. If I am someone else, ask me for my own taste before using this one.
+
+THE NO LIST: no app, no stylist yet, no advertising or creators until one route converts, no discounts, no countdown clock, no borrowed pictures, characters or patterns, no second district, no hire before ten paid visits.
 
 IF I AM IN ANOTHER CITY: keep the method and replace the numbers. Research, from sources you can open, the local wage for the visitor, travel cost, what nearby services charge, who already does this, where the buyers gather, and the rules on photographing in homes and on personal data. Then rebuild the offer, the sums and the floor for test 4.</div></details>
 </section>
 
 <footer>
   <p>Sources: six studies of Cairo made on 22 December 2026 from written sources in Arabic and English (R1 rivals, R2 buyers, R3 costs, R4 routes, R5 rules, R6 Indyx and look alike services), and a general marketing study of 45 categories. Every number is marked found, derived, chosen or unknown.</p>
-  <p>The pictures of clothes on this page are drawings. No one was contacted and nothing was bought to make this plan. It describes laws and gives no legal or tax advice.</p>
+  <p>The look was set on 23 December 2026 from an audit of a founder’s earlier fashion brand. The pictures of clothes on this page are drawings. No one was contacted and nothing was bought to make this plan. It describes laws and gives no legal or tax advice.</p>
 </footer>
 </main>
 
