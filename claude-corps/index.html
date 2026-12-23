@@ -21,7 +21,6 @@ a{color:var(--accent);text-decoration:none;font-weight:600}
 a:hover{text-decoration:underline}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
 header{padding:44px 4px 22px}
-.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
 h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;text-wrap:balance}
 .lede{font-size:19px;color:var(--soft);margin:0}
 .greet{display:none;background:var(--card);border-radius:var(--r);padding:16px 18px;margin:20px 0 0;border:1px solid var(--line)}
@@ -46,7 +45,7 @@ details[open] .chev{transform:rotate(225deg)}
 .done .num{background:var(--accent);color:#fff}
 .body{padding:0 18px 20px}
 .body p{margin:0 0 12px}
-.body h3{font-size:16px;margin:20px 0 8px}
+.body h2.sub{font-size:16px;margin:20px 0 8px}
 ul.plain{margin:0 0 12px;padding-left:20px}
 ul.plain li{margin:0 0 6px}
 .check{list-style:none;margin:6px 0 14px;padding:0}
@@ -99,7 +98,6 @@ footer{color:var(--soft);font-size:14px;padding:22px 4px 0}
 <div class="wrap">
 
 <header>
-  <p class="eyebrow">A guide in eight parts</p>
   <h1>Claude Corps, from A to Z</h1>
   <p class="lede">How to get into a paid year putting AI to work for a nonprofit. Tick each step as you go; your ticks stay on this device.</p>
   <div class="greet" id="greet"></div>
@@ -159,13 +157,13 @@ footer{color:var(--soft);font-size:14px;padding:22px 4px 0}
 <summary><span class="num">3</span><span class="st"><b>Free courses first</b><small>Two required, six that make you stronger</small></span><span class="chev"></span></summary>
 <div class="body">
   <p>All courses are free at Claude Academy. Sign in with the same personal email you will use for the application.</p>
-  <h3>Required for the application</h3>
+  <h2 class="sub">Required for the application</h2>
   <ul class="check" data-sec="s3">
     <li><label><input type="checkbox" data-k="c1"><span class="t">Claude 101<small><a href="https://academy.claude.com/courses/claude-101" target="_blank" rel="noopener">Open the course</a></small></span></label></li>
     <li><label><input type="checkbox" data-k="c2"><span class="t">AI Fluency: Framework and foundations<small><a href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank" rel="noopener">Open the course</a></small></span></label></li>
   </ul>
   <p class="note">Together these take about six and a half hours. You upload both completion certificates with your application, so finish them before you apply.</p>
-  <h3>Recommended next</h3>
+  <h2 class="sub">Recommended next</h2>
   <ul class="check" data-sec="s3">
     <li><label><input type="checkbox" data-k="c3"><span class="t">AI Fluency for nonprofits<small>Closest to the actual job. <a href="https://academy.claude.com/courses/ai-fluency-for-nonprofits" target="_blank" rel="noopener">Open</a></small></span></label></li>
     <li><label><input type="checkbox" data-k="c4"><span class="t">Introduction to evals<small>How to check whether AI output can be trusted. <a href="https://academy.claude.com/courses/introduction-to-evals" target="_blank" rel="noopener">Open</a></small></span></label></li>
@@ -174,7 +172,7 @@ footer{color:var(--soft);font-size:14px;padding:22px 4px 0}
     <li><label><input type="checkbox" data-k="c7"><span class="t">Introduction to Model Context Protocol<small>How Claude connects to other tools. <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol" target="_blank" rel="noopener">Open</a></small></span></label></li>
     <li><label><input type="checkbox" data-k="c8"><span class="t">AI capabilities and limitations<small>Knowing where AI helps and where it fails. <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank" rel="noopener">Open</a></small></span></label></li>
   </ul>
-  <h3>Two habits that help</h3>
+  <h2 class="sub">Two habits that help</h2>
   <ul class="plain">
     <li>Academy gives at most three completion badges a day. Plan for it; a fourth quiz waits until tomorrow.</li>
     <li>When a badge arrives, check your full name is on it (use Edit name if needed), then press “Add to LinkedIn”.</li>
@@ -187,12 +185,12 @@ footer{color:var(--soft);font-size:14px;padding:22px 4px 0}
 <summary><span class="num">4</span><span class="st"><b>The application</b><small>What it asks and how to write it</small></span><span class="chev"></span></summary>
 <div class="body">
   <p>The form is short: a few questions about you, your two course certificates, two short written answers, and optional demographic questions.</p>
-  <h3>The two short answers</h3>
+  <h2 class="sub">The two short answers</h2>
   <p>The official page describes them as one about a time you made an impact in your community, and one about a time you learned from a mistake or setback. When Abdulahi applied in November 2026, the form worded them like this:</p>
   <p class="quote">“Tell us about something you did for a community you belong to that nobody asked you to do. What was the problem, what did you actually do, and what did it cost you to keep going?”</p>
   <p class="quote">“Tell us about a specific time you used AI to get something real done for yourself or someone else. What worked, what didn’t, and where did you decide a person needed to stay involved?”</p>
   <p>Wording can change, so answer what your form actually says.</p>
-  <h3>How to write them well</h3>
+  <h2 class="sub">How to write them well</h2>
   <ul class="plain">
     <li><b>One real story each.</b> Small and true beats big and vague.</li>
     <li><b>Name who it helped.</b> A neighbour, a masjid, a club, a small business, a class.</li>
@@ -237,7 +235,7 @@ footer{color:var(--soft);font-size:14px;padding:22px 4px 0}
 <summary><span class="num">6</span><span class="st"><b>Build one real thing people use</b><small>The strongest evidence you can bring</small></span><span class="chev"></span></summary>
 <div class="body">
   <p>CodePath says strong applicants have built something other people used: a website, app, automation, dashboard or AI project. It does not need to be big or from a job. Pick one idea, build it with Claude, and get a few real people using it.</p>
-  <h3>Ideas for a nonprofit or community</h3>
+  <h2 class="sub">Ideas for a nonprofit or community</h2>
   <ul class="plain">
     <li>A sign up and reminder sheet for a food drive or masjid volunteers.</li>
     <li>A one page site for a local group with events, hours and a contact form.</li>
@@ -268,7 +266,7 @@ footer{color:var(--soft);font-size:14px;padding:22px 4px 0}
     <li class="now"><b>Now.</b> At the live screen stage, waiting to hear. No decision yet.</li>
   </ol>
   <p>Five courses completed: Claude 101, AI Fluency: Framework and foundations, AI Fluency for nonprofits, Claude Code 101, and Introduction to evals.</p>
-  <h3>What seemed to help</h3>
+  <h2 class="sub">What seemed to help</h2>
   <ul class="plain">
     <li>Real things built with Claude that real people used, and changed because of what those people said.</li>
     <li>Honest numbers, even small ones, instead of hopeful ones.</li>
