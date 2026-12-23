@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A space exactly the size of Sami</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="The road from a finished picture book to a child’s shelf. A launch plan for Farah, built from what was read this week.">
+<meta property="og:title" content="Sami the Sushi: a space exactly the size of Sami">
+<meta property="og:description" content="The road from a finished book to a child’s shelf, one door at a time. For Farah.">
+<meta property="og:site_name" content="Sami the Sushi">
+<meta property="og:url" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/sami/">
+<meta property="og:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/sami/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sami the sushi roll hops into a space his friends have left for him, before a blue door.">
+<meta name="twitter:image" content="https://abdulahigesey0412-pixel.github.io/microlab-quest/sami/card.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF8F74">
+<script>(function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,q=location.search,f=false;try{if(/[?&]motion=full/.test(q))localStorage.setItem("sami_motion","full");if(/[?&]motion=calm/.test(q))localStorage.removeItem("sami_motion");f=localStorage.getItem("sami_motion")==="full"}catch(e){f=/[?&]motion=full/.test(q)}var h=document.documentElement;if(r)h.className+=" asks-calm";if(r&&!f)h.className+=" calm"})();</script>
+<link rel="apple-touch-icon" href="icon180.png">
+<link rel="icon" href="icon180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&display=swap">
+<style>:root{
+  --wall:#FFA380; --wall-deep:#F4835F; --wall-soft:#FFD9C7;
+  --rice:#FFF5EA; --paper:#FFFBF5; --card:#FFFFFF;
+  --ink:#43200F; --ink-2:#7A4A36; --line:#EBCDB9;
+  --door:#2B5FA6; --door-deep:#1E4680; --door-soft:#DCE8F7;
+  --lantern:#F6AD2F; --lantern-soft:#FFF0CC;
+  --rug:#B8352A; --rug-2:#E9743A; --petal:#D8457C;
+  --leaf:#3F6B3A; --leaf-soft:#E2EFD9; --stone:#E08657;
+  --go:#2F6B3F; --stop:#A8291F; --between:#8A5A00;
+  --shadow:0 1px 2px rgba(67,32,15,.08),0 10px 28px -12px rgba(67,32,15,.28);
+  --r:18px; --r-s:11px; --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Fredoka","Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Andika","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --wall:#C96F52; --wall-deep:#A9553C; --wall-soft:#4A2F28;
+  --rice:#1B2A30; --paper:#16242A; --card:#213238;
+  --ink:#FFEFE0; --ink-2:#E3BFA8; --line:#3A4D53;
+  --door:#8DB6EE; --door-deep:#5E8FD0; --door-soft:#22384F;
+  --lantern:#F6B94A; --lantern-soft:#3A3220;
+  --rug:#E0705F; --rug-2:#E9843A; --petal:#F27AA6;
+  --leaf:#9CCB8F; --leaf-soft:#24382A; --stone:#8E5238;
+  --go:#8FD29B; --stop:#FF9A8C; --between:#F0C060;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.6);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --wall:#C96F52; --wall-deep:#A9553C; --wall-soft:#4A2F28;
+  --rice:#1B2A30; --paper:#16242A; --card:#213238;
+  --ink:#FFEFE0; --ink-2:#E3BFA8; --line:#3A4D53;
+  --door:#8DB6EE; --door-deep:#5E8FD0; --door-soft:#22384F;
+  --lantern:#F6B94A; --lantern-soft:#3A3220;
+  --rug:#E0705F; --rug-2:#E9843A; --petal:#F27AA6;
+  --leaf:#9CCB8F; --leaf-soft:#24382A; --stone:#8E5238;
+  --go:#8FD29B; --stop:#FF9A8C; --between:#F0C060;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.6);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.62 var(--body);overflow-x:hidden}
+::selection{background:var(--lantern);color:#43200F}
+:focus-visible{outline:3px solid var(--door);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.012em}
+h2{font-size:clamp(1.85rem,6.2vw,3rem)}
+h3{font-size:1.22rem;line-height:1.2}
+p{margin:0}
+a{color:var(--door);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.narrow{max-width:66ch}
+section{padding-top:clamp(56px,9vw,104px);padding-bottom:clamp(56px,9vw,104px)}
+.lede{font-size:1.14rem;color:var(--ink-2);margin-top:14px;max-width:62ch}
+.num{font-variant-numeric:tabular-nums}
+
+/* grade chips */
+.g{display:inline-block;font:600 .74rem/1 var(--display);padding:4px 8px;border-radius:99px;border:1.5px solid currentColor;vertical-align:.08em;white-space:nowrap}
+.g i{width:14px;height:14px;border-radius:50%;background:currentColor;display:inline-grid;place-items:center;font-style:normal}
+.g i b{color:var(--card);font-size:.62rem;font-weight:700}
+.g.A{color:var(--go)} .g.B{color:var(--door)} .g.C{color:var(--between)} .g.D,.g.E{color:var(--ink-2)}
+
+/* ---------- hero: the street ---------- */
+.hero{position:relative;padding:0;background:linear-gradient(180deg,#FF8F74 0%,var(--wall) 46%,#FFB290 100%);color:#43200F;overflow:hidden;isolation:isolate}
+:root[data-theme="dark"] .hero{background:linear-gradient(180deg,#27404A 0%,#3C4F52 40%,#B8674C 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:linear-gradient(180deg,#27404A 0%,#3C4F52 40%,#B8674C 100%)}}
+.hero-in{position:relative;padding-top:clamp(28px,6vw,56px);display:flex;flex-direction:column}
+@media(min-width:900px){.hero-in{min-height:min(96svh,800px)}}
+.hero .for{font:500 .95rem/1.3 var(--display);letter-spacing:.02em;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#5B2A18}
+.hero .for span b{display:block;font-weight:600;font-size:1.05rem}
+.hero h1{font-size:clamp(2.7rem,11.6vw,5.1rem);margin-top:clamp(22px,5vw,44px);color:#4A2010;max-width:11ch;letter-spacing:-.022em;line-height:.98}
+.hero h1 em{font-style:normal;color:#173A70}
+.hero .sub{margin-top:18px;font-size:clamp(1.06rem,3.6vw,1.3rem);max-width:30ch;color:#5B2A18;line-height:1.45}
+.themebtn{border:0;background:rgba(255,245,234,.5);border-radius:99px;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.themebtn svg{width:20px;height:20px}
+.lanterns{position:absolute;top:0;right:max(26px,calc(50% - 440px));display:flex;gap:22px;z-index:-1}
+.lan{transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite alternate}
+.lan:nth-child(2){animation-duration:6.7s;animation-delay:-2s;margin-top:-14px}
+@keyframes sway{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
+.lan .glow{animation:glow 3.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.72}to{opacity:1}}
+
+.street{position:relative;margin-top:auto;padding-top:26px;height:clamp(290px,80vw,350px)}
+.street .door{position:absolute;right:max(2%,calc(50% - 470px));bottom:calc(31% - 4px);width:clamp(104px,27vw,190px)}
+.street .step{position:absolute;left:4%;right:4%;bottom:19%;height:13%;background:linear-gradient(180deg,#F2A27A,#D9774C);border-radius:10px 10px 4px 4px;box-shadow:0 10px 0 -2px rgba(120,45,25,.28)}
+.street .rug{position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);bottom:0;height:20%;border-top:5px solid #7E1F1A;background:
+  linear-gradient(135deg,#B8352A 25%,transparent 25%) -13px 0/26px 26px,
+  linear-gradient(225deg,#B8352A 25%,transparent 25%) -13px 0/26px 26px,
+  linear-gradient(315deg,#B8352A 25%,transparent 25%) 0 0/26px 26px,
+  linear-gradient(45deg,#B8352A 25%,#E9843A 25%) 0 0/26px 26px}
+.line{position:absolute;left:0;right:0;bottom:calc(31% - 6px);height:min(44%,23.2vw);pointer-events:none}
+.roll{position:absolute;bottom:0;height:100%;transform-origin:50% 100%;will-change:transform}
+.roll img{height:100%;width:auto;display:block;filter:drop-shadow(0 7px 5px rgba(100,35,15,.28))}
+.roll .b{display:block;height:100%;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite alternate}
+.roll:nth-child(2n) .b{animation-duration:4.1s;animation-delay:-1.3s}
+@keyframes breathe{from{transform:scaleY(1)}to{transform:scaleY(1.022) scaleX(.992)}}
+.gapmark{position:absolute;bottom:-10px;height:0;border-bottom:5px dashed #FFF5EA;opacity:0;transition:opacity .5s var(--ease)}
+.again{visibility:hidden;margin-top:22px;align-self:flex-start;border:0;background:#FFF5EA;color:#4A2010;font:600 .92rem var(--display);padding:10px 16px 10px 13px;border-radius:99px;display:inline-flex;gap:8px;align-items:center;min-height:44px;box-shadow:0 6px 16px -8px rgba(100,35,15,.6);opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.again.on{visibility:visible;opacity:1;transform:none}
+.again svg{width:17px;height:17px}
+.petal{position:absolute;top:-20px;width:11px;height:13px;background:var(--petal);border-radius:80% 10% 80% 10%;opacity:.85;animation:fall linear infinite;z-index:-1}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(520deg)}}
+
+:root[data-theme="dark"] .hero h1{color:#FFEFE0}
+:root[data-theme="dark"] .hero h1 em{color:#F6B94A;text-shadow:none}
+:root[data-theme="dark"] .hero .sub,:root[data-theme="dark"] .hero .for{color:#F3D9C6}
+:root[data-theme="dark"] .themebtn{background:rgba(255,239,224,.85)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .hero h1{color:#FFEFE0}
+:root:not([data-theme="light"]) .hero h1 em{color:#F6B94A;text-shadow:none}
+:root:not([data-theme="light"]) .hero .sub,:root:not([data-theme="light"]) .hero .for{color:#F3D9C6}
+:root:not([data-theme="light"]) .themebtn{background:rgba(255,239,224,.85)}}
+
+/* ---------- the book band ---------- */
+.book{background:var(--rice)}
+.book .grid{display:grid;gap:clamp(28px,6vw,64px);align-items:center}
+@media(min-width:820px){.book .grid{grid-template-columns:minmax(0,340px) 1fr}}
+.cover3d{perspective:1100px;justify-self:center;width:min(62vw,320px)}
+.cover3d .bk{position:relative;transform:rotateY(-13deg) rotateX(2deg);transform-style:preserve-3d;transition:transform .9s var(--ease);border-radius:3px 9px 9px 3px;box-shadow:18px 22px 36px -18px rgba(67,32,15,.6)}
+.cover3d:hover .bk,.cover3d.flat .bk{transform:rotateY(-4deg)}
+.cover3d img{display:block;width:100%;height:auto;border-radius:3px 9px 9px 3px}
+.cover3d .bk::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.18) 60%,transparent);border-radius:3px 0 0 3px}
+.sentence{font:500 clamp(1.5rem,5vw,2.3rem)/1.3 var(--display);letter-spacing:-.012em;text-wrap:balance}
+.facts{margin-top:22px;display:grid;gap:10px;padding:0;list-style:none}
+.facts li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;align-items:baseline;padding-top:10px;padding-bottom:10px;border-top:1.5px solid var(--line)}
+.facts b{font:600 1.24rem var(--display);min-width:5.2ch}
+.facts span{color:var(--ink-2)}
+
+/* ---------- the road ---------- */
+.road{position:relative;background:var(--paper)}
+.road-list{position:relative;margin-top:clamp(30px,6vw,56px);padding:0;list-style:none;display:grid;gap:18px}
+.road-list::before{content:"";position:absolute;left:28px;top:20px;bottom:20px;border-left:3px dashed var(--line)}
+.walker{position:absolute;left:5px;top:0;width:48px;z-index:4;pointer-events:none;transition:transform .28s ease-out}
+.walker .sami{filter:drop-shadow(0 5px 4px rgba(67,32,15,.3));transform-origin:50% 100%}
+.walker.hop .sami{animation:hop .62s var(--ease)}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}18%{transform:translateY(2px) scale(1.07,.9)}50%{transform:translateY(-22px) scale(.95,1.07)}82%{transform:translateY(0) scale(1.08,.9)}100%{transform:none}}
+.stop{position:relative;padding-left:68px}
+@media(min-width:760px){.stop{padding-left:96px}.road-list::before{left:42px}.walker{left:12px;width:62px}.stop .pin{left:32px}}
+.stop>button{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 16px 16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;box-shadow:var(--shadow);transition:border-color .3s,transform .4s var(--ease)}
+.stop>button:hover{transform:translateY(-2px);border-color:var(--door)}
+.stop .when{font:600 .8rem var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--door);grid-column:1}
+.stop h3{grid-column:1;font-size:1.34rem}
+.stop .beat{grid-column:1;color:var(--ink-2);font-size:.98rem}
+.stop .mini{grid-row:1/4;grid-column:2;width:42px;height:56px}
+.mini .leaf{transform-origin:14% 50%;transition:transform .8s var(--ease)}
+.stop.open .mini .leaf{transform:perspective(300px) rotateY(-68deg)}
+.stop .pin{position:absolute;left:18px;top:28px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:3px solid var(--line);transition:background .4s,border-color .4s}
+.stop.seen .pin{background:var(--lantern);border-color:var(--lantern)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.stop.open .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden;visibility:hidden;transition:visibility 0s .6s}
+.stop.open .panel>div{visibility:visible;transition-delay:0s}
+.panel .in{padding:18px 4px 8px;display:grid;gap:18px}
+.panel h4{font:600 .82rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.panel ul{margin:0;padding-left:1.1em;display:grid;gap:9px;list-style:disc}
+.panel li::marker{color:var(--door)}
+.count{background:var(--lantern-soft);border-radius:var(--r-s);padding:14px 16px;border:1.5px solid var(--lantern)}
+.count b{font-family:var(--display)}
+
+/* ---------- five screens ---------- */
+.screens{background:var(--rice)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px;margin:26px 0 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:10px 16px;font:600 .98rem var(--display);min-height:44px;transition:background .3s,color .3s,border-color .3s}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.screen{display:grid;gap:26px;margin-top:14px}
+@media(min-width:860px){.screen{grid-template-columns:300px 1fr;gap:48px;align-items:start}}
+.phone{justify-self:center;width:min(56vw,230px);aspect-ratio:9/17;border-radius:32px;background:#2A1710;padding:8px;box-shadow:0 26px 44px -22px rgba(67,32,15,.7)}
+@media(min-width:860px){.phone{width:270px;position:sticky;top:24px}}
+.phone .glass{position:relative;height:100%;border-radius:25px;overflow:hidden;background:linear-gradient(180deg,#FF9A7E,#FFB592 52%,#E08A60 52% 59%,#A92F25 59%)}
+.phone .cap{position:absolute;left:12px;right:52px;bottom:14px;color:#FFF5EA;font:500 .78rem/1.3 var(--body);text-shadow:0 1px 3px rgba(60,20,10,.7)}
+.phone .cap b{display:block;font:600 .86rem var(--display)}
+.phone .rail{position:absolute;right:8px;bottom:12px;display:grid;gap:8px;justify-items:center;color:#FFF5EA;font:600 .7rem var(--display)}
+.phone .rail span{display:grid;justify-items:center;gap:2px}
+.phone .rail svg{width:19px;height:19px;filter:drop-shadow(0 1px 2px rgba(60,20,10,.6))}
+.phone .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,245,234,.3)}
+.phone .bar i{display:block;height:100%;width:0;background:#FFF5EA}
+.phone .hook{position:absolute;left:12px;right:12px;top:10%;text-align:center;color:#4A2010;font:600 1.05rem/1.15 var(--display);text-wrap:balance}
+.phone .mini-line{position:absolute;left:4%;right:4%;bottom:46.5%;height:13.5%;display:flex;align-items:flex-end;justify-content:center;gap:1.5%}
+.phone .mini-line img{height:88%;width:auto;filter:drop-shadow(0 3px 2px rgba(100,35,15,.3))}
+.says{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.says li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding-top:11px;padding-bottom:11px;border-top:1.5px solid var(--line)}
+.screen h3{margin:22px 0 4px}
+.screen h3:first-child{margin-top:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:10px 0 0}
+.kv dt{font:600 .92rem var(--display);color:var(--ink-2)}
+.kv dd{margin:0}
+.myth{margin-top:20px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);padding:16px 18px}
+.myth s{color:var(--ink-2);text-decoration-thickness:2px;text-decoration-color:var(--stop)}
+
+/* ---------- week ---------- */
+.week{background:var(--paper)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:28px}
+.day{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 2px 9px;display:grid;gap:5px;justify-items:center;min-height:74px;transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.day b{font:600 .82rem var(--display)}
+.day i{font:600 .7rem/1 var(--display);font-style:normal;color:var(--ink-2)}
+.day[aria-pressed="true"] i{color:inherit}
+.day[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);transform:translateY(-4px)}
+.daycard{margin-top:16px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);padding:20px;box-shadow:var(--shadow);display:grid;gap:10px;min-height:190px}
+.daycard .where{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:600 .78rem var(--display);padding:5px 10px;border-radius:99px;background:var(--door-soft);color:var(--door-deep)}
+:root[data-theme="dark"] .pill{color:var(--door)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:var(--door)}}
+
+/* ---------- cast ---------- */
+.cast{background:linear-gradient(180deg,var(--wall-soft),var(--rice))}
+.castrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;padding:26px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.who{scroll-snap-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 14px 16px;display:grid;gap:8px;align-content:start;text-align:left;transition:transform .5s var(--ease),border-color .3s}
+.who:hover,.who:focus-visible{transform:translateY(-6px);border-color:var(--lantern)}
+.who .pic{height:104px;display:grid;place-items:end center}
+.who img{max-height:104px;max-width:100%;transform-origin:50% 100%;transition:transform .5s var(--ease)}
+.who:hover img,.who:focus-visible img{transform:rotate(-4deg) scale(1.06)}
+.who b{font:600 1.05rem var(--display)}
+.who span{font-size:.92rem;color:var(--ink-2);line-height:1.4}
+
+/* ---------- routes ---------- */
+.routes{background:var(--paper)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;font:600 .9rem var(--display);min-height:44px;display:inline-flex;gap:7px;align-items:center}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip i{width:10px;height:10px;border-radius:50%}
+.rt{margin-top:16px;display:grid;gap:10px}
+@media(min-width:760px){.rt{grid-template-columns:1fr 1fr}}
+.route{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-s);padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:start}
+.route .d{grid-row:1;width:18px;height:18px;margin-top:3px}
+.route b{font:600 1.02rem/1.25 var(--display)}
+.route i{grid-column:2;font:600 .76rem/1.2 var(--display);font-style:normal}
+.route span{grid-column:2;font-size:.94rem;color:var(--ink-2)}
+.route[hidden]{display:none}
+.open-c{color:var(--go)} .ask-c{color:var(--between)} .closed-c{color:var(--stop)}
+
+/* ---------- counts ---------- */
+.counts{background:var(--rice)}
+.tests{display:grid;gap:12px;margin-top:26px}
+@media(min-width:760px){.tests{grid-template-columns:1fr 1fr}}
+.test{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:10px;align-content:start}
+.test .q{font:600 1.12rem/1.25 var(--display)}
+.test .tn{font:600 .74rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.test .lines{display:grid;gap:6px;font-size:.95rem}
+.test .lines div{display:grid;grid-template-columns:54px 1fr;gap:8px}
+.test .lines b{font:600 .8rem var(--display);letter-spacing:.05em;text-transform:uppercase;padding-top:2px}
+.reader{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);display:grid;gap:14px}
+.reader .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.reader label{display:grid;gap:5px;font:600 .86rem var(--display);color:var(--ink-2)}
+.reader input{font:600 1.3rem var(--display);width:6.2ch;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.reader output{font:500 1.12rem/1.4 var(--display)}
+.track{position:relative;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;background:var(--door);border-radius:99px;transition:left .5s var(--ease),width .5s var(--ease)}
+
+/* ---------- sums ---------- */
+.sums{background:var(--paper)}
+.calc{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.calc input[type=range]{width:100%;accent-color:var(--door);height:44px}
+.calc .big{font:600 clamp(2rem,8vw,3.2rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.ledger{display:grid;gap:0;margin:0}
+.ledger div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding-top:9px;padding-bottom:9px;border-top:1.5px solid var(--line);align-items:baseline}
+.ledger dd{margin:0;font:600 1rem var(--display);font-variant-numeric:tabular-nums}
+.kind{font:600 .72rem var(--display);letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:var(--leaf-soft);color:var(--leaf)}
+.kind.chosen{background:var(--lantern-soft);color:var(--between)} .kind.unknown{background:var(--wall-soft);color:var(--stop)} .kind.derived{background:var(--door-soft);color:var(--door)}
+
+/* ---------- no list & unknown ---------- */
+.nolist{background:#3A1C10;color:#FFEFE0}
+.nolist h2{color:#FFEFE0}
+.nolist .lede{color:#F3CDB6}
+.nos{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.nos li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding-top:14px;padding-bottom:14px;border-top:1.5px solid rgba(255,239,224,.2)}
+.nos svg{width:24px;height:24px;margin-top:2px;color:#FFB592}
+.nos b{font:600 1.06rem var(--display);display:block}
+.nos span{color:#F3CDB6;font-size:.96rem}
+.unknown{background:var(--rice)}
+.unk{margin-top:24px;display:grid;gap:10px}
+@media(min-width:760px){.unk{grid-template-columns:1fr 1fr}}
+.unk div{border:1.5px dashed var(--ink-2);border-radius:var(--r-s);padding:14px 16px}
+.unk b{font:600 1rem var(--display);display:block;margin-bottom:3px}
+
+/* ---------- take it ---------- */
+.take{background:linear-gradient(180deg,var(--paper),var(--wall-soft))}
+.prompt{margin-top:22px;background:#2A1710;color:#FFEFE0;border-radius:var(--r);padding:18px 18px 16px;font:400 .95rem/1.55 var(--body);white-space:pre-wrap}
+.btn{border:0;background:var(--door);color:#fff;font:600 1.02rem var(--display);padding:13px 20px;border-radius:99px;min-height:48px;display:inline-flex;gap:9px;align-items:center;text-decoration:none;transition:transform .4s var(--ease),background .3s}
+:root[data-theme="dark"] .btn{color:#10202A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#10202A}}
+.btn:hover{transform:translateY(-2px);background:var(--door-deep)}
+.btn svg{width:19px;height:19px}
+.kit{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.kit li{display:grid;grid-template-columns:1fr;gap:2px;padding-top:11px;padding-bottom:11px;border-top:1.5px solid var(--line)}
+.kit code{font:600 .92rem var(--display);color:var(--door)}
+footer{background:#2A1710;color:#F3CDB6;padding-top:38px;padding-bottom:46px;font-size:.92rem}
+footer .row{display:flex;gap:16px;align-items:center}
+footer img{height:54px}
+footer a{color:#FFD9A0}
+
+/* ---------- Sami alive ---------- */
+.sami{position:relative;display:inline-block;height:100%;line-height:0}
+.sami img{display:block;height:100%;width:auto}
+.sami .lid{position:absolute;background:#45463D;border-radius:50%;transform:scaleY(0);transform-origin:50% 6%;animation:blink 5.6s var(--bd,0s) infinite}
+.sami .lid::after{content:"";position:absolute;left:14%;right:14%;bottom:16%;height:40%;border-bottom:1.5px solid #E9D3A6;border-radius:50%}
+.sami .lid.l{left:36%;top:32.3%;width:19.4%;height:18.4%}
+.sami .lid.r{left:70.3%;top:27.8%;width:18.8%;height:17.8%}
+@keyframes blink{0%,92.5%{transform:scaleY(0)}95%{transform:scaleY(1.02)}97.5%,100%{transform:scaleY(0)}}
+.walker .sami{height:auto;width:100%}
+.walker .sami img{width:100%;height:auto}
+.roll{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.roll .tag{position:absolute;left:50%;bottom:104%;transform:translate(-50%,6px);background:#FFF5EA;color:#4A2010;font:600 .78rem/1 var(--display);padding:6px 9px;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .3s,transform .4s var(--ease);pointer-events:none;box-shadow:0 4px 10px -6px rgba(100,35,15,.7)}
+.roll .tag.on{opacity:1;transform:translate(-50%,0)}
+.pal{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;border:0;background:none;padding:0;display:flex;align-items:flex-end;gap:6px;flex-direction:row-reverse;opacity:0;transform:translateY(90px);transition:opacity .5s var(--ease),transform .7s var(--ease);pointer-events:none}
+.pal.on{opacity:1;transform:none;pointer-events:auto}
+.pal .sami{height:58px;filter:drop-shadow(0 6px 5px rgba(67,32,15,.35));transform-origin:50% 100%}
+.pal.hop .sami{animation:hop .62s var(--ease)}
+.pal .say{max-width:min(62vw,250px);background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px 16px 4px 16px;padding:9px 12px;font:500 .9rem/1.3 var(--display);text-align:left;box-shadow:var(--shadow);opacity:0;transform:translateX(8px) scale(.96);transform-origin:100% 100%;transition:opacity .35s var(--ease),transform .45s var(--ease);margin-bottom:26px}
+.pal.talk .say{opacity:1;transform:none}
+@media(min-width:900px){.pal .sami{height:76px}.pal .say{font-size:.98rem}}
+.phone .mini-line .act{transform-origin:50% 100%;animation:act 3.2s var(--ease) 2}
+.phone .mini-line .a1{animation-delay:.12s}.phone .mini-line .a3{animation-delay:.24s}.phone .mini-line .a4{animation-delay:.36s}
+.phone .mini-line .a2{animation-name:actsami;animation-delay:.7s}
+@keyframes act{0%,62%,100%{transform:none}70%{transform:translateY(-7%) scale(.97,1.04)}80%{transform:scale(1.05,.95)}}
+@keyframes actsami{0%,50%,100%{transform:none}58%{transform:scale(1.08,.9)}70%{transform:translateY(-34%) scale(.95,1.07) rotate(-6deg)}84%{transform:scale(1.1,.9)}}
+
+/* ---------- the last page: there is room ---------- */
+.room{position:relative;padding:0;background:linear-gradient(180deg,var(--wall-soft) 0%,#FFB592 34%,#FFA380 100%);color:#43200F;overflow:hidden}
+:root[data-theme="dark"] .room{background:linear-gradient(180deg,#1B2A30 0%,#3C4F52 40%,#B8674C 100%);color:#FFEFE0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .room{background:linear-gradient(180deg,#1B2A30 0%,#3C4F52 40%,#B8674C 100%);color:#FFEFE0}}
+.room .wrap{padding-top:clamp(56px,9vw,96px)}
+.room h2{font-size:clamp(2.4rem,9.5vw,4.6rem);letter-spacing:-.02em}
+.room p{margin-top:14px;max-width:44ch;font-size:1.1rem}
+.room .street{height:clamp(230px,62vw,330px);margin-top:10px}
+.room .line{height:min(42%,16.6vw)}
+.room .again{margin-top:18px}
+@media(min-width:900px){.room .line{height:42%}}
+
+/* reveal: one authored moment per section head, not everything */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rise.in{opacity:1;transform:none}
+
+/* calm: the phone asked for less motion and the reader has not asked for more. Sami still blinks. */
+html.calm{scroll-behavior:auto}
+html.calm .lan,html.calm .lan .glow,html.calm .roll .b,html.calm .walker.hop .sami,html.calm .guide .sami.hop,html.calm .phone .mini-line .act{animation:none}
+html.calm .petal{display:none}
+html.calm .rise{opacity:1;transform:none;transition:none}
+html.calm .again{display:none}
+html.calm .guide .sami,html.calm .guide .say{opacity:1;transform:none}
+html.calm .walker{transition:none}
+.motion{margin-top:22px;align-self:flex-start;border:0;background:#FFF5EA;color:#4A2010;font:600 .95rem var(--display);padding:11px 18px 11px 14px;border-radius:99px;display:inline-flex;gap:8px;align-items:center;min-height:46px;box-shadow:0 6px 16px -8px rgba(100,35,15,.6)}
+.motion[hidden]{display:none}
+.motion svg{width:17px;height:17px}
+.motion.quiet{background:transparent;box-shadow:none;color:inherit;padding:8px 0;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+
+
+.calc select{width:100%;max-width:100%;text-overflow:ellipsis}
+.calc label{min-width:0}
+
+.pick{display:grid;gap:8px}
+.pick button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;font:600 .98rem/1.25 var(--display);min-height:48px;transition:background .3s,border-color .3s,color .3s}
+.pick button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.test[hidden]{display:none}
+
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.jump a{font:600 .9rem var(--display);text-decoration:none;color:var(--ink);border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center;transition:border-color .3s,transform .4s var(--ease)}
+.jump a:hover{border-color:var(--door);transform:translateY(-2px)}
+.nos li[hidden],.unk div[hidden]{display:none}
+.morebtn{margin-top:18px}
+.nolist .chip{background:transparent;color:#FFEFE0;border-color:rgba(255,239,224,.45)}
+
+@media(min-width:560px){.facts li{grid-template-columns:7.4ch minmax(0,1fr);gap:14px}}
+
+/* controls get a border that can be seen */
+:root{--ctl:#A27C66}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ctl:#70878E}}
+:root[data-theme="dark"]{--ctl:#70878E}
+.tab,.chip,.day,.reader input,.pick button,.jump a{border-color:var(--ctl)}
+.nolist .chip{border-color:rgba(255,239,224,.6)}
+
+/* Sami at the head of each part */
+.guide{display:flex;align-items:flex-end;gap:10px;margin-bottom:14px;min-height:66px}
+.guide button{border:0;background:none;padding:0;flex:none;height:64px;min-width:48px;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.guide .sami{height:64px;transform-origin:50% 100%;filter:drop-shadow(0 5px 4px rgba(67,32,15,.28));opacity:0;transform:translateY(24px) scale(.8)}
+.guide.in .sami{opacity:1;transform:none;transition:opacity .4s var(--ease),transform .7s cubic-bezier(.34,1.56,.64,1)}
+.guide .sami.hop{animation:hop .62s var(--ease)}
+.guide .say{position:relative;margin:0 0 18px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px 16px 16px 4px;padding:9px 13px;font:500 .98rem/1.3 var(--display);max-width:27ch;opacity:0;transform:translateX(-8px) scale(.96);transform-origin:0 100%}
+.guide.in .say{opacity:1;transform:none;transition:opacity .4s var(--ease) .25s,transform .5s var(--ease) .25s}
+.guide .say.nudge{animation:nudge .45s var(--ease)}
+@keyframes nudge{40%{transform:translateY(-4px) rotate(-1.5deg)}}
+.nolist .guide .say{background:#4A2718;color:#FFEFE0;border-color:rgba(255,239,224,.3)}
+.asleep .roll .b,.asleep .lan,.asleep .lan .glow,.asleep .petal,.asleep .sami .lid{animation-play-state:paused}
+
+/* this week */
+.now{margin-top:24px;background:var(--lantern-soft);border:1.5px solid var(--lantern);border-radius:var(--r);padding:18px 18px 20px}
+.now .h3{margin-bottom:10px}
+.now ol{margin:0;padding-left:1.25em;display:grid;gap:8px}
+.now .btn{margin-top:16px}
+
+/* four pages from the book */
+.inside{background:var(--rice);padding-top:10px}
+.inside .h3{margin-bottom:14px}
+.h3{font-size:1.22rem;line-height:1.2;letter-spacing:0}
+.pages{display:grid;grid-auto-flow:column;grid-auto-columns:min(62vw,236px);gap:14px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.pages figure{margin:0;scroll-snap-align:start}
+.pages img{width:100%;height:auto;border-radius:10px;box-shadow:var(--shadow);display:block}
+.pages figcaption{font:600 .95rem/1.25 var(--display);margin-top:10px}
+
+.test .sum{font-size:.9rem;color:var(--ink-2)}
+.test .ref{white-space:nowrap}
+.test .go{color:var(--go)} .test .stp{color:var(--stop)}
+.myth h3{margin:0 0 6px}
+.myth p+p{margin-top:8px}
+.myth.kids{border-color:var(--lantern);background:var(--lantern-soft)}
+.because{color:var(--ink-2);font-size:.96rem}
+.btn.alt{background:transparent;color:var(--door);box-shadow:inset 0 0 0 2px var(--door)}
+.btn.alt:hover{background:var(--door-soft)}
+.kitnote{margin-top:14px;color:var(--ink-2);max-width:60ch}
+.track[hidden]{display:none}
+
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:20px;min-height:46px}
+.ctl .motion,.ctl .again,.ctl .motion.quiet{margin-top:0}
+@media(min-width:900px){.hero-in{min-height:min(100svh,770px)}.hero h1{font-size:4.5rem;margin-top:26px}.hero .street{height:300px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lanterns" aria-hidden="true">
+    <svg class="lan" width="44" height="150" viewBox="0 0 44 150"><path d="M22 0v70" stroke="#5B2A18" stroke-width="2"/><path d="M12 72h20l5 12v34l-5 12H12l-5-12V84z" fill="#3D2317"/><path class="glow" d="M13 86h18v30H13z" fill="#FFD36B"/><path d="M22 84v34M13 101h18" stroke="#3D2317" stroke-width="2"/><path d="M17 130h10l-5 12z" fill="#3D2317"/></svg>
+    <svg class="lan" width="38" height="190" viewBox="0 0 38 190"><path d="M19 0v118" stroke="#5B2A18" stroke-width="2"/><path d="M10 120h18l4 10v30l-4 10H10l-4-10v-30z" fill="#3D2317"/><path class="glow" d="M11 132h16v26H11z" fill="#FFD36B"/><path d="M19 130v30M11 145h16" stroke="#3D2317" stroke-width="2"/><path d="M15 170h8l-4 10z" fill="#3D2317"/></svg>
+  </div>
+  <div class="wrap hero-in">
+    <div class="for"><span><b>For Farah</b>23 December 2026</span></div>
+    <h1>A space <em>exactly</em> the size of Sami.</h1>
+    <p class="sub">The road from a finished book to a child’s shelf, one door at a time.</p>
+    <div class="ctl"><button class="motion" type="button" hidden></button>
+    <button class="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>Shuffle again</button></div>
+    <div class="street">
+      <svg class="door" viewBox="0 0 190 250" aria-hidden="true"><path d="M0 250V96C0 40 42 0 95 0s95 40 95 96v154z" fill="#F7B48F"/><path d="M0 250V96C0 40 42 0 95 0s95 40 95 96v154" fill="none" stroke="#E28E64" stroke-width="5"/><path d="M22 250V100c0-44 32-76 73-76s73 32 73 76v150z" fill="#2B5FA6"/><path d="M95 24v226M58 36v214M132 36v214" stroke="#1E4680" stroke-width="2.5"/><circle cx="84" cy="150" r="8" fill="none" stroke="#F6AD2F" stroke-width="4"/><circle cx="106" cy="150" r="8" fill="none" stroke="#F6AD2F" stroke-width="4"/></svg>
+      <div class="step"></div>
+      <div class="line" role="img" aria-label="The rolls shuffle over and leave a space; Sami hops into it.">
+        <div class="roll" data-n="twin1"><span class="b"><img src="assets/twin1.webp" alt=""></span></div>
+        <div class="roll" data-n="twin2"><span class="b"><img src="assets/twin2.webp" alt=""></span></div>
+        <div class="roll" data-n="tarek" style="height:112%"><span class="b"><img src="assets/tarek.webp" alt=""></span></div>
+        <div class="roll" data-n="mallak"><span class="b"><img src="assets/mallak.webp" alt=""></span></div>
+        <div class="roll" data-n="sami"><span class="b"><span class="sami"><img src="assets/sami.webp" alt=""><i class="lid l"></i><i class="lid r"></i></span></span></div>
+        <i class="gapmark"></i>
+      </div>
+      <div class="rug"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="book" id="book">
+  <div class="wrap grid">
+    <div class="cover3d"><div class="bk"><img src="assets/cover.jpg" width="760" height="857" alt="The cover of Sami the Sushi: Same Rice. Five sushi rolls with smiling faces sit on a stone step before a blue door, under lanterns and pink flowers."></div></div>
+    <div>
+      <p class="sentence rise">A picture book for the child who sees two ways to pray.</p>
+      <p class="lede rise">We looked for another picture book like it and could not find one. That is the space on the shelf. What follows is how the line shuffles over: who to ask first, what to post on five screens, which doors are open, and the counts that say when to take the next step.</p>
+      <div class="now"><h2 class="h3">This week</h2><ol><li>Choose thirty readers and twelve parents, and write the three questions on one card.</li><li>Write the sentence about the pictures and the early drafts, in your own words.</li><li>Ask the three questions that could change the plan: may these films be posted from Cairo, does “three to seven” on the cover bring in US testing rules, and where are you tax resident.</li></ol><a class="btn" href="#road">Go to the first door</a></div>
+      <ul class="facts"><li><b class="num">495</b><span>words, 24 pages, for children three to seven. The files are finished; no copy is on sale yet.</span></li><li><b class="num"><span data-days>47</span></b><span><span data-days-label>days to Ramaḍān, expected about 8 February 2027.</span> ʿĪd follows about 9 March.</span></li><li><b class="num">1 million</b><span>or so Muslim children aged three to seven live in the US, Canada, and England and Wales: 912,000 to 1,135,000 by our sum from census and Pew figures. Nobody counts the homes where parents pray two ways.</span></li><li><b class="num">489</b><span>web addresses stand behind this plan, each fact marked for how fully its page was read and how far it can be trusted.</span></li></ul>
+      <nav class="jump" aria-label="Parts of this page"><a href="#road">The road</a><a href="#screens">Five screens</a><a href="#week">The week</a><a href="#routes">Which doors open</a><a href="#counts">The counts</a><a href="#sums">The sums</a><a href="#take">Take it with you</a></nav>
+    </div>
+  </div>
+</section>
+
+<section class="inside" aria-label="Four pages from the book">
+  <div class="wrap">
+    <h2 class="h3">Four pages from the book</h2>
+    <div class="pages"></div>
+  </div>
+</section>
+
+<section class="road" id="road">
+  <div class="wrap">
+    <h2 class="rise">The road, in the book’s own steps</h2>
+    <p class="lede rise">Six doors, named for six moments in the story. Sami walks with you. Tap a door to open it: what happens there, why, and the count that opens the next one. Doors one and two run together. A line with no mark comes from the source itself or a controlled test; the rest are marked large study, their own numbers, or opinion.</p>
+    <ol class="road-list"></ol>
+  </div>
+</section>
+
+<section class="screens" id="screens">
+  <div class="wrap">
+    <h2 class="rise">One film, five screens</h2>
+    <p class="lede rise">The same film goes to TikTok, Shorts, Reels and Facebook each week, and to LinkedIn once. What changes is the length, the label, where the link may sit, and the one number worth watching. What each platform says about itself carries a mark for how far it can be trusted; the advice under it rests on studies, mostly of established accounts.</p>
+    <div class="tabs" role="group" aria-label="The five platforms"></div>
+    <div class="screen screen-out"></div>
+  </div>
+</section>
+
+<section class="week" id="week">
+  <div class="wrap">
+    <h2 class="rise">A week you can keep</h2>
+    <p class="lede rise">Five short sittings a week put three or four posts on each screen, inside the range the studies favour for one account. One film is cut once and posted where it fits. Tap a day.</p>
+    <div class="days" role="group" aria-label="Days of the week"></div>
+    <div class="daycard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="cast" id="cast">
+  <div class="wrap">
+    <h2 class="rise">The cast is the brand</h2>
+    <p class="lede rise">In a study of 1,281 brand elements, characters, logos and styled names were the easiest to own and colour the hardest. It measured no effect on sales. So keep the same rolls and the same drawn title everywhere, and give each roll one job.</p>
+  </div>
+  <div class="wrap"><div class="castrow"></div></div>
+</section>
+
+<section class="routes" id="routes">
+  <div class="wrap">
+    <h2 class="rise">Off the feed: where the book is welcome</h2>
+    <p class="lede rise">The pictures were made with AI tools, the first drafts of the words had AI help, and both will be said first, every time. Some places are shut to such a book by their own written rules. Better to know before knocking.</p>
+    <div class="filter" role="group" aria-label="Show places by state"></div>
+    <div class="rt"></div>
+  </div>
+</section>
+
+<section class="counts" id="counts">
+  <div class="wrap">
+    <h2 class="rise">The counts that decide</h2>
+    <p class="lede rise">Each line was written before any result, so nobody can move it afterwards. Kind words are not counted. Sign ups, signed orders and paid copies are.</p>
+    <div class="tests"></div>
+    <p style="margin-top:14px"><button class="chip" id="moretests" type="button">Show the other three</button></p>
+    <div class="reader">
+      <h3>Read a count</h3>
+      <p style="color:var(--ink-2)">Type what happened. This shows how far the true rate could sit from the one you saw, so a lucky week is not mistaken for a result.</p>
+      <div class="row">
+        <label>Said yes<input id="rx" type="number" inputmode="numeric" min="0" value="3" aria-label="How many said yes"></label>
+        <label>Out of<input id="rn" type="number" inputmode="numeric" min="1" value="10" aria-label="Out of how many asked"></label>
+      </div>
+      <div class="track" aria-hidden="true"><i></i></div>
+      <output id="rout" aria-live="polite"></output>
+    </div>
+  </div>
+</section>
+
+<section class="sums" id="sums">
+  <div class="wrap">
+    <h2 class="rise">What one copy leaves</h2>
+    <p class="lede rise">Before any reach is bought, write down what one sale leaves. Every figure is marked: found on a page, derived by a sum, chosen by us, or unknown. All of it is before tax, including the 15 to 30 percent the US may hold back from royalties paid abroad.</p>
+    <div class="calc">
+      <div class="pick" role="group" aria-label="Which book, sold where"></div>
+      <dl class="ledger"></dl>
+      <label for="copies" style="font:600 .9rem var(--display);color:var(--ink-2)">Copies sold: <span id="cp" class="num"></span></label>
+      <input id="copies" type="range" min="10" max="500" step="10" value="100">
+      <div><div class="big" id="net"></div><p id="fnote" style="color:var(--ink-2);font-size:.94rem;margin-top:8px"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="nolist" id="no">
+  <div class="wrap">
+    <h2 class="rise">What this launch will not do</h2>
+    <p class="lede rise">A plan is also what it refuses. Each of these has a reason in what was read.</p>
+    <ul class="nos"></ul>
+    <p class="morebtn"><button class="chip" id="moreno">Show all thirteen</button></p>
+  </div>
+</section>
+
+<section class="unknown" id="unknown">
+  <div class="wrap">
+    <h2 class="rise">Not known yet</h2>
+    <p class="lede rise">These were searched for and not found, or are for a lawyer. A plan that hides its gaps is a guess with nice type.</p>
+    <div class="unk"></div>
+    <p class="morebtn"><button class="chip" id="moreunk">Show the rest</button></p>
+  </div>
+</section>
+
+<section class="take" id="take">
+  <div class="wrap">
+    <h2 class="rise">Take it with you</h2>
+    <p class="lede rise">Everything behind this page is in one folder: the plan, the tests, the numbers its decisions rest on, and the eight files of research. Open it in your own Claude and paste the words below.</p>
+    <div class="prompt" tabindex="0" aria-label="The prompt to paste into Claude"></div>
+    <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="sami-launch-kit.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Get the folder</a><button class="btn alt" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy the prompt</span></button></p>
+    <p class="kitnote">Inside: a start page, the whole plan, the week, draft words for you to rewrite, the questions for scholars, a lawyer and an accountant, every test with its line, and the eight files of research.</p>
+  </div>
+</section>
+<section class="room" aria-label="The last page">
+  <div class="wrap">
+    <h2 class="rise">There is room.</h2>
+    <p class="rise">On the last page Sami keeps a space for a roll who is standing at the door. The plan ends the same way: with a space kept for the next reader, and the next book.</p>
+    <button class="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="17" height="17"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>Once more</button>
+    <div class="street">
+      <div class="step"></div>
+      <div class="line" role="img" aria-label="The line shuffles over once more, and a new roll hops into the space Sami kept.">
+        <div class="roll" data-n="twin1"><span class="b"><img src="assets/twin1.webp" alt=""></span></div>
+        <div class="roll" data-n="twin2"><span class="b"><img src="assets/twin2.webp" alt=""></span></div>
+        <div class="roll" data-n="sami"><span class="b"><span class="sami"><img src="assets/sami.webp" alt=""><i class="lid l"></i><i class="lid r"></i></span></span></div>
+        <div class="roll" data-n="tarek" style="height:112%"><span class="b"><img src="assets/tarek.webp" alt=""></span></div>
+        <div class="roll" data-n="mallak"><span class="b"><img src="assets/mallak.webp" alt=""></span></div>
+        <div class="roll" data-n="newroll" style="height:88%"><span class="b"><img src="assets/newroll.webp" alt=""></span></div>
+        <i class="gapmark"></i>
+      </div>
+      <div class="rug"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><p>Made for Farah by The Foundations Press, 23 December 2026. Sami and his friends are from <i>Sami the Sushi: Same Rice</i>.</p></div>
+    <p style="margin-top:16px">Read this as a plan, not a promise: no test in it has been run yet. Nothing here is legal, tax or religious advice. The research was done with Claude. The pictures in the book were made with AI image tools and finished by the Press, and the first drafts of its words had AI help.</p>
+  </div>
+</footer>
+
+<script>window.SAMI={"meta":{"ramadan":"2027-02-08"},"road":[{"when":"Now to 17 January","title":"Nobody was rolled the same","beat":"Listen first. Who is this for, and does it read as fair to all of them?","does":["Thirty adults read the one screen offer, then pages 4 to 18: ten Sunni, ten Shia, ten from mixed homes. Ask three things. What is this? Who is it for? Does it say one way is better?","Twelve parents tell you about the last real time a child asked why somebody prays differently. No pitch. At the end, ask for one introduction to another parent.","Keep their own words. They replace the draft opening lines of the films as they come in."],"why":[{"t":"People’s stated wish to buy runs far ahead of what they do: in one study of computer buyers 15.3 percent said they would buy and 5.7 percent did. So count actions.","g":"A"},{"t":"Nobody can pick the winning line by taste. Three draft promises are in the kit; this reading shows which one is understood.","g":"A"},{"t":"The maker of the nearest film on this subject received abusive mail from both sides, and still filled the room. The nearest picture book passed quietly. Fairness is checked first because one side reading it as a ranking is what could stop the book.","g":"C"}],"count":"7 of 10 in each group can say what it is and who it is for, and fewer than 3 of 10 in any group say it ranks one way. With 7 of 10, the true rate most likely sits between 39 and 89 percent."},{"when":"By 17 January","title":"Sami stops at the door","beat":"Six things to settle before anything is sold. None of them is a post.","does":["<b>The sentence about the pictures and the early drafts,<\/b> in your own words, said first: on the cover or the copyright page (it is missing there now), on the page that sells the book, in every note to a reviewer.","<b>Two readers,<\/b> a scholar from each tradition, or your own written decision to go without. Until then the answer to “who checked it?” is “nobody yet”. A practising Sunni and a practising Shia adult also check every prayer picture, and the slip on page 13 is put right first.","<b>One signed page between you and the Press:<\/b> who owns what, what each copy pays you, and your right to read the book aloud and to post its pictures and its song.","<b>One spelling of your name<\/b> and one handle, everywhere.","<b>A price, an ISBN and a way to print one copy at a time,<\/b> so no stock is bought on hope.","<b>Three answers from people who know the law:<\/b> may these films be posted from Cairo; does “three to seven” on the cover bring in US testing rules; where are you tax resident."],"why":[{"t":"In October 2026 a school author night in New Hampshire became a critical news story over errors in a book’s AI pictures. The report also noted that neither the book nor its Amazon page said they were AI. Check every picture, and say it first.","g":"C"},{"t":"In the one study that asked (13 families), most parents accepted AI pictures when a person wrote the words and an expert had checked the pictures, and they wanted the notice on the cover.","g":"B"},{"t":"TikTok requires its AI label for realistic work and encourages it for all fully AI made work. Instagram does not require it for clearly cartoon art. Both say the label carries no penalty.","g":"A"},{"t":"TikTok licenses popular music for personal use only, and Meta’s page, seen in summary, says the same. The book’s own song may be used on a post that promotes the book only if its rights are held in writing.","g":"A"},{"t":"Amazon’s print service makes this book one copy at a time for $4.20, from exactly 24 pages, and must be told the pictures are AI generated. Its hardcovers start at 75 pages, so a hardcover needs another printer.","g":"A"}],"count":"All six are written down and dated. This door has no percentage. Each is settled or it is not."},{"when":"From the lawyer’s answer to 7 February","title":"Shuffle, shuffle","beat":"Make room: one free pack, one list, and the first films on five screens.","does":["No film goes up until the lawyer in Egypt has answered. Until then, build what needs no post: the page, the pack and the list.","One page for parents and teachers with one free printable pack. Adults’ emails only, asked for plainly, kept on Kit’s free plan, which holds 10,000 people.","Five sittings a week: two films, one talk to camera, one carousel of pages, one LinkedIn post. Every one points to the pack.","Two honest opening lines shown in equal turns, to see which fills the pack.","The Press, not you, writes to ten reviewers. The second sentence says how the pictures were made.","Pins for Ramaḍān go up between 28 December and 11 January; pins for ʿĪd between 26 January and 9 February.","Ten written proposals to named schools and masājid by 12 January, once the fairness reading has passed on the 10th."],"why":[{"t":"Free is a different thing from cheap: in field trials with health goods, moving from free to a small price cut take up by 27 to 60 points. Expect the direction to hold here, not the size.","g":"A"},{"t":"On Instagram, three to five posts a week reached about 12 percent more people per post than one or two (2.1 million posts). On TikTok the ordinary video stayed near 500 views at any pace.","g":"B"},{"t":"Two leading reviewers of Muslim children’s books accept copies from publishers only, not from authors.","g":"A"},{"t":"One Pinterest page says to pin four to six weeks ahead of a season; two others say about two months. The shorter window is the one still open.","g":"A"},{"t":"Printable packs have built lists of parents: two businesses reached 106,000 and over 200,000 subscribers, over years, by giving one away again and again. One of them bought part of its early sign ups with adverts.","g":"C"}],"count":"20 of 200 visitors ask for the pack (most likely between 6.5 and 15 percent), and 10 of those 20 say they used it. Five or fewer of 200: change the pack, not the posting."},{"when":"The day door two is settled","title":"A space exactly the size of Sami","beat":"The book goes on sale: one day, one list, the people who know you first.","does":["The paperback through Amazon’s print service, one copy printed for each order. It has no advance order, and a scheduled page stays hidden, so release it the day it is ready.","One personal note each to about a hundred people who know you. One link to the live paperback, the full price, a true delivery time.","Then one post in one parents’ group whose admin has said yes.","After the book arrives, ask readers who are not relatives, close friends or business partners for an honest review, all in the same words. Ask the people who know you for one introduction instead, later."],"why":[{"t":"Launches carried by hand to people who know the maker do best: film projects whose makers had 10, 100 and 1,000 friends online had 9, 20 and 40 percent chances of being funded, and longer campaigns did worse. A link, not proof of cause.","g":"B"},{"t":"For unknown novelists even a negative review in a major paper raised sales 45 percent. Seek honest reviews; do not fear a lukewarm one. One study of novels, never repeated, and it did not look at religious anger.","g":"A"},{"t":"In one working paper, asking for a share at first contact cut the person’s own buying from 9.05 to 7.22 percent.","g":"A"},{"t":"Amazon bars reviews from relatives and close friends. Free copies may go to readers, but a review may not be required.","g":"A"},{"t":"Products with five reviews were 270 percent more likely to be bought than those with none, and the gain fell away quickly after that (general goods, 2017).","g":"B"}],"count":"10 paid orders from 100 personal notes (most likely between 5.4 and 17.7 percent). Between 5 and 9: change one thing and ask a fresh hundred. Under 5: stop and rethink."},{"when":"8 February to about 9 March","title":"Shoulder to shoulder","beat":"Ramaḍān and ʿĪd. Other people carry the book now.","does":["Collab posts with partners who already have the parents.","A reading at a masjid or a weekend school. Ten copy orders are delivered on the date promised, which may be after ʿĪd.","Ask people who love the book to film their own minute with it. Send the pictures they need.","One invitation, in quiet hours. No countdown."],"why":[{"t":"Accepted Collab posts from brands under 10,000 followers earned about five times the interactions of their ordinary posts (520,198 posts). A link, not proof of cause.","g":"B"},{"t":"The largest jumps we found came from another adult enjoying the book on camera: one picture book sold over 90,000 copies in a week after a grandmother’s read aloud was posted by her family. Such cases are rare and nobody planned them, so treat one as luck, and have copies ready to buy.","g":"C"},{"t":"76 percent of 2,769 US mosques run a weekend school, averaging 116 children.","g":"A"},{"t":"42 percent of US parents of school age children turn to teachers or school librarians to find books.","g":"B"}],"count":"2 of 10 schools or masājid sign for ten copies within 45 days. That range is wide (5 to 52 percent), so a second ten follows before any conclusion."},{"when":"After ʿĪd","title":"There is room","beat":"Keep a space for the next roll, as Sami does on the last page.","does":["Count paid copies. A factory quote for a 32 page, 8 inch hardcover is $2,694 for 500, before freight, tax and duty, and takes 60 to 90 days. That bill alone is 123 copies at $21.99. Ask for a quote on your own size, add freight and fees, and only then set the number.","Of the first 40 buyers, how many send somebody who pays? Eight opens the drafting of book two.","Keep the letter at the rhythm you promised, and one fresh pin a week.","In time for the new school year, the proposal that worked goes to twenty more."],"why":[{"t":"Over 60 percent of saves on Pinterest came from pins more than a year old (1.2 million pins). This Ramaḍān’s pins mostly pay in the next one.","g":"B"},{"t":"Authors with a list report a median $1,000 a month against $25 without (1,908 authors, self reported; it does not prove the list is the cause).","g":"B"},{"t":"In 1,093 cases of UK packaged goods, growth came mostly from new buyers, about three parts to one of loyalty. Mixed families are where to start, not the whole audience.","g":"B"}],"count":"8 of the first 40 buyers bring a buyer who pays (most likely between 10 and 35 percent)."}],"screens":[{"id":"tiktok","name":"TikTok","hot":["like","comment","send","save"],"secs":40,"hook":"Mama prays one way. Papa prays another.","capname":"Sami the Sushi","cap":"AI generated · Promotional content","says":[{"t":"The feed is a set of predictions for each viewer: will they finish, like, share, comment, follow, favourite or skip.","g":"A"},{"t":"What viewers do generally weighs more than anything about the account. TikTok said in 2020 that follower count is not a direct factor; no newer page repeats or withdraws it.","g":"A"},{"t":"The region a video is posted from is a signal, and each feed is built to include creators from the viewer’s own region.","g":"A"},{"t":"Search follows the words typed first, then hashtags and sound.","g":"A"}],"plan":[["Open with","A real person or a real page, then Sami within the first seconds. In one count by a firm that sells editing tools, 57 percent of 2,000 videos under children’s tags were low grade AI clips; Sami must not look like one of them."],["Length","Try 60 to 180 seconds beside the short films you have (16 to 40 seconds). The typical 30 to 60 second video was watched for about 7 seconds (1.1 million videos, 2025). Longer videos had higher median views in two large studies, mostly of established accounts, so this is a test and not a rule."],["How often","2 to 5 a week. More posts buy more chances at one hit; the ordinary video stays near 500 views."],["Two switches","“AI generated” and “Your brand”, on every post. TikTok says neither changes distribution. Leaving the second off can."],["The link","A website link needs 1,000 followers or a Verified Business Account. Until then the address of the free pack sits on the picture. Do not say or write “buy it at” here: TikTok says it shows such posts less where its own shop runs."],["Watch","The share of viewers in the US, Canada and UK. Not total views."]],"myth":["You need an American SIM card or a VPN.","Location is a real signal, but that trick is sold mainly by VPN firms and no test stands behind it. English speech, English captions and the words those parents search are the honest levers. Whether an upload by the Press from the US travels further has not been tested. It is a fair trial."],"kids":"TikTok has no “made for kids” switch, so nothing is turned off. The account must plainly belong to an adult and speak to adults."},{"id":"shorts","name":"YouTube Shorts","hot":["like","send"],"secs":40,"hook":"“Maybe that’s why I’m a Su…shi.”","capname":"Sami the Sushi","cap":"From the picture book","says":[{"t":"Each video is judged alone: do people choose to watch, how long do they stay, do they like it. One weak video does not hurt the channel.","g":"A"},{"t":"The hour of posting is not known to affect long term views, and growth is not tied to the time between uploads.","g":"A"},{"t":"A view now counts each start and each replay. Compare Shorts by “engaged views” only.","g":"A"},{"t":"Addresses typed under a Short cannot be clicked. Profile links can, and so can the related video link once identity is verified.","g":"A"}],"plan":[["Two lines","Animated story clips for the story’s sake, and you talking to parents. The second kind keeps comments and clickable end screens."],["Length","Up to three minutes is allowed. Three studies give three answers on the best length, and for channels under 1,000 subscribers the gap nearly vanishes. Let the story decide."],["How often","2 to 4 a week is where each Short does best (799,718 videos)."],["The label","Clearly animated pictures need no AI disclosure. A song made with AI does, wherever it leads the video."],["Day one","Verify your identity. The related video link and outside links both depend on it."],["Expect","For new channels that kept posting, the typical first Short had 1,362 views in 30 days and the best of the first ten 8,832."]],"myth":["A line saying “for parents” keeps a cartoon out of “made for kids”.","YouTube says such a line is weighed against the characters, the story and what the book’s own listing says. An animated story from a book for ages three to seven points to “made for kids”."],"kids":"This is the one platform with a switch, and it is set video by video. “Made for kids” turns off comments, end screens, saving and the bell. Choose “review this setting for every video” and never leave a channel default: in 2025 Disney agreed to pay $10 million after the regulator alleged that children’s videos were mislabelled, often through a channel default. Keep “buy the book” out of the children’s clips. The lawyer’s question is in the kit."},{"id":"instagram","name":"Instagram","hot":["like","send"],"secs":45,"hook":"A space exactly the size of Sami.","capname":"Sami the Sushi","cap":"A picture book about praying side by side","says":[{"t":"Watch time, likes and sends are the three signals that matter most. Sends weigh a little more with people who do not follow you.","g":"A"},{"t":"Accounts that mostly repost lose recommendations.","g":"A"},{"t":"Instagram said in 2023 that a Reel carrying another app’s logo is shown less; a 2026 guide says it still holds.","g":"D"},{"t":"Reels up to three minutes can be recommended to people who do not follow you.","g":"A"},{"t":"A carousel nobody swiped is often shown a second time, so the second picture must work as a cover.","g":"A"},{"t":"Hashtags are capped at five. They say what a post is about; they do not raise reach.","g":"A"}],"plan":[["Post","Reels to meet strangers, carousels of pages for people who already follow. The studies disagree on which reaches further, so use both."],["Length","30 seconds to three minutes. Past three minutes, reach fell by about half (2.7 million Reels)."],["How often","3 to 5 a week: about 12 percent more reach a post than 1 or 2."],["The label","Not required for clearly cartoon art. Required for anything that looks or sounds real, so check the song’s voice."],["Partners","Ask them to accept a Collab post. It appears on both accounts."],["Watch","Sends per reach, and average watch time."]],"myth":["Carousels earn nine times the saves.","Against single pictures, with every size of account pooled. Accounts with 1,000 to 5,000 followers averaged about one save a post in every format, and a median post reaches 233 people. Small numbers are normal."],"kids":"No “made for kids” switch here either. An account that mainly shows children gets stricter settings, so a clip of a child reading should be rare. Speak to the parent; never ask children to comment or sign up."},{"id":"facebook","name":"Facebook","hot":["send","like"],"secs":45,"hook":"When your child asks why we pray differently.","capname":"Sami the Sushi","cap":"The pack’s address on the picture, not in a link","says":[{"t":"Every new video is a Reel. The system predicts how long you watch, whether you finish, and whether you share it to Messenger or WhatsApp.","g":"A"},{"t":"Copied or lightly edited posts are lowered.","g":"A"},{"t":"Inside a group, newer posts and posts with fresh comments rise, and admins can pin.","g":"A"}],"plan":[["Why bother","Its reach per post is weak and its audience is right: 78 percent of US adults aged 30 to 49 use Facebook, against 64 percent on Instagram."],["Post","The same Reel as Instagram, with no other app’s logo. Our reading is that your own film in both places is still your own work; Meta’s page does not say. A Page, not a profile, if the Press is to help run it."],["The link","Some Pages are held to two link posts a month unless they pay. Print the address on the picture itself."],["Groups","Ask the admin first. One large Muslim homeschool group, about 47,700 members, bans self promotion."],["Watch","Shares to Messenger and WhatsApp."]],"myth":["Put the link in the first comment.","Reported in October 2026 as counted inside the two link limit. Post here, but do not build here."],"kids":""},{"id":"linkedin","name":"LinkedIn","hot":["like","comment","send"],"secs":30,"hook":"I wrote a picture book about two ways to pray. Here is why.","capname":"Farah, children’s author","cap":"Three pages to swipe","says":[{"t":"Since March 2026 one model finds posts by their meaning and the author’s headline, and a second predicts likes, comments, shares, clicks and long reading time.","g":"A"},{"t":"Engagement bait, recycled advice and comment pods are reduced.","g":"A"},{"t":"Posts judged to be generic AI writing stay with your own connections and are not recommended further.","g":"A"}],"plan":[["Post","Your own words, with three pages of the book as a swipeable PDF. Documents led in four separate datasets."],["For whom","School leaders, librarians, teachers, journalists. No measured case was found of LinkedIn selling a picture book."],["From whom","A person, not the Press page: one count gives profiles a 63 percent higher engagement rate, with views per post about the same."],["How often","2 a week from your own profile. Studies favour 2 to 5 a week for one account, so if time is short the director posts his own beside yours."],["The film","Post it once. Video reach here fell in 2025, so do not plan around it."],["The link","No preview card: 28 percent fewer views. Type the address in the text, or put it in your own first comment, and compare the two."],["Watch","Comments from people who run schools and libraries."]],"myth":["The first hour decides everything.","Not in LinkedIn’s own account of March 2026: counts are refreshed as a post gains attention. In 2024 it was also testing a way to show a post to the right people for months."],"kids":""}],"week":[{"day":"Mon","tag":"film","full":"Monday","kind":"film","title":"The film","what":"One scene from the book with the rolls moving, opening on a real page or your own voice. The week’s main piece.","where":["TikTok","Reels","Shorts","Facebook"],"why":"Reels and TikTok videos are how strangers meet an account: about three quarters of TikTok views come from the For You feed."},{"day":"Tue","tag":"post","full":"Tuesday","kind":"page","title":"LinkedIn, in your own words","what":"A short true story of one moment, with three pages as a swipeable PDF. Then answer every comment.","where":["LinkedIn"],"why":"Posts where the author replied had about 30 percent higher engagement. A link, not proof of cause."},{"day":"Wed","tag":"talk","full":"Wednesday","kind":"talk","title":"You, to camera","what":"One question a child really asked, and why you wrote the book. Under a minute. The printed copy in your hands once it exists.","where":["TikTok","Reels","Shorts","Facebook"],"why":"A real person on screen is the proof that somebody stands behind AI made pictures. Four weeks of films and talks, each with its own tagged link, show which kind brings adults to the pack."},{"day":"Thu","tag":"pages","full":"Thursday","kind":"page","title":"Pages to swipe","what":"Four to six pages as a carousel. “Mama’s way. Papa’s way.” The second picture must stand alone as a cover.","where":["Instagram","Facebook","LinkedIn","One pin"],"why":"A carousel nobody swiped is often shown again. One fresh pin a week is Pinterest’s own advice."},{"day":"Fri","tag":"list","full":"Friday","kind":"rest","title":"The list, and ten notes","what":"One week, the letter to your list. The other week, ten personal notes to people who should know about the book. No posting.","where":["Email","By hand"],"why":"In one study personal invitations converted about 10 percent and automatic notices about 0.1 percent. Only 16 people adopted in all, so trust the direction and not the size. Authors’ emails earn a 2.75 percent click rate; judge by clicks, never opens."},{"day":"Sat","tag":"film","full":"Saturday","kind":"film","title":"The second film","what":"A short one: the shuffle, a phrase of the song, or a Collab with a partner who already has the parents.","where":["TikTok","Reels","Shorts","Facebook"],"why":"On TikTok more posts buy more chances at one piece that travels; the ordinary video does not improve. On Instagram reach per post rose with each step up in frequency."},{"day":"Sun","tag":"count","full":"Sunday","kind":"rest","title":"Ten minutes with the counts","what":"Write down three numbers: sign ups for the pack by source, sends per reach on the best post, and replies from real people. Then rest.","where":["Notebook"],"why":"A TikTok video has had 96 percent of its reach in ten days. Judge last week’s, not yesterday’s."}],"cast":[{"id":"sami","name":"Sami","role":"In the first seconds of every film, the same drawing every time. He never asks anybody for anything."},{"id":"mallak","name":"Mango Mallak","role":"She is the one who notices the space. Introduce her second."},{"id":"twin1","name":"The Tuna Twins","role":"The shuffle. They carry the refrain and the laugh."},{"id":"tarek","name":"Tempura Tarek","role":"The crunch. One sound, the same every time."},{"id":"mama","name":"Mama","role":"Arms at her sides, forehead on the earth. Her way, shown and never argued."},{"id":"papa","name":"Papa","role":"Arms folded. His way, shown and never argued."},{"id":"wasabi","name":"Imam Wasabi","role":"He answers a child kindly. On screen he gives no ruling."},{"id":"newroll","name":"The new roll","role":"The last page, and the viewer. “There is room.”"}],"routes":[{"name":"Schools, weekend schools and masājid","door":"open","note":"A grown up reads it aloud, and an order form goes home. In the one detailed case found, an author sold 1,000 books in two days at four schools while shops sent about half of theirs back. She had a large publisher and a local bookshop behind her.","g":"C"},{"name":"Your library, asked by a reader","door":"open","note":"Families use their own library’s request form. One librarian added an openly labelled AI illustrated children’s book because a patron asked for it.","g":"C"},{"name":"A free reading, 1 to 7 February","door":"open","note":"World Interfaith Harmony Week, just before Ramaḍān. World Read Aloud Day is expected inside it, on 3 February (check the date). A short reading by video costs nothing.","g":"A"},{"name":"One essay, in your own words","door":"open","note":"The Muslim Vibe ran an essay on this very subject in 2018. Amaliah pays a fee. MuslimMatters takes no writing drafted with AI.","g":"A"},{"name":"A masjid Ramaḍān bazaar","door":"open","note":"Small ones, not conventions. One Texas masjid listed booths from $125 for 9 January 2027, too early for this book; look for the same near your readers. The cheapest convention booth in 2026 was $895, and the hall sold out.","g":"A"},{"name":"Amazon’s print service (KDP)","door":"open","note":"It must be told the pictures are AI generated, the cover included, and later edits do not change that answer. It offers no advance order for a paperback: a scheduled page stays hidden until release day.","g":"A"},{"name":"Midwest Book Review","door":"open","note":"Free for a finished printed copy, though no review is promised.","g":"A"},{"name":"The Children’s Book Review","door":"open","note":"$15 or $25 to be considered, with no review promised.","g":"A"},{"name":"BookLife Review","door":"open","note":"$399, six weeks. Its policy of 10 November 2026: disclose the AI, and the book is not automatically refused. It warns that generic AI pictures will be criticised. For the spring launch, not for Ramaḍān.","g":"A"},{"name":"Islamic School Librarian","door":"ask","note":"She refuses copies from authors and accepts them from publishers, so the Press writes. She has reviewed this subject fairly before, and once told readers to skip a book she believed was AI made. Say it first.","g":"A"},{"name":"Muslim Kids Book Nook","door":"ask","note":"Publishers only, printed copies only, and she features only what she likes. No AI rule seen.","g":"A"},{"name":"Noorart","door":"ask","note":"It shows no public terms for outside titles. The Press wrote to it on 23 December and awaits an answer.","g":""},{"name":"Kirkus","door":"ask","note":"$399 and 7 to 9 weeks, or $450 and 4 to 6 weeks: too late or too tight for Ramaḍān. No rule on AI pictures was found; ask in writing before paying.","g":"A"},{"name":"Publishers Weekly","door":"ask","note":"$25, at least four months before publication. AI use must be disclosed.","g":"A"},{"name":"School Library Journal and Booklist","door":"ask","note":"No stated position on AI pictures was found. The Press asks before sending.","g":""},{"name":"IngramSpark, for shops and libraries","door":"ask","note":"Accepts AI made pictures only with significant human work and a proper credit.","g":"A"},{"name":"Bookshop.org","door":"ask","note":"Asks suppliers to keep AI generated books out, and removes one on complaint if it is not clearly labelled.","g":"A"},{"name":"A storytime in Maadi","door":"ask","note":"Diwan runs children’s storytelling at its Maadi branch. A reading near home is the cheapest rehearsal.","g":"A"},{"name":"Muslim Book Awards","door":"closed","note":"The 2026 rules say no AI in the writing or the pictures. The 2027 rules are not out.","g":"A"},{"name":"Ihsaan Home Academy reviews","door":"closed","note":"No longer accepts AI illustrations.","g":"A"},{"name":"Canadian Children’s Book Centre awards","door":"closed","note":"AI text or AI pictures are not eligible.","g":"A"},{"name":"Forest of Reading","door":"closed","note":"Bars AI text in part or whole, self published books and print on demand.","g":"A"},{"name":"Foreword Reviews and its awards","door":"closed","note":"Reported as refusing AI generated content or pictures. Its own page would not open, so confirm before ruling it out.","g":"B"},{"name":"Mecca Books","door":"closed","note":"It sells “scholar vetted” books. No scholar has read this one yet, so not yet.","g":"A"},{"name":"YouTube Kids, the app","door":"closed","note":"YouTube says AI made content there is limited to a small set of channels. Assume no.","g":"A"},{"name":"Amazon Vine","door":"closed","note":"Needs a seller account and stock in Amazon’s warehouse. A print on demand paperback does not qualify.","g":"A"},{"name":"Cairo Book Fair, as an exhibitor","door":"closed","note":"20 January to 2 February 2027. Exhibitors had to apply by 31 October. Go as a visitor, with the sample copy.","g":"B"}],"tests":[{"id":1,"q":"Does it read as fair to everybody?","act":"Ten Sunni, ten Shia and ten mixed family adults read the one screen offer, then pages 4 to 18.","go":"7 of 10 in every group say what it is and who it is for.","stop":"Nobody in a group can say what it is, or 3 of 10 in any group say it ranks one way. Change the page and ask ten fresh.","sum":"With 7 of 10, the true rate most likely sits between 39 and 89 percent. Judged on 10 January."},{"id":2,"q":"Will reviewers take it once told about the pictures?","act":"The Press writes to ten. The second sentence says the pictures were made with AI tools and the first drafts of the words had AI help.","go":"3 of 10 agree in writing to receive a copy.","stop":"0 of 10. Then parents’ own words must carry the proof.","sum":"With 3 of 10, between 11 and 61 percent. Judged on 17 January."},{"id":3,"q":"Is the child’s question real and recent?","act":"Twelve conversations about the last real time, half outside mixed families. No pitch.","go":"6 of 12 describe one, and 3 of 12 introduce another parent.","stop":"Fewer than 3 of 12. If only mixed families describe it, launch to them first.","sum":"With 6 of 12, between 26 and 75 percent. Judged on 17 January."},{"id":5,"q":"Which opening line fills the free pack?","act":"One page, one pack, two honest lines in equal turns. A: “When your child asks why Papa prays differently.” B: “Cut out the line, and make a space for Sami.”","go":"The pack passes at 20 of 200 visitors, with 10 of those 20 using it. To choose between the lines, keep going to at least 200 visitors for each: a line wins only at twice the other’s rate with 40 sign ups in the lead.","stop":"5 or fewer of 200.","sum":"With 20 of 200, between 6.5 and 15 percent."},{"id":7,"q":"Will people who know you buy?","act":"A hundred personal notes, one link to the live paperback, the full price, a true delivery time.","go":"10 of 100 pay.","stop":"Under 5. Between 5 and 9, change one thing and ask a fresh hundred.","sum":"With 10 of 100, between 5 and 18 percent. Opens only when door two is settled."},{"id":4,"q":"Will a school or masjid take ten copies?","act":"Ten written proposals to named places, each holding the whole book, one written price for ten, a true delivery date, the plain lines about the pictures and page 23, and “no scholar has read it yet” if that is still so.","go":"2 of 10 sign within 45 days.","stop":"0 of 10 (by the rule of three, most likely under 30 percent).","sum":"With 2 of 10, between 5 and 52 percent, so a second ten follows. At 40 percent off $13.99, ten copies cost a school $83.94 and leave $41.94 before freight."}],"sums":{"order":["pb","hc32","hc24","shops"],"formats":{"pb":{"short":"Paperback on Amazon","name":"Paperback on Amazon, printed one at a time","left":4.19,"rows":[["List price","$13.99","chosen"],["Amazon pays 60 percent of that","$8.39","derived"],["Printing, 24 pages, 8.25 inches square","$4.20","found"]],"note":"13.99 × 0.60 − 4.20. Softcovers seen in Muslim shops ran from $11.99 to $13.99, but those at $13.99 had 32 to 40 pages and this book has 24, so the price must be argued. At $12.99 a copy leaves $3.59. Before tax and before the split between you and the Press, which is not yet written down."},"hc32":{"short":"Hardcover, if it grows to 32 pages","name":"Hardcover from your own page, if the book grows to 32 pages","left":8.41,"rows":[["Price, post included ($21.99 and $3 of the post)","$24.99","chosen"],["Printing in the US, 32 pages","$6.89","found"],["Post to a US buyer","$7.42","found"],["Shop fee, 5 percent","$1.25","derived"],["Card fee, 2.9 percent and 30 cents","$1.02","derived"]],"note":"24.99 − 6.89 − 7.42 − 1.25 − 1.02. This printer will not make a 24 page hardcover on coated paper, so it needs eight more pages. Nobody has seen its print quality: a proof comes first. Before sales tax and a $24.95 setup fee for each title. One Muslim press holds $22 for a hardcover."},"hc24":{"short":"Hardcover as it is, 24 pages","name":"Hardcover as it is, 24 pages, printed one at a time","left":0.89,"rows":[["Price, post included","$24.99","chosen"],["Printing, 24 pages","$16.14","found"],["Post to a US buyer","$5.69","found"],["Shop and card fees","$2.27","derived"]],"note":"24.99 − 16.14 − 5.69 − 2.27, from one printer’s own calculator at 8.5 inches square, before sales tax. Another printer’s reported price is lower ($9.10) but leaves about 39 cents on a $21.99 copy at the usual shop discount, and a third makes a 24 page hardcover only in the UK. This is why the paperback comes first."},"shops":{"short":"Paperback through shops","name":"Paperback through shops and libraries","left":2.35,"rows":[["List price","$13.99","chosen"],["Shop discount, 55 percent (40 is the least)","$7.70","chosen"],["Printing, 24 pages","$3.68","found"],["Listing fee, 1.875 percent of list","$0.26","derived"]],"note":"13.99 − 7.70 − 3.68 − 0.26. From a third party copy of the printer’s rate card, so treat it as rough (grade C). This route is for being found by shops and libraries, not for income."}}},"no":[["No clip that suggests a hand drew the pictures.","They were made with AI tools and finished by the Press. The earlier plan’s main engine, your hands drawing a roll, is retired."],["No “the first”, no “scholar approved”.","We could not find another such book; that is not proof. A novel for older children already has a mixed home. No scholar has read this book yet."],["No Sami asking a child for anything.","Sami tells the story. Asks come from you, to adults. Regulators name pressure from characters children trust."],["No paid clicks to sell one paperback.","A US click costs a median $0.60. One paperback leaves $4.19. One click in seven would have to buy (0.60 ÷ 4.19 = 14 percent), and the middle landing page converts 6.6 percent for any action at all."],["No print run on hope.","A factory run cannot arrive for Ramaḍān in any case: 60 to 90 days. It waits until the paid copies cover the printer’s bill, freight and fees."],["No countdown clock, no “only a few left”.","In the one large test read, a timer changed nothing: 14.3 against 14.8 percent."],["No discount to win or to thank a buyer.","One price for every reader. Schools and masājid ordering ten have one written price, the same for all of them."],["No five plans for five screens.","One film, cut once, posted where it fits. At most two new routes are worked by hand at a time."],["No other app’s logo, no #cartoonkids, no SIM or VPN tricks.","Instagram has said it shows marked reposts less. Under that tag, 97 of 100 videos in one small count were low grade AI clips. The trick has no test behind it."],["No reviews from relatives or close friends, and none rewarded.","Amazon bars them, and US rules bar rewards tied to an opinion. Ask readers. About five honest reviews bring most of the gain."],["No arguing in the comments.","Filters on before the first post. Three kind replies, written in advance. The likeliest charge is that this is one side’s book in disguise, because Sami prays his mother’s way. Never debate a ruling."],["No medals.","The Muslim Book Awards and the main Canadian awards are closed to this book. Two general medals would take the entry fee and give it a weak chance. The money goes into copies for schools."],["No book two, plush toy or app.","Not until 8 of the first 40 buyers bring a buyer who pays."]],"unknown":[["May these films be posted from Cairo?","Ask a lawyer in Egypt before the first post, not after. At least 29 people were arrested or prosecuted over online content there in July and August 2025. None of the cases read concerned a children’s book."],["Do views become picture book sales?","No rate was found for any platform. This is why the plan counts sign ups and paid copies, never views."],["Does a post from Cairo reach parents in Toronto or Chicago?","TikTok says region is a signal. How much reach is lost is not published. Watch the share of viewers by country."],["Does an AI label lower reach?","TikTok and Instagram say no. Pinterest says nothing either way, and lets people turn AI pictures down by category."],["Where are Muslim parents?","No figure by platform was found for the US, Canada or the UK."],["How many mixed families are there?","Not found. The nearest figures are old shares of US Muslims by tradition."],["What does a first book like this sell in a year?","No trustworthy figure exists. Plan on tens to low hundreds, and be glad of more."],["Is the free pack’s page “directed to children”?","A question for a lawyer, with four sample videos, before the page opens."],["Was the song made with AI, and who owns it?","The answer decides one label on YouTube and whether it may be used on a post that promotes the book."],["Could the name be confused, and what can be protected?","An old cartoon, Sushi Pack, has a tuna and a character called Wasabi Pow. Pictures made with AI may have little protection in the US. Two questions for a lawyer before the series name is fixed."]],"kit":[["START_HERE.md","Two pages: where things stand, the six doors, and what to do this week."],["PLAN.md","The whole plan, with its evidence marked for how far it can be trusted."],["data/tests.json and data/variables.json","Each test with its go and stop line, and the numbers the decisions rest on, marked found, derived, chosen or unknown."],["WEEK.md","The week on this page, with the first twelve posts sketched for you to rewrite in your own words."],["WORDS.md","Draft lines only: the sentence about the pictures, three promises, three replies. Yours to change."],["QUESTIONS.md","What to ask a lawyer, an accountant and the two scholars."],["research/","The eight files behind this page, with every address that was read."]],"prompt":"I am Farah, the author of the picture book Sami the Sushi: Same Rice. I am attaching my launch kit folder. Read START_HERE.md first, then PLAN.md and data/tests.json.\n\nThen tell me three things, briefly:\n1. Which door of the plan I am at today.\n2. The one thing to do today.\n3. The count I should write down this week.\n\nRules for working with me:\n- Nothing is sent, posted, bought or signed up for unless I say yes to that one thing.\n- Keep every number with its source and its mark (found, derived, chosen, unknown). If the kit does not know, say so.\n- Never write “the first” or “scholar approved” about this book. When the pictures come up, say plainly that they were made with AI tools and finished by the Press.\n- Anything in my voice (a caption, a LinkedIn post, an essay) is a draft for me to rewrite. Ask me before you write it.\n- When I bring a count, read it with the rule in data/tests.json before giving an opinion.","pal":{"book":["Hello. I am Sami. Come and see.",""],"road":["Six doors. I only fit through one at a time.",""],"screens":["The same me, on five screens. I checked.",""],"week":["Five small sittings. I can count that on one hand.",""],"cast":["That is everybody. I am the short one.",""],"routes":["Some places said no. That is all right. Others said come in.",""],"counts":["First we say the number. Then we look.",""],"sums":["One copy, one little pile of coins.",""],"no":["I never ask a child for anything.",""],"unknown":["We do not know yet. That is allowed.",""],"take":["Take me with you. I am light.","earth"]},"pages":[["s05","Mama’s way. Papa’s way.","Sami kneels on a prayer mat at night, thinking of his mother and his father, each in a thought bubble."],["s09","Shuffle, shuffle.","A line of rolls in the masjid, turning to one another as they shuffle over."],["s11","A space exactly the size of Sami.","The line stands shoulder to shoulder with Sami at its end, a small piece of earth on the carpet before him."],["s19","There is room.","Sami holds out his arm to a new roll standing in the sunlit doorway."]]};</script>
+<script>(function(){
+"use strict";
+var D = window.SAMI, $ = function(s,r){return (r||document).querySelector(s)}, $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var root = document.documentElement, calm = root.classList.contains("calm");
+/* the phone asked for less motion: say so, and let the reader choose */
+(function(){ var b=$(".motion"); if(!b||!root.classList.contains("asks-calm")) return; b.hidden=false;
+  if(calm){ b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Let Sami move' } else { b.className="motion quiet"; b.textContent="Keep Sami still" }
+  b.addEventListener("click", function(){ try{ if(calm) localStorage.setItem("sami_motion","full"); else localStorage.removeItem("sami_motion") }catch(e){} var u=location.pathname+(calm?"?motion=full":"?motion=calm"); location.replace(u) }) })();
+function el(tag, cls, html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* marks: a line with no mark comes from the source itself or a controlled test */
+var MARK = {B:"large study",C:"their own numbers",D:"opinion",E:"opinion"};
+function g(x){ return MARK[x] ? ' <span class="g '+x+'">'+MARK[x]+'</span>' : "" }
+function samiHTML(pose){ return pose==="earth" ? '<span class="sami earth"><img src="assets/sami_earth.webp" alt=""></span>' : '<span class="sami" style="--bd:'+(-Math.random()*5).toFixed(2)+'s"><img src="assets/sami.webp" alt=""><i class="lid l"></i><i class="lid r"></i></span>' }
+var NAMES = {twin1:"Tuna Twin",twin2:"Tuna Twin",sami:"Sami",tarek:"Tempura Tarek",mallak:"Mango Mallak",newroll:"The new roll"};
+
+/* ---------- a line of rolls that shuffles over and lets one in ---------- */
+function lineScene(line, o){
+  var rolls={}, order=o.order, mover=o.mover, mi=order.indexOf(mover), mark=line.querySelector(".gapmark"), again=o.again, pos={}, played=false, busy=false;
+  order.forEach(function(n){ rolls[n]=line.querySelector('.roll[data-n="'+n+'"]') });
+  var all=order.map(function(n){return rolls[n]});
+  function stopAll(){ all.forEach(function(r){ r.getAnimations().forEach(function(a){ if(!a.animationName) a.cancel() }) }) }
+  function layout(closed){
+    var W=line.clientWidth, gap=Math.max(4,W*0.012), total=0, x;
+    order.forEach(function(n){ pos[n]={w:rolls[n].getBoundingClientRect().width}; total+=pos[n].w });
+    total += gap*(order.length-1);
+    x=Math.max(4,(W-total)/2 - W*(o.shift||0)); if(x+total>W-4) x=Math.max(2,(W-total)/2);
+    order.forEach(function(n){ pos[n].open=x; x+=pos[n].w+gap });
+    var s=pos[mover].w+gap, last=order[order.length-1];
+    order.forEach(function(n,i){ if(i<mi) pos[n].closed=pos[n].open+s/2; else if(i>mi) pos[n].closed=pos[n].open-s/2 });
+    /* the one who is let in waits to the right of the closed line, by the door */
+    var want=pos[last].closed+pos[last].w+W*0.05, over=want+pos[mover].w+2-W;
+    if(over>0){ over=Math.min(over, pos[order[0]===mover?order[1]:order[0]].closed-2); order.forEach(function(n){ if(n!==mover) pos[n].closed-=over }); want-=over }
+    pos[mover].closed=Math.min(W-pos[mover].w-2, want);
+    order.forEach(function(n){ rolls[n].style.left="0px"; rolls[n].style.transform="translateX("+(closed?pos[n].closed:pos[n].open)+"px)" });
+    if(mark){ mark.style.left=pos[mover].open+"px"; mark.style.width=pos[mover].w+"px" }
+  }
+  function settle(){ busy=false; stopAll(); layout(false); if(mark) mark.style.opacity=0; if(again && !calm) again.classList.add("on") }
+  function shuffle(n, delay){
+    var a=pos[n].closed, b=pos[n].open, m=(a+b)/2;
+    return rolls[n].animate([
+      {transform:"translate("+a+"px,0) scale(1,1)"},
+      {transform:"translate("+a+"px,0) scale(1.06,.93)", offset:.12},
+      {transform:"translate("+((a+m)/2)+"px,-9px) scale(.97,1.04)", offset:.3},
+      {transform:"translate("+m+"px,0) scale(1.05,.94)", offset:.5},
+      {transform:"translate("+((m+b)/2)+"px,-9px) scale(.97,1.04)", offset:.72},
+      {transform:"translate("+b+"px,0) scale(1.05,.95)", offset:.9},
+      {transform:"translate("+b+"px,0) scale(1,1)"}],{duration:1050,delay:delay,easing:"ease-out",fill:"forwards"});
+  }
+  function cheer(n, delay){ var x=pos[n].open; return rolls[n].animate([{transform:"translate("+x+"px,0)"},{transform:"translate("+x+"px,-13px) scale(.97,1.05)"},{transform:"translate("+x+"px,0) scale(1.05,.95)"},{transform:"translate("+x+"px,0)"}],{duration:560,delay:delay||0,easing:"ease-out"}) }
+  function play(){
+    played=true; if(again) again.classList.remove("on"); if(mark) mark.style.opacity=0; stopAll(); layout(true);
+    if(calm){ settle(); return }
+    busy=true;
+    var others=order.filter(function(n){return n!==mover}), last;
+    others.forEach(function(n,i){ last=shuffle(n, i*80) });
+    last.onfinish=function(){
+      if(!busy) return;
+      if(mark) mark.style.opacity=.95;
+      var a=pos[mover].closed, b=pos[mover].open, H=line.clientHeight;
+      var hop=rolls[mover].animate([
+        {transform:"translate("+a+"px,0) scale(1,1)"},
+        {transform:"translate("+a+"px,0) scale(1.1,.86)", offset:.16},
+        {transform:"translate("+((a+b)/2)+"px,"+(-H*0.72)+"px) scale(.94,1.08) rotate(-7deg)", offset:.55},
+        {transform:"translate("+b+"px,0) scale(1.12,.86)", offset:.86},
+        {transform:"translate("+b+"px,0) scale(1,1)"}],{duration:1040,delay:480,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"});
+      hop.onfinish=function(){
+        if(!busy) return;
+        if(mark) mark.style.opacity=0;
+        order.forEach(function(n,i){ rolls[n].style.transform="translateX("+pos[n].open+"px)"; cheer(n, 120+i*45) });
+        setTimeout(function(){ if(busy) settle() }, 1200);
+      };
+    };
+    /* whatever happens to the animations, the scene always ends settled, with its button back */
+    setTimeout(function(){ if(busy) settle() }, 5200);
+  }
+  order.forEach(function(n){ rolls[n].addEventListener("click", function(){ if(!pos[n]||busy) return; if(!calm) cheer(n,0);
+    $$(".tag.on",line).forEach(function(t){t.classList.remove("on")});
+    var t=rolls[n].querySelector(".tag"); if(!t){ t=el("span","tag",NAMES[n]); rolls[n].appendChild(t) } void t.offsetWidth; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on")},1600) }) });
+  if(again) again.addEventListener("click", play);
+  var rt, lastW=window.innerWidth;
+  window.addEventListener("resize", function(){ if(window.innerWidth===lastW) return; lastW=window.innerWidth; clearTimeout(rt); rt=setTimeout(function(){ if(played) settle(); else layout(true) },180) });
+  var imgs=$$("img",line), left=imgs.filter(function(im){return !(im.complete&&im.naturalWidth)}).length;
+  function ready(){ layout(true); if(o.auto) setTimeout(play, 700); else if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); setTimeout(play,350) } },{threshold:.7}); io.observe(line) } else settle() }
+  if(!left) ready(); else imgs.forEach(function(im){ im.addEventListener("load", function(){ if(--left===0) ready() }) });
+}
+(function(){
+  var h=$(".hero .line"); if(h) lineScene(h,{order:["twin1","twin2","sami","tarek","mallak"],mover:"sami",again:$(".hero .again"),auto:true,shift:.05});
+  var r=$(".room .line"); if(r) lineScene(r,{order:["twin1","twin2","sami","newroll","tarek","mallak"],mover:"newroll",again:$(".room .again"),auto:false,shift:0});
+  if(!calm){ var hero=$(".hero"); for(var i=0;i<7;i++){ var p=el("i","petal"); p.style.left=(58+Math.random()*40)+"%"; p.style.setProperty("--dx",(Math.random()*90-70)+"px"); p.style.animationDuration=(11+Math.random()*10)+"s"; p.style.animationDelay=(-Math.random()*18)+"s"; hero.appendChild(p) } }
+  /* nothing breathes, blinks or sways while it is off the screen */
+  if("IntersectionObserver" in window){ var rest=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle("asleep", !e.isIntersecting) }) },{rootMargin:"80px"}); $$(".hero,.room").forEach(function(s){rest.observe(s)}) }
+})();
+
+/* ---------- Sami stands at the head of each part, says one thing, and hops when you do something there ---------- */
+var guides={};
+function hopGuide(id){ var gd=guides[id]; if(!gd||calm) return; var s=gd.querySelector(".sami"); s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop") }
+(function(){
+  if(!D.pal) return;
+  Object.keys(D.pal).forEach(function(id){
+    var sec=document.getElementById(id); if(!sec) return; var h=sec.querySelector(".sentence")||sec.querySelector("h2"); if(!h) return;
+    var gd=el("div","guide",'<button type="button" aria-label="Sami. Tap him and he hops.">'+samiHTML(D.pal[id][1])+'</button><p class="say">'+esc(D.pal[id][0])+'</p>');
+    h.parentNode.insertBefore(gd,h); guides[id]=gd;
+    gd.querySelector("button").addEventListener("click", function(){ hopGuide(id); var p=gd.querySelector(".say"); p.classList.remove("nudge"); void p.offsetWidth; p.classList.add("nudge") });
+  });
+  var list=Object.keys(guides).map(function(k){return guides[k]});
+  if(calm||!("IntersectionObserver" in window)){ list.forEach(function(gd){gd.classList.add("in")}); return }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target) } }) },{rootMargin:"0px 0px -18% 0px"});
+  list.forEach(function(gd){io.observe(gd)});
+})();
+function react(node){ var s=node.closest("section"); if(s && s.id) hopGuide(s.id) }
+
+/* days to Ramadan: a planning figure for the author, worked out from today's date */
+(function(){ var n=$("[data-days]"); if(!n) return; var t=new Date(D.meta.ramadan+"T00:00:00"), d=Math.ceil((t-new Date())/864e5); n.textContent = d>0 ? d : 0; var l=$("[data-days-label]"); if(l && d<=0) l.textContent="Ramaḍān has begun, by the expected date." })();
+
+/* ---------- the road ---------- */
+(function(){
+  var list=$(".road-list"); if(!list) return;
+  var door='<svg class="mini" viewBox="0 0 54 72" aria-hidden="true"><path d="M3 72V28C3 13 14 3 27 3s24 10 24 25v44z" fill="var(--stone)"/><path d="M9 72V29C9 17 17 9 27 9s18 8 18 20v43z" fill="var(--lantern)"/><g class="leaf"><path d="M9 72V29C9 17 17 9 27 9s18 8 18 20v43z" fill="var(--door)"/><path d="M27 9v63" stroke="var(--door-deep)" stroke-width="1.5"/><circle cx="23" cy="44" r="2.2" fill="var(--lantern)"/><circle cx="31" cy="44" r="2.2" fill="var(--lantern)"/></g></svg>';
+  D.road.forEach(function(s,i){
+    var li=el("li","stop"); li.id="door-"+(i+1);
+    var why=s.why.map(function(w){return "<li>"+w.t+g(w.g)+"</li>"}).join("");
+    li.innerHTML='<i class="pin"></i><button aria-expanded="false" aria-controls="p'+i+'"><span class="when">'+esc(s.when)+'</span><h3>'+s.title+'</h3><span class="beat">'+s.beat+'</span>'+door+'</button>'+
+      '<div class="panel" id="p'+i+'"><div><div class="in"><div><h4>What happens here</h4><ul>'+s.does.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div><div><h4>Why, from what was read</h4><ul>'+why+'</ul></div><p class="count"><b>The count that opens the next door.</b> '+s.count+'</p></div></div></div>';
+    list.appendChild(li);
+  });
+  var walker=el("div","walker",samiHTML()); walker.setAttribute("aria-hidden","true"); list.appendChild(walker);
+  var stops=$$(".stop",list), cur=-1;
+  function hop(){ if(calm) return; walker.classList.remove("hop"); void walker.offsetWidth; walker.classList.add("hop") }
+  /* Sami keeps pace with the reader down the road, and hops each time he reaches a door */
+  function place(){
+    var mid=window.innerHeight*0.42, lr=list.getBoundingClientRect(), best=0;
+    var y=mid-lr.top-30, lo=stops[0].offsetTop+4, hi=stops[stops.length-1].offsetTop+4;
+    y=Math.max(lo, Math.min(hi, y));
+    stops.forEach(function(s,i){ if(s.offsetTop<=y+34){ best=i; s.classList.add("seen") } });
+    walker.style.transform="translateY("+y+"px)";
+    if(best!==cur){ cur=best; hop() }
+  }
+  var tick=false; window.addEventListener("scroll", function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ place(); tick=false }) } },{passive:true});
+  window.addEventListener("resize", place); place();
+  stops.forEach(function(li){ li.querySelector("button").addEventListener("click", function(){ var o=li.classList.toggle("open"); this.setAttribute("aria-expanded", o); hop(); setTimeout(place, 650) }) });
+  if(stops[0]){ stops[0].classList.add("open"); stops[0].querySelector("button").setAttribute("aria-expanded","true") }
+})();
+
+/* ---------- five screens ---------- */
+(function(){
+  var tabs=$(".tabs"), out=$(".screen-out"); if(!tabs) return;
+  var ICON={like:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',comment:'<path d="M4 5h16v11H9l-5 4z"/>',send:'<path d="M3 11 21 3l-7 18-3-7z"/>',save:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
+  var NAME={like:"Like",comment:"Reply",send:"Send",save:"Save"};
+  function show(id, first){
+    var s=D.screens.filter(function(x){return x.id===id})[0]; if(!s) return;
+    $$(".tab",tabs).forEach(function(t){ t.setAttribute("aria-pressed", t.dataset.id===id) });
+    var rail=s.hot.map(function(k){ return '<span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+ICON[k]+'</svg>'+NAME[k]+'</span>' }).join("");
+    out.innerHTML='<div class="phone" aria-hidden="true"><div class="glass"><p class="hook">'+s.hook+'</p><div class="mini-line"></div><div class="cap"><b>'+esc(s.capname)+'</b>'+s.cap+'</div><div class="rail">'+rail+'</div><div class="bar"><i></i></div></div></div>'+
+     '<div><h3>What '+esc(s.name)+' itself says it counts</h3><ul class="says">'+s.says.map(function(x){return "<li><span>"+x.t+g(x.g)+"</span></li>"}).join("")+'</ul>'+
+     '<h3>What to post here</h3><dl class="kv">'+s.plan.map(function(p){return "<dt>"+esc(p[0])+"</dt><dd>"+p[1]+"</dd>"}).join("")+'</dl>'+
+     '<div class="myth"><h3>Not true, though you will hear it</h3><p><s>'+s.myth[0]+'</s></p><p>'+s.myth[1]+'</p></div>'+
+     (s.kids?'<div class="myth kids"><h3>Because the subject is a children’s book</h3><p>'+s.kids+'</p></div>':'')+'</div>';
+    var ml=$(".mini-line",out); ["twin1","twin2","sami","tarek","mallak"].forEach(function(n,i){ var im=el("img"); im.src="assets/"+n+".webp"; im.alt=""; if(n==="tarek") im.style.height="112%"; if(n==="sami") im.style.height="100%"; im.className="act a"+i; ml.appendChild(im) });
+    var bar=$(".bar i",out); if(bar){ if(calm){ bar.style.width="100%" } else { bar.animate([{width:"0%"},{width:"100%"}],{duration:3200,iterations:2,easing:"linear",fill:"forwards"}) } }
+    if(!first) react(tabs);
+  }
+  D.screens.forEach(function(s){ var b=el("button","tab",esc(s.name)); b.type="button"; b.dataset.id=s.id; b.addEventListener("click",function(){show(s.id)}); tabs.appendChild(b) });
+  show(D.screens[0].id, true);
+})();
+
+/* ---------- the week ---------- */
+(function(){
+  var days=$(".days"), card=$(".daycard"); if(!days) return;
+  function show(i, first){ var d=D.week[i]; $$(".day",days).forEach(function(b,j){ b.setAttribute("aria-pressed", j===i) });
+    card.innerHTML='<h3>'+d.full+': '+d.title+'</h3><p>'+d.what+'</p><div class="where">'+d.where.map(function(w){return '<span class="pill">'+esc(w)+'</span>'}).join("")+'</div><p class="because">'+d.why+'</p>'; if(!first) react(days) }
+  D.week.forEach(function(d,i){ var b=el("button","day "+d.kind,'<b>'+esc(d.day)+'</b><i>'+esc(d.tag)+'</i>'); b.type="button"; b.setAttribute("aria-label",d.full+": "+d.title); b.addEventListener("click",function(){show(i)}); days.appendChild(b) });
+  show((new Date().getDay()+6)%7, true);
+})();
+
+/* ---------- pages of the book, and the cast ---------- */
+(function(){ var pg=$(".pages"); if(pg) D.pages.forEach(function(p){ pg.appendChild(el("figure",null,'<img src="assets/'+p[0]+'.jpg" width="560" height="622" loading="lazy" alt="'+esc(p[2])+'"><figcaption>'+esc(p[1])+'</figcaption>')) });
+  var row=$(".castrow"); if(!row) return;
+  D.cast.forEach(function(c){ row.appendChild(el("div","who",'<div class="pic"><img src="assets/'+c.id+'.webp" alt="'+esc(c.name)+', as seen in the book" loading="lazy"></div><b>'+esc(c.name)+'</b><span>'+c.role+'</span>')) });
+})();
+
+/* ---------- places off the feed ---------- */
+(function(){ var rt=$(".rt"), f=$(".filter"); if(!rt) return;
+  var LAB={open:"Open",ask:"Ask first",closed:"Closed to this book"}, DOT={open:'<circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/>',ask:'<circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/>',closed:'<circle cx="9" cy="9" r="7.8" fill="currentColor"/>'};
+  D.routes.forEach(function(r){ var d=el("div","route"); d.dataset.k=r.door;
+    d.innerHTML='<svg class="d '+r.door+'-c" viewBox="0 0 18 18" aria-hidden="true">'+DOT[r.door]+'</svg><b>'+esc(r.name)+'</b><i class="'+r.door+'-c">'+LAB[r.door]+'</i><span>'+r.note+g(r.g)+'</span>'; rt.appendChild(d) });
+  var kinds=[["open","Open"],["ask","Ask first"],["closed","Closed"],["all","All"]];
+  function pick(k,b){ $$(".chip",f).forEach(function(c){c.setAttribute("aria-pressed",c===b)}); $$(".route",rt).forEach(function(r){ r.hidden = !(k==="all"||r.dataset.k===k) }) }
+  kinds.forEach(function(k,i){ var n=k[0]==="all"?D.routes.length:D.routes.filter(function(r){return r.door===k[0]}).length; var b=el("button","chip",k[1]+' <span class="num">'+n+'</span>'); b.type="button"; b.setAttribute("aria-pressed", i===0);
+    b.addEventListener("click",function(){ pick(k[0],b); react(f) }); f.appendChild(b) });
+  $$(".route",rt).forEach(function(r){ r.hidden = r.dataset.k!=="open" });
+})();
+
+/* lists that show a few and keep the rest folded */
+function fold(items, keep, btn, more, fewer){ if(!btn) return; var open=false; function set(){ items.forEach(function(x,i){ x.hidden = !open && i>=keep }); btn.textContent = open ? fewer : more; btn.setAttribute("aria-expanded", open) } btn.addEventListener("click", function(){ open=!open; set(); react(btn) }); set() }
+
+/* ---------- tests + count reader ---------- */
+(function(){ var box=$(".tests"); if(!box) return;
+  D.tests.forEach(function(t){ box.appendChild(el("div","test",'<p class="q">'+t.q+'</p><p>'+t.act+'</p><div class="lines"><div><b class="go">Go</b><span>'+t.go+'</span></div><div><b class="stp">Stop</b><span>'+t.stop+'</span></div></div><p class="sum">'+t.sum+' <span class="ref">Test '+t.id+' in the folder.</span></p>')) });
+  fold($$(".test",box), 3, $("#moretests"), "Show the other three", "Show fewer");
+  var x=$("#rx"), n=$("#rn"), out=$("#rout"), track=$(".track"), bar=$(".track i");
+  function read(){ var xs=x.value.trim(), ns=n.value.trim(), X=parseInt(xs,10), N=parseInt(ns,10);
+    if(xs===""||ns===""||isNaN(X)||isNaN(N)){ out.textContent="Type both numbers."; track.hidden=true; return }
+    if(X<0||N<1){ out.textContent="Use a whole number of people, with at least one asked."; track.hidden=true; return }
+    if(X>N){ out.textContent="More said yes than were asked. Check the two numbers."; track.hidden=true; return }
+    var p=(X+2)/(N+4), h=1.96*Math.sqrt(p*(1-p)/(N+4)), lo=Math.max(0,p-h), hi=Math.min(1,p+h);
+    out.textContent = X===0 ? "None in "+N+". By the rule of three, the true rate is most likely under "+Math.min(100,300/N).toFixed(1)+" percent." : X+" of "+N+" is "+(100*X/N).toFixed(1)+" percent. The true rate most likely sits between "+(100*lo).toFixed(1)+" and "+(100*hi).toFixed(1)+" percent.";
+    track.hidden=false; bar.style.left=(100*lo)+"%"; bar.style.width=Math.max(1.5,100*(hi-lo))+"%" }
+  [x,n].forEach(function(i){ i.addEventListener("input",read); i.addEventListener("change",function(){react(i)}) }); read();
+})();
+
+/* ---------- sums ---------- */
+(function(){ var r=$("#copies"); if(!r||!D.sums.order.length) return; var S=D.sums, big=$("#net"), cp=$("#cp"), led=$(".ledger"), pick=$(".pick"), cur=S.order[0], fmt=function(v){return "$"+Math.round(v).toLocaleString("en-US")};
+  function draw(){ var f=S.formats[cur], q=parseInt(r.value,10); cp.textContent=q.toLocaleString("en-US"); big.textContent=fmt(q*f.left);
+    led.innerHTML=f.rows.map(function(w){return '<div><dt>'+w[0]+'</dt><span class="kind '+w[2]+'">'+w[2]+'</span><dd>'+w[1]+'</dd></div>'}).join("")+'<div><dt><b>Left on each copy</b></dt><span class="kind derived">derived</span><dd>$'+f.left.toFixed(2)+'</dd></div>'; $("#fnote").innerHTML=f.note;
+    $$("button",pick).forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.k===cur) }) }
+  S.order.forEach(function(k){ var b=el("button",null,esc(S.formats[k].short)+'<span class="num">$'+S.formats[k].left.toFixed(2)+'</span>'); b.type="button"; b.dataset.k=k; b.addEventListener("click",function(){cur=k;draw();react(pick)}); pick.appendChild(b) });
+  r.addEventListener("input",draw); draw();
+})();
+
+/* ---------- lists ---------- */
+(function(){ var no=$(".nos"); if(no){ D.no.forEach(function(n){ no.appendChild(el("li",null,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></svg><div><b>'+n[0]+'</b><span>'+n[1]+'</span></div>')) }); fold($$("li",no), 7, $("#moreno"), "Show all thirteen", "Show fewer") }
+  var u=$(".unk"); if(u){ D.unknown.forEach(function(n){ u.appendChild(el("div",null,'<b>'+n[0]+'</b>'+n[1])) }); fold($$("div",u), 6, $("#moreunk"), "Show the rest", "Show fewer") }
+  var pr=$(".prompt"); if(pr) pr.textContent=D.prompt;
+  var cb=$("#copy"); if(cb) cb.addEventListener("click",function(){ var lab=cb.querySelector("span");
+    function done(){ lab.textContent="Copied"; react(cb); setTimeout(function(){lab.textContent="Copy the prompt"},2400) }
+    function sel(){ var r=document.createRange(); r.selectNodeContents(pr); var s=getSelection(); s.removeAllRanges(); s.addRange(r); lab.textContent="Selected. Now press copy"; setTimeout(function(){lab.textContent="Copy the prompt"},3200) }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(D.prompt).then(done, sel) } else sel() });
+})();
+
+/* section heads rise once */
+(function(){ var els=$$(".rise"); if(calm||!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in")}); return }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target) } }) },{rootMargin:"0px 0px -12% 0px"}); els.forEach(function(e){io.observe(e)}) })();
+})();
+</script>
+</body>
+</html>
