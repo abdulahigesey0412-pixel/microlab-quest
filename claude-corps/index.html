@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Claude Corps, A to Z</title>
+<style>
+:root{
+  --ink:#1d1d1f; --soft:#6e6e73; --line:#e5e5ea; --bg:#f5f5f7; --card:#ffffff;
+  --accent:#a8461f; --accent-soft:#fbeee8;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 72px}
+header{padding:44px 4px 22px}
+.eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+h1{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.lede{font-size:19px;color:var(--soft);margin:0}
+.greet{display:none;background:var(--card);border-radius:var(--r);padding:16px 18px;margin:20px 0 0;border:1px solid var(--line)}
+.greet.on{display:block}
+.progress{position:sticky;top:0;z-index:5;background:rgba(245,245,247,.92);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+  padding:12px 4px;margin:0 -4px 8px;border-bottom:1px solid var(--line)}
+.progress .row{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:6px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:8px;transition:width .35s ease}
+details{background:var(--card);border-radius:var(--r);margin:14px 0;border:1px solid var(--line);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 18px;min-height:64px;display:flex;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.st{flex:1}
+.st b{display:block;font-size:18px;line-height:1.25}
+.st small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.chev{flex:0 0 auto;width:12px;height:12px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);
+  transform:rotate(45deg);margin-right:6px;transition:transform .25s ease}
+details[open] .chev{transform:rotate(225deg)}
+.done .num{background:var(--accent);color:#fff}
+.body{padding:0 18px 20px}
+.body p{margin:0 0 12px}
+.body h3{font-size:16px;margin:20px 0 8px}
+ul.plain{margin:0 0 12px;padding-left:20px}
+ul.plain li{margin:0 0 6px}
+.check{list-style:none;margin:6px 0 14px;padding:0}
+.check li{border-top:1px solid var(--line)}
+.check li:first-child{border-top:0}
+.check label{display:flex;gap:14px;align-items:flex-start;padding:13px 2px;min-height:52px;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;margin:1px 0 0;
+  border:2px solid #c7c7cc;border-radius:8px;background:#fff;cursor:pointer;position:relative}
+.check input:checked{background:var(--accent);border-color:var(--accent)}
+.check input:checked::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;
+  border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.check input:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+.check .t{flex:1}
+.check .t small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.yn{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.yn:first-of-type{border-top:0}
+.yn .q{flex:1 1 100%}
+.yn button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}
+.yn button[aria-pressed="true"].y{background:var(--accent);border-color:var(--accent);color:#fff}
+.yn button[aria-pressed="true"].n{background:var(--ink);border-color:var(--ink);color:#fff}
+.verdict{background:var(--bg);border-radius:12px;padding:12px 14px;margin:10px 0 0;font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;
+  background:var(--accent);color:#fff;font-weight:600;padding:0 18px;margin:10px 0;text-align:center}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.note{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0}
+.quote{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:8px 0 14px;font-style:italic;color:#3a3a3c}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.facts div{background:var(--bg);border-radius:12px;padding:12px}
+.facts b{display:block;font-size:20px}
+.facts span{font-size:13px;color:var(--soft)}
+.timeline{list-style:none;padding:0;margin:4px 0 12px}
+.timeline li{position:relative;padding:0 0 14px 26px}
+.timeline li::before{content:"";position:absolute;left:6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.timeline li::after{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:var(--line)}
+.timeline li:last-child::after{display:none}
+.timeline li.now::before{background:#fff;border:2px solid var(--accent)}
+footer{color:var(--soft);font-size:14px;padding:22px 4px 0}
+.reset{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+@media (min-width:760px){
+  header{padding:72px 4px 28px}
+  h1{font-size:46px}
+  .wrap{padding:0 28px 96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">A guide in eight parts</p>
+  <h1>Claude Corps, from A to Z</h1>
+  <p class="lede">How to get into a paid year putting AI to work for a nonprofit. Tick each step as you go; your ticks stay on this device.</p>
+  <div class="greet" id="greet"></div>
+</header>
+
+<div class="progress" aria-live="polite">
+  <div class="row"><span>Your progress</span><span id="pcount">0 of 0</span></div>
+  <div class="bar"><i id="pbar"></i></div>
+</div>
+
+<!-- 1 -->
+<details id="s1" open>
+<summary><span class="num">1</span><span class="st"><b>What Claude Corps is</b><small>The fellowship in five lines</small></span><span class="chev"></span></summary>
+<div class="body">
+  <div class="facts">
+    <div><b>$85,000</b><span>salary for the year, with benefits</span></div>
+    <div><b>12 months</b><span>full time, at a nonprofit</span></div>
+    <div><b>28 Feb 2027</b><span>last day to apply for Cohort 3</span></div>
+    <div><b>Aug 2027</b><span>Cohort 3 begins</span></div>
+  </div>
+  <ul class="plain">
+    <li>A one year, full time fellowship run by Anthropic with CodePath and Social Finance. Anthropic pays for it.</li>
+    <li>You are a CodePath employee on $85,000, with medical, dental and vision insurance, a 401(k) and paid time off.</li>
+    <li>You work inside a nonprofit or public service organisation, using Claude to help its staff do their work better.</li>
+    <li>Fellows join in cohorts. 1,000 fellows across three cohorts; Cohort 3 has about 700 places and starts August 2027.</li>
+    <li>Applications are read on a rolling basis until 28 February 2027, so apply early rather than on the last day.</li>
+  </ul>
+  <ul class="check" data-sec="s1">
+    <li><label><input type="checkbox" data-k="s1a"><span class="t">I read the official fellow page<small><a href="https://www.anthropic.com/claude-corps/fellow" target="_blank" rel="noopener">anthropic.com/claude-corps/fellow</a></small></span></label></li>
+    <li><label><input type="checkbox" data-k="s1b"><span class="t">I read the CodePath page<small><a href="https://www.codepath.org/claude-corps" target="_blank" rel="noopener">codepath.org/claude-corps</a></small></span></label></li>
+  </ul>
+  <p style="font-size:14px;color:var(--soft)">Overview: <a href="https://www.anthropic.com/claude-corps" target="_blank" rel="noopener">anthropic.com/claude-corps</a></p>
+</div>
+</details>
+
+<!-- 2 -->
+<details id="s2">
+<summary><span class="num">2</span><span class="st"><b>Am I eligible?</b><small>A quick yes or no check</small></span><span class="chev"></span></summary>
+<div class="body">
+  <p>These come from the official pages. Tap yes or no for each.</p>
+  <div id="yn">
+    <div class="yn" data-k="e1"><span class="q">I will be 18 or older by the cohort’s start date.</span><button class="y" type="button">Yes</button><button class="n" type="button">No</button></div>
+    <div class="yn" data-k="e2"><span class="q">I am allowed to work in the US without employer sponsorship.</span><button class="y" type="button">Yes</button><button class="n" type="button">No</button></div>
+    <div class="yn" data-k="e3"><span class="q">I am at the very start of my career.</span><button class="y" type="button">Yes</button><button class="n" type="button">No</button></div>
+    <div class="yn" data-k="e4"><span class="q">I already use AI tools in my daily life or work.</span><button class="y" type="button">Yes</button><button class="n" type="button">No</button></div>
+    <div class="yn" data-k="e5"><span class="q">I have taken real action on a cause, community or problem I care about.</span><button class="y" type="button">Yes</button><button class="n" type="button">No</button></div>
+    <div class="yn" data-k="e6"><span class="q">I am willing to move to the host organisation’s city if needed.</span><button class="y" type="button">Yes</button><button class="n" type="button">No</button></div>
+    <div class="yn" data-k="e7"><span class="q">I do not plan to be enrolled in a full time study programme during the year.</span><button class="y" type="button">Yes</button><button class="n" type="button">No</button></div>
+  </div>
+  <div class="verdict" id="verdict">Answer all seven to see where you stand.</div>
+  <p style="margin-top:14px">Good to know: there is no minimum education requirement and no coding is needed. A one time relocation stipend helps with a move, and a remote placement is not guaranteed.</p>
+</div>
+</details>
+
+<!-- 3 -->
+<details id="s3">
+<summary><span class="num">3</span><span class="st"><b>Free courses first</b><small>Two required, six that make you stronger</small></span><span class="chev"></span></summary>
+<div class="body">
+  <p>All courses are free at Claude Academy. Sign in with the same personal email you will use for the application.</p>
+  <h3>Required for the application</h3>
+  <ul class="check" data-sec="s3">
+    <li><label><input type="checkbox" data-k="c1"><span class="t">Claude 101<small><a href="https://academy.claude.com/courses/claude-101" target="_blank" rel="noopener">Open the course</a></small></span></label></li>
+    <li><label><input type="checkbox" data-k="c2"><span class="t">AI Fluency: Framework and foundations<small><a href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank" rel="noopener">Open the course</a></small></span></label></li>
+  </ul>
+  <p class="note">Together these take about six and a half hours. You upload both completion certificates with your application, so finish them before you apply.</p>
+  <h3>Recommended next</h3>
+  <ul class="check" data-sec="s3">
+    <li><label><input type="checkbox" data-k="c3"><span class="t">AI Fluency for nonprofits<small>Closest to the actual job. <a href="https://academy.claude.com/courses/ai-fluency-for-nonprofits" target="_blank" rel="noopener">Open</a></small></span></label></li>
+    <li><label><input type="checkbox" data-k="c4"><span class="t">Introduction to evals<small>How to check whether AI output can be trusted. <a href="https://academy.claude.com/courses/introduction-to-evals" target="_blank" rel="noopener">Open</a></small></span></label></li>
+    <li><label><input type="checkbox" data-k="c5"><span class="t">Claude Code 101<small>Building real tools with Claude. <a href="https://academy.claude.com/courses/claude-code-101" target="_blank" rel="noopener">Open</a></small></span></label></li>
+    <li><label><input type="checkbox" data-k="c6"><span class="t">Building effective human agent teams<small>Keeping people in charge of AI work. <a href="https://academy.claude.com/courses/building-effective-human-agent-teams" target="_blank" rel="noopener">Open</a></small></span></label></li>
+    <li><label><input type="checkbox" data-k="c7"><span class="t">Introduction to Model Context Protocol<small>How Claude connects to other tools. <a href="https://academy.claude.com/courses/introduction-to-model-context-protocol" target="_blank" rel="noopener">Open</a></small></span></label></li>
+    <li><label><input type="checkbox" data-k="c8"><span class="t">AI capabilities and limitations<small>Knowing where AI helps and where it fails. <a href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank" rel="noopener">Open</a></small></span></label></li>
+  </ul>
+  <h3>Two habits that help</h3>
+  <ul class="plain">
+    <li>Academy gives at most three completion badges a day. Plan for it; a fourth quiz waits until tomorrow.</li>
+    <li>When a badge arrives, check your full name is on it (use Edit name if needed), then press “Add to LinkedIn”.</li>
+  </ul>
+</div>
+</details>
+
+<!-- 4 -->
+<details id="s4">
+<summary><span class="num">4</span><span class="st"><b>The application</b><small>What it asks and how to write it</small></span><span class="chev"></span></summary>
+<div class="body">
+  <p>The form is short: a few questions about you, your two course certificates, two short written answers, and optional demographic questions.</p>
+  <h3>The two short answers</h3>
+  <p>The official page describes them as one about a time you made an impact in your community, and one about a time you learned from a mistake or setback. When Abdulahi applied in November 2026, the form worded them like this:</p>
+  <p class="quote">“Tell us about something you did for a community you belong to that nobody asked you to do. What was the problem, what did you actually do, and what did it cost you to keep going?”</p>
+  <p class="quote">“Tell us about a specific time you used AI to get something real done for yourself or someone else. What worked, what didn’t, and where did you decide a person needed to stay involved?”</p>
+  <p>Wording can change, so answer what your form actually says.</p>
+  <h3>How to write them well</h3>
+  <ul class="plain">
+    <li><b>One real story each.</b> Small and true beats big and vague.</li>
+    <li><b>Name who it helped.</b> A neighbour, a masjid, a club, a small business, a class.</li>
+    <li><b>Use numbers you can prove.</b> How many people, how many hours, how many weeks. Nothing you could not show.</li>
+    <li><b>Show judgement with AI.</b> The moment you checked its work, caught a mistake, or decided a person had to make the call.</li>
+    <li><b>Draft first in your own words,</b> then improve with Claude, then read it aloud: every sentence should still sound like you.</li>
+  </ul>
+  <ul class="check" data-sec="s4">
+    <li><label><input type="checkbox" data-k="a1"><span class="t">I picked one personal email for everything Claude Corps</span></label></li>
+    <li><label><input type="checkbox" data-k="a2"><span class="t">I drafted answer one</span></label></li>
+    <li><label><input type="checkbox" data-k="a3"><span class="t">I drafted answer two</span></label></li>
+    <li><label><input type="checkbox" data-k="a4"><span class="t">Someone I trust read both answers</span></label></li>
+    <li><label><input type="checkbox" data-k="a5"><span class="t">I submitted the application</span></label></li>
+  </ul>
+  <a class="btn" href="https://job-boards.greenhouse.io/claudecorps/jobs/4402649009" target="_blank" rel="noopener">Open the application</a>
+  <p style="font-size:15px;color:var(--soft)">On the form, tick only boxes that are true, and give the real date you could start full time.</p>
+</div>
+</details>
+
+<!-- 5 -->
+<details id="s5">
+<summary><span class="num">5</span><span class="st"><b>The stages</b><small>What happens after you apply</small></span><span class="chev"></span></summary>
+<div class="body">
+  <ol class="timeline">
+    <li><b>Application review.</b> Read as applications arrive.</li>
+    <li><b>Timed take home.</b> Read every instruction before you start the clock. One part allows AI and one does not. Its rules forbid sharing any of its content, so no one can tell you what is in it.</li>
+    <li><b>25 minute live screen.</b> A video call about your journey, an independent technical project you did, and how you work with others.</li>
+    <li><b>Final round.</b> Two back to back 20 minute video interviews.</li>
+    <li><b>Host matching.</b> You meet two or three nonprofits and both sides choose.</li>
+    <li><b>Offer.</b> Then Foundations online, and Basecamp, a week in person with your cohort.</li>
+  </ol>
+  <p class="note">CodePath’s advice for the interviews: nothing technical to study. Bring real examples.</p>
+  <ul class="check" data-sec="s5">
+    <li><label><input type="checkbox" data-k="g1"><span class="t">I check email and spam every few days after applying</span></label></li>
+    <li><label><input type="checkbox" data-k="g2"><span class="t">I wrote three stories I can tell in a minute each<small>My journey, a project I built, a time I worked through something with others</small></span></label></li>
+  </ul>
+</div>
+</details>
+
+<!-- 6 -->
+<details id="s6">
+<summary><span class="num">6</span><span class="st"><b>Build one real thing people use</b><small>The strongest evidence you can bring</small></span><span class="chev"></span></summary>
+<div class="body">
+  <p>CodePath says strong applicants have built something other people used: a website, app, automation, dashboard or AI project. It does not need to be big or from a job. Pick one idea, build it with Claude, and get a few real people using it.</p>
+  <h3>Ideas for a nonprofit or community</h3>
+  <ul class="plain">
+    <li>A sign up and reminder sheet for a food drive or masjid volunteers.</li>
+    <li>A one page site for a local group with events, hours and a contact form.</li>
+    <li>A homework help guide for a youth programme, checked by a teacher.</li>
+    <li>A plain language summary of a long form or policy that people struggle with.</li>
+    <li>A small dashboard that turns a messy spreadsheet into clear weekly numbers.</li>
+    <li>A study game or flashcards for a class or a friend’s exam.</li>
+    <li>An intake checklist that helps a small charity answer the same questions faster.</li>
+  </ul>
+  <p>Keep notes as you go: what you asked Claude, what went wrong, what you checked by hand, and who used it. Those notes become your interview stories.</p>
+  <ul class="check" data-sec="s6">
+    <li><label><input type="checkbox" data-k="b1"><span class="t">I chose one project and one person it helps</span></label></li>
+    <li><label><input type="checkbox" data-k="b2"><span class="t">A first version is in someone’s hands</span></label></li>
+    <li><label><input type="checkbox" data-k="b3"><span class="t">I improved it from their feedback</span></label></li>
+    <li><label><input type="checkbox" data-k="b4"><span class="t">I can say who used it and one number</span></label></li>
+  </ul>
+</div>
+</details>
+
+<!-- 7 -->
+<details id="s7">
+<summary><span class="num">7</span><span class="st"><b>Abdulahi’s progress so far</b><small>One applicant’s path, for encouragement</small></span><span class="chev"></span></summary>
+<div class="body">
+  <ol class="timeline">
+    <li><b>28 November 2026.</b> Applied, with both required courses done.</li>
+    <li><b>4 December.</b> Passed application review.</li>
+    <li><b>14 December.</b> Passed the take home.</li>
+    <li class="now"><b>Now.</b> At the live screen stage, waiting to hear. No decision yet.</li>
+  </ol>
+  <p>Five courses completed: Claude 101, AI Fluency: Framework and foundations, AI Fluency for nonprofits, Claude Code 101, and Introduction to evals.</p>
+  <h3>What seemed to help</h3>
+  <ul class="plain">
+    <li>Real things built with Claude that real people used, and changed because of what those people said.</li>
+    <li>Honest numbers, even small ones, instead of hopeful ones.</li>
+    <li>Checking AI work before anyone else saw it, and keeping a person in charge of every decision.</li>
+    <li>Applying early, attending a CodePath information session, and a short, polite follow up.</li>
+  </ul>
+</div>
+</details>
+
+<!-- 8 -->
+<details id="s8">
+<summary><span class="num">8</span><span class="st"><b>Questions</b><small>Where to ask</small></span><span class="chev"></span></summary>
+<div class="body">
+  <p>Questions about applying go to the Claude Corps recruiting team.</p>
+  <a class="btn" href="mailto:recruiting@claudecorps.org">recruiting@claudecorps.org</a>
+  <a class="btn ghost" href="https://www.anthropic.com/claude-corps/fellow" target="_blank" rel="noopener">Read the official FAQ</a>
+  <p>CodePath also runs online information sessions with live questions; look for them on the CodePath page.</p>
+</div>
+</details>
+
+<footer>
+  <p>Facts read from anthropic.com/claude-corps, anthropic.com/claude-corps/fellow and codepath.org/claude-corps on 23 December 2026. Always check the official pages; they decide.</p>
+  <button class="reset" id="reset" type="button">Clear my ticks</button>
+</footer>
+</div>
+
+<script>
+(function(){
+  var KEY="cc_guide_v1", s={};
+  try{ s=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ s={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} }
+
+  // Greeting only for ?for=Isak
+  var who=new URLSearchParams(location.search).get("for");
+  if(who && who.toLowerCase()==="isak"){
+    var g=document.getElementById("greet");
+    g.textContent="Isak, this is yours. Start with part 3 this week: Claude 101 first. You can do this.";
+    g.className="greet on";
+  }
+
+  var boxes=[].slice.call(document.querySelectorAll('.check input[type=checkbox]'));
+  var yns=[].slice.call(document.querySelectorAll('.yn'));
+
+  boxes.forEach(function(b){
+    b.checked=!!s[b.dataset.k];
+    b.addEventListener("change",function(){ s[b.dataset.k]=b.checked; save(); update(); });
+  });
+  yns.forEach(function(r){
+    var k=r.dataset.k, bt=r.querySelectorAll("button");
+    function paint(){ bt[0].setAttribute("aria-pressed",s[k]==="y"); bt[1].setAttribute("aria-pressed",s[k]==="n"); }
+    bt[0].onclick=function(){ s[k]="y"; save(); paint(); update(); };
+    bt[1].onclick=function(){ s[k]="n"; save(); paint(); update(); };
+    paint();
+  });
+
+  function update(){
+    var total=boxes.length+1, done=boxes.filter(function(b){return b.checked}).length;
+    var ans=yns.filter(function(r){return s[r.dataset.k]}).length;
+    var yes=yns.filter(function(r){return s[r.dataset.k]==="y"}).length;
+    var allYes=(yes===yns.length);
+    if(allYes) done++;
+    document.getElementById("pcount").textContent=done+" of "+total;
+    document.getElementById("pbar").style.width=(100*done/total)+"%";
+    var v=document.getElementById("verdict");
+    if(ans<yns.length) v.textContent="Answer all seven to see where you stand.";
+    else if(allYes) v.textContent="You meet every point. Move on to the courses in part 3.";
+    else v.textContent="One or more answers is no. Read the official FAQ on that point, or ask recruiting before you apply.";
+    // mark sections complete
+    ["s1","s3","s4","s5","s6"].forEach(function(id){
+      var bs=[].slice.call(document.querySelectorAll('#'+id+' .check input'));
+      document.getElementById(id).classList.toggle("done", bs.length && bs.every(function(b){return b.checked}));
+    });
+    document.getElementById("s2").classList.toggle("done", allYes);
+  }
+
+  document.getElementById("reset").onclick=function(){
+    if(confirm("Clear all your ticks on this device?")){ s={}; save(); location.reload(); }
+  };
+  update();
+})();
+</script>
+</body>
+</html>
