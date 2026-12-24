@@ -49,6 +49,12 @@ h2{font-size:1.5rem}
 .btn{margin-top:14px;border:0;background:var(--door);color:#fff;font:600 1.05rem var(--display);padding:14px 20px;border-radius:99px;min-height:50px;display:inline-flex;gap:9px;align-items:center;text-decoration:none}
 @media (prefers-color-scheme:dark){.btn{color:#10202A}}
 .btn svg{width:20px;height:20px}
+.get.studio{background:var(--door-soft);border-color:var(--door)}
+.get ol{margin:10px 0 0;padding-left:1.3em;display:grid;gap:6px}
+.get code{font:600 .95em ui-monospace,Menlo,monospace;background:var(--card);padding:1px 6px;border-radius:6px}
+.btn.alt{background:var(--card);color:var(--door-deep);box-shadow:inset 0 0 0 2px var(--door)}
+@media (prefers-color-scheme:dark){.btn.alt{color:var(--door)}}
+.get .small{font-size:.9rem;color:var(--ink-2)}
 .son{display:grid;gap:12px;margin-top:16px}
 .son div{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
 .son b{font:600 1.05rem var(--display);display:block;margin-bottom:8px}
@@ -88,8 +94,20 @@ footer{margin-top:40px;color:var(--ink-2);font-size:.92rem}
 <main class="wrap">
   <div class="get">
     <h2>Take the whole folder</h2>
-    <p>One file, about 15 MB: the 29 recordings, the words of each part, the two Sonia mp3 files, and a start page for your Claude. Drop the folder into your Claude and it will know what everything is.</p>
+    <p>One file, about 15 MB: the 29 recordings, the words of each part, the two Sonia mp3 files, the voice studio, and a start page for your Claude. Drop the folder into your Claude and it will know what everything is.</p>
     <a class="btn" href="pathology-ava-audio.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Get the folder</a>
+  </div>
+
+  <div class="get studio">
+    <h2>Make your own</h2>
+    <p>The voice studio is a small folder for your own computer. Give it any notes and it records them in Ava’s voice, Sonia’s, or any other voice from the kit.</p>
+    <ol>
+      <li>Get the folder and open it in your Claude.</li>
+      <li>Ask Abdulahi for the speech key. He gives it to you himself, never in a chat.</li>
+      <li>In the terminal, in that folder, type <code>python3 setup_key.py</code> and paste the key. Then say to your Claude: “Read my notes in Ava’s voice.”</li>
+    </ol>
+    <a class="btn alt" href="voice-studio.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Get the voice studio</a>
+    <p class="small">It is also inside the big folder above.</p>
   </div>
 
   <section>
