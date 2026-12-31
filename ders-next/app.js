@@ -518,7 +518,7 @@
     "You missed this one before. Today: first try.": "دي غلطت فيها قبل كده. النهارده: من أول مرة.", "One of its questions. No need to answer now.": "ده سؤال منها. مش لازم تجاوب دلوقتي.",
     "Nothing here. A question you miss or flag waits here, and comes back in your sets until you get it right.": "مفيش حاجة هنا. السؤال اللي تغلط فيه أو تعلّم عليه بيستنى هنا، وبيرجعلك في المجموعات لحد ما تجاوبه صح.",
     "These come back in your sets by themselves. Get one right and it leaves; one you flagged stays until you take the flag off.": "دول بيرجعولك في المجموعات لوحدهم. جاوب واحد صح يمشي؛ واللي علّمت عليه يفضل لحد ما تشيل العلامة.",
-    "Search every course": "دوّر في كل المواد", "Not started": "لسه ما بدأتش", "Held": "ثابتة معاك", "Notes only": "شرح بس", "Your own set": "مجموعتك", "Type the English term": "اكتب المصطلح بالإنجليزي", "Nothing is saved": "مفيش حاجة بتتسجل", "The ones not yet": "اللي لسه", "Once more": "مرة كمان",
+    "Your final: papers and notes": "امتحانك: الورق والنوتس", "The real final, January 2022": "الفاينل الحقيقي، يناير 2022", "Final papers and notes": "ورق الفاينل والنوتس", "Search every course": "دوّر في كل المواد", "Not started": "لسه ما بدأتش", "Held": "ثابتة معاك", "Notes only": "شرح بس", "Your own set": "مجموعتك", "Type the English term": "اكتب المصطلح بالإنجليزي", "Nothing is saved": "مفيش حاجة بتتسجل", "The ones not yet": "اللي لسه", "Once more": "مرة كمان",
     // fourth pass
     "Begun": "بدأت فيها", "Most of it met": "قابلت أغلبها", "All met": "قابلتها كلها", "Not yet.": "لسه.",
     "It stands.": "ثابتة.", "Most of this stands.": "أغلبها ثابت.", "Much of this is not yet right.": "لسه كتير منها مش مظبوط.", "The case in one line": "الحالة في سطر",
@@ -573,6 +573,8 @@
   var STW = {"Not started": "لسه ما بدأتش", "Begun": "بدأت فيها", "Most of it met": "قابلت أغلبها", "All met": "قابلتها كلها", "Held": "ثابتة معاك", "Notes only": "شرح بس"};
   function nLetters(n) { return +n >= 3 && +n <= 10 ? "حروف" : "حرف"; }
   var UIR = [
+    [/^(\d+) questions from the papers and notes you sent\. Ten at a time, new ones first\.$/, "$1 سؤال من الورق والنوتس اللي بعتّيها. عشرة عشرة، والجديد الأول."],
+    [/^(\d+) questions in the paper’s own words\.$/, "$1 سؤال بنفس كلام ورقة الامتحان."], [/^(\d+) of (\d+) still new$/, "$1 من $2 لسه جداد"], [/^All (\d+) met; these are coming back$/, "قابلتي الـ $1 كلهم؛ دول راجعين"],
     [/^(\d+) of (\d+)$/, "$1 من $2"], [/^Right (\d+)\. Not yet (\d+)\.$/, "صح $1. لسه $2."], [/^Not yet\. The answer: ([\s\S]+)$/, "لسه. الإجابة: $1"], [/^Accepted\. Spelled: ([\s\S]+)$/, "مقبولة. بتتكتب: $1"], [/^Your answer: ([\s\S]+)$/, "إجابتك: $1"], [/^The answer:$/, "الإجابة:"],
     [/^Start (\d+) questions?$/, function (t, n) { return "ابدأ " + cnt(n, "سؤال واحد", "سؤالين", "أسئلة", "سؤال"); }], [/^Try (ten|them) now$/, "جرّبهم دلوقتي"], [/^Year (\d)$/, "سنة $1"],
     [/^You named (\d+) of (\d+) key points\.$/, "قلت $1 من $2 نقط أساسية."], [/^You first met this on (.+)\. Still yours\.$/, "أول مرة قابلتها كانت $1. ولسه معاك."], [/^(.+): complete\.$/, "$1: خلصت."], [/^Today’s set is complete\.$/, "مجموعة النهارده خلصت."],
@@ -666,6 +668,7 @@
     if (h[0] === "s" && h[1]) return openSet(h[1], dec(h[2]));
     if (h[0] === "q" && h[1]) return friendSet(h[1], dec(h[2] || ""));
     if (h[0] === "go") return resume();
+    if (h[0] === "fin" && h[1]) return finSet(h[1], h[2]);
     if (h[0] === "one" && h[1]) return showOne(h[1], dec(h[2] || ""));
     if (h[0] === "find") return showSearch(decodeURIComponent(h[1] || ""));
     if (h[0] === "today" || h[0] === "warmup") return showToday();
@@ -827,6 +830,19 @@
       sit(C, [it], {name: "Just one", say: C.name, nosave: 1, back: function () { location.hash = "#home"; }});     // never over an unfinished set
     }, function () { location.hash = "#home"; });
   }
+  function isFinG(it) { return /^Final /.test(it.src || ""); }
+  function isPaperG(it) { return /^Final sheet: 2021 exam paper/.test(it.src || ""); }
+  // The final set: ten of the final's own questions, the ones not yet met first.
+  function finSet(cid, which) {
+    if (!live(cid)) { location.hash = "#home"; return; }
+    V.innerHTML = '<p class="empty">Opening…</p>';
+    course(cid).then(function (C) {
+      S.last = {c: cid, t: "practise"}; S.seen[cid] = 1; save(); dict();
+      var pool = C.items.filter(which === "paper" ? isPaperG : isFinG), left = pool.filter(function (it) { return !S.r[it.id]; }).length;
+      if (!pool.length) { location.hash = "#c/" + cid + "/practise"; return; }
+      sit(C, bag(pool, 10), {name: which === "paper" ? "The real final, January 2022" : "Final papers and notes", say: left ? left + " of " + pool.length + " still new" : "All " + pool.length + " met; these are coming back", back: function () { location.hash = "#c/" + cid + "/practise"; }});
+    }).catch(function () { V.innerHTML = '<p class="empty">This course did not load. Check your connection and reload.</p><p><a class="pill" href="#home">Home</a></p>'; });
+  }
   function resume() {
     var c = S.cur; if (!c || !c.ids) { location.hash = "#home"; return; }
     var cs = c.cs || [c.c];
@@ -883,7 +899,11 @@
       V.innerHTML = '<a href="#home" class="pill">All courses</a><div class="banner" style="margin-top:10px"><h1>' + esc(C.name) +
         '</h1><p>' + C.lectures.length + ' lectures and practical sections</p></div><nav class="tabs">' +
         TABS.map(function (t) { return '<a class="tab" href="#c/' + id + '/' + t[0] + '" aria-selected="' + (t[0] === tab) + '">' + t[1] + '</a>'; }).join("") +
-        '</nav><section id="pane"></section>';
+        '</nav><div id="fincard"></div><section id="pane"></section>';
+      // The final's own questions are one touch from the course page, never behind a filter (her note, 31 Dec).
+      var finN = C.items.filter(isFinG).length, papN = C.items.filter(isPaperG).length, fc = document.getElementById("fincard");
+      if (fc && finN && tab !== "exam" && !arg) fc.innerHTML = '<div class="next" style="border-color:var(--act)"><span><b>Your final: papers and notes</b><small>' + finN + ' questions from the papers and notes you sent. Ten at a time, new ones first.</small></span><a class="btn" href="#fin/' + id + '">Start</a></div>' +
+        (papN ? '<div class="next"><span><b>The real final, January 2022</b><small>' + papN + ' questions in the paper’s own words.</small></span><a class="btn ghost" href="#fin/' + id + '/paper">Start</a></div>' : "");
       var P = document.getElementById("pane");
       ({learn: learnTab, practise: practiseTab, exam: examTab, mistakes: mistakesTab}[tab] || learnTab)(C, P, arg);
     }).catch(function () { V.innerHTML = '<p class="empty">This course did not load. Check your connection and reload.</p><p><a class="pill" href="#home">All courses</a></p>'; });
