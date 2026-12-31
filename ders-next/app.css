@@ -2,6 +2,7 @@
 :root{--bg:#F6F4EF;--surface:#FFFFFF;--sunk:#ECE8E0;--ink:#1B2325;--ink2:#515C63;--line:#D6D1C6;--act:#0F5A63;--onact:#FFFFFF;--kept:#8A5F00;--right:#1B6540;--rightbg:#E4F1E8;--notyet:#9C4526;--notyetbg:#F8E9E1;--acc:#0F5A63;--edge:#86827A;--r:14px;
   --en:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--ar:"SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#141A1B;--surface:#1D2527;--sunk:#10161A;--ink:#ECE8DF;--ink2:#A9B2B5;--line:#34403F;--act:#63BBC3;--onact:#06262A;--kept:#E0B84F;--right:#7FCB9F;--rightbg:#16332A;--notyet:#E7A081;--notyetbg:#3A241B;--edge:#7F8B89}}
+:root{color-scheme:light dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--en);overflow-wrap:anywhere}
@@ -27,7 +28,7 @@ body.sitting .top{display:none}
 main{max-width:680px;margin:0 auto;padding:8px 16px 120px}
 .status{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin:0 -16px;padding:4px 16px;background:var(--bg)}
 .status .count{font-size:14px;color:var(--ink2)}
-.tbtn{min-height:44px;min-width:48px;padding:8px 12px;border:1px solid var(--edge);border-radius:22px;background:var(--surface);color:var(--ink);font:15px var(--en);cursor:pointer}
+.tbtn{white-space:nowrap;min-height:44px;min-width:48px;padding:8px 12px;border:1px solid var(--edge);border-radius:22px;background:var(--surface);color:var(--ink);font:15px var(--en);cursor:pointer}
 .tbtn[aria-pressed="true"]{background:var(--act);color:var(--onact);border-color:var(--act)}
 .tbtn[lang^="ar"]{font-family:var(--ar);font-size:16px;line-height:1.6}
 .bar{height:4px;border-radius:2px;background:var(--sunk);overflow:hidden;margin:2px 0 12px}
@@ -43,7 +44,7 @@ main{max-width:680px;margin:0 auto;padding:8px 16px 120px}
 .btn.wide{width:100%}
 .btn[disabled]{background:var(--sunk);color:var(--ink2);border-color:var(--edge);opacity:1}
 .pill{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:16px;background:var(--sunk);color:var(--ink2);font-size:14px;text-decoration:none;white-space:nowrap}
-a.pill{min-height:44px}
+a.pill{min-height:44px;color:var(--act);border:1px solid var(--edge);background:var(--surface)}
 
 /* surfaces */
 .card,.q,.learn article,.rev,.next{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
@@ -187,3 +188,75 @@ body.zoomed{overflow:hidden}
 .rev .rw > span[data-en]{display:block;margin-top:4px}
 .rev .rw > .lbl:first-child{margin-top:0}
 .rev .rh{font-weight:600}
+
+/* My term (30 Dec 2026): the student's own dates, week and marks */
+.field select,.megr select{min-height:48px;max-width:100%;padding:8px 10px;border:1px solid var(--edge);border-radius:var(--r);background:var(--surface);color:var(--ink);font:16px var(--en)}
+.meform{margin-top:12px}
+.meform .field input[type="text"]{flex:1 1 160px;min-width:0}
+input.mk{width:86px;min-height:44px;padding:6px 10px;border:1px solid var(--edge);border-radius:var(--r);background:var(--surface);color:var(--ink);font:16px var(--en)}
+.megr{margin:12px 0}
+.megr .lead{margin:6px 0 0}
+.row .btn{flex:0 0 auto;min-width:88px}
+.row>span:first-child{min-width:0}
+a.tbtn{text-decoration:none;display:inline-flex;align-items:center}
+
+/* seventh pass, 31 December 2026: the lecture behind an answer */
+.lecv{position:fixed;inset:0;z-index:8;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);-webkit-overflow-scrolling:touch}
+.lvtop{position:sticky;top:0;z-index:2;padding:6px 16px 8px;padding-top:calc(6px + env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line)}
+.lvbar{display:flex;justify-content:space-between;gap:8px;max-width:648px;margin:0 auto}
+.lvn{max-width:648px;margin:6px auto 0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.lvin{max-width:680px;margin:0 auto;padding:4px 16px 80px}
+body.reading{overflow:hidden}
+.learn article.lvart{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.learn .sref.lvat{background:var(--act);color:var(--onact)}
+.whym{margin:14px 0 4px}
+.whym .think{margin:0 0 8px}
+/* the drawings of the tooth drill stand on one light ground in both colour schemes: their own colours are made for it */
+.tdraw{display:flex;justify-content:center;align-items:stretch;gap:14px;margin:4px 0 8px;padding:12px;border:1px solid var(--edge);border-radius:var(--r);background:#EFEBE3;color:#33393c}
+.tdraw small{display:block;margin-top:6px;text-align:center;font-size:13px;color:#33393c}
+.tv,.tm{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.ts{display:block;margin:auto 0}
+.ts svg{display:block;width:auto}
+.ts.side svg{height:170px}.ts.occ svg{height:84px}
+.tm i{flex:1;width:0;border-left:3px dotted #33393c}
+
+/* seventh pass, second part: the exam card, "My term" with its forms closed, and lines under their reasons */
+.exam>b a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.exam>b{font-size:19px}
+.exam .when{margin:2px 0;font-size:17px;font-weight:600;color:var(--ink)}
+.exam .lead{font-size:15px;margin:4px 0 0}
+.row>small{flex:0 0 auto}
+.day{font-size:14px;font-weight:600;margin:12px 0 6px;color:var(--ink)}
+.meform>summary,.mrow>summary{list-style:none}
+.meform>summary::-webkit-details-marker,.mrow>summary::-webkit-details-marker{display:none}
+.meform>summary{display:inline-flex;align-items:center}
+.meform[open]{padding:12px 14px;border:1px solid var(--edge);border-radius:var(--r);background:var(--sunk)}
+.fl{display:block;flex:1 1 130px;min-width:0}
+.fl small{display:block;margin:0 0 4px}
+.fl input,.fl select,.megr .fl input,.megr .fl select{width:100%;min-height:48px}
+.fh{display:block;margin-top:2px;flex:1 1 100%}
+.chw{flex:0 0 auto;color:var(--act);font-size:14px}
+.mrow[open]>summary{border-end-start-radius:0;border-end-end-radius:0}
+.medit{padding:12px 14px;border:1px solid var(--edge);border-top:0;border-radius:0 0 var(--r) var(--r);background:var(--sunk)}
+.medit .field{margin-top:0}
+.err{margin:10px 0 0;color:var(--notyet)}
+.err:empty{display:none}
+.toast{position:fixed;z-index:7;inset:auto 16px calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:648px;margin:0 auto;padding:10px 14px;border-radius:var(--r);background:var(--ink);color:var(--bg)}
+.toast .tbtn{background:transparent;color:var(--bg);border-color:currentColor}
+.aims{width:100%;border-collapse:collapse}
+.aims th,.aims td{height:44px;border-top:1px solid var(--line);text-align:start;font-weight:400}
+.aims th{width:30%;font-weight:600}
+.guessl{margin:0 0 4px}
+.repl.two{display:flex;justify-content:space-between;gap:12px}
+.whym .chips{gap:6px}.whym .chip{padding:8px 12px}
+.mrank small>span{white-space:nowrap}
+.learn .lvat-line{background:var(--sunk);box-shadow:-6px 0 0 var(--sunk),-9px 0 0 var(--act)}
+.learn.ar .lvat-line{box-shadow:6px 0 0 var(--sunk),9px 0 0 var(--act)}
+body.eg .lvn,body.eg .mrank small{direction:rtl;text-align:right}
+.rule p{margin:4px 0}
+.rule p b{display:inline;margin:0}
+.next small{display:block}
+.row small>span{white-space:nowrap}
+.mrank small{display:block}
+/* lines made of several pieces read from the right as a whole when the switch is on */
+body.eg .plan,body.eg .setname,body.eg #memsg,body.eg .next small{direction:rtl;text-align:right}
